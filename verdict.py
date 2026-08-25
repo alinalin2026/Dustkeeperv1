@@ -34,10 +34,19 @@ except json.JSONDecodeError:
 
 alt = data.get("alternate_caller_replay", {})
 
-if alt.get("success"):
-    reward_eth = int(alt.get("inferred_gross_native_reward_wei", 0)) / 10**18
+# A call can succeed (not revert) and still pay nothing -- checking "success"
+# alone was the bug that produced a false GOLD. The only thing that matters is
+# whether money actually moved to a wallet that had never touched this contract.
+reward_wei = int(alt.get("inferred_gross_native_reward_wei", 0))
+
+if alt.get("success") and reward_wei > 0:
+    reward_eth = reward_wei / 10**18
     print(f"GOLD — a brand new wallet got paid {reward_eth:.6f} ETH")
     print("This is real. Paste this whole screen back to Claude to plan next steps.")
+elif alt.get("success"):
+    print("NOT GOLD — the button worked but paid the stranger nothing")
+    print("This pays whoever it already knows, not a random new wallet.")
+    print("Paste this whole screen back to Claude for the next row to try.")
 else:
     reason = alt.get("error", "unknown error")
     print("NOT GOLD — a new wallet could NOT collect this")
