@@ -99,6 +99,7 @@ def build_candidate_rows(
     min_callers: int = 1,
     min_payouts: int = 1,
     only_live: bool = False,
+    min_idle_days: int = 0,
     now: int | None = None,
 ) -> list[dict[str, Any]]:
     """Flatten stored scans, probes and replay outcomes into the V1 evidence table.
@@ -110,6 +111,12 @@ def build_candidate_rows(
     `only_live` drops rows that current-state probing has already killed: no
     runtime code, no balance, or an explicit empty-queue signal. Unprobed
     contracts are kept, since absence of a probe is not a negative result.
+
+    `min_idle_days` is the abandonment filter, and it matters more than it
+    looks. Seed sampling selects for contracts that were *busy* in the chosen
+    era, and busy contracts are usually still busy — large, live systems whose
+    balances belong to their users. A mechanism that paid a caller last week
+    has a keeper; the thesis is about the ones that do not.
     """
     probes_by_key = probes_by_key or {}
     rows: list[dict[str, Any]] = []
@@ -131,6 +138,9 @@ def build_candidate_rows(
                 continue
             if method.get("events", 0) < min_payouts:
                 continue
+            idle = _idle_days(method.get("last_seen", 0), now)
+            if min_idle_days and (idle == "?" or int(idle) < min_idle_days):
+                continue
             outcome = outcomes.get(str(method.get("method_id", "")), {})
             flags = []
             if method.get("net_excludes_l1_data_fee"):
@@ -139,6 +149,8 @@ def build_candidate_rows(
                 flags.append("access-control-clue")
             if any("sent native currency into" in w for w in method.get("warnings", [])):
                 flags.append("refund-like")
+            if idle != "?" and int(idle) < 90:
+                flags.append("still-active")
             economics = method.get("economics") or {}
             if economics.get("resurrection"):
                 flags.append("resurrected")
@@ -157,7 +169,7 @@ def build_candidate_rows(
                     "alive": "-" if not probe else ("yes" if probe.get("has_code") else "no"),
                     "balance": "-" if not probe else eth(probe.get("balance_wei", 0)),
                     "work_now": "-" if not probe else str(probe.get("work_signal", "unknown")),
-                    "idle_days": _idle_days(method.get("last_seen", 0), now),
+                    "idle_days": idle,
                     "ramp": (method.get("economics") or {}).get("ramp", "unknown"),
                     "breakeven_gwei": _gwei((method.get("economics") or {}).get("break_even_gas_wei", 0)),
                     "method_id": method.get("method_id", ""),

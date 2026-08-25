@@ -90,7 +90,7 @@ class PipelineTests(unittest.TestCase):
     def _table_args(self, **over):
         args = dict(
             chain="base", database=self.db_path, format="markdown", output=None,
-            min_callers=1, min_payouts=1, limit=0, only_live=False,
+            min_callers=1, min_payouts=1, limit=0, only_live=False, min_idle_days=0,
         )
         args.update(over)
         return argparse.Namespace(**args)

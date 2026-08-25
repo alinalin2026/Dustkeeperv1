@@ -250,6 +250,7 @@ def table(args: argparse.Namespace) -> int:
         min_callers=args.min_callers,
         min_payouts=args.min_payouts,
         only_live=args.only_live,
+        min_idle_days=args.min_idle_days,
     )
     if args.limit:
         rows = rows[: args.limit]
@@ -605,6 +606,10 @@ def build_parser() -> argparse.ArgumentParser:
     t.add_argument("--min-callers", type=int, default=1, help="Drop methods below this many unique callers")
     t.add_argument("--min-payouts", type=int, default=1, help="Drop methods below this many historical payouts")
     t.add_argument("--limit", type=int, default=0, help="Keep only the top N rows")
+    t.add_argument(
+        "--min-idle-days", type=int, default=0,
+        help="Drop methods that paid a caller recently; they still have a keeper",
+    )
     t.add_argument(
         "--only-live",
         action="store_true",

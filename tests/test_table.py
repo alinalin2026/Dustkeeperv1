@@ -140,5 +140,42 @@ class ProbeColumnTests(unittest.TestCase):
         self.assertEqual(rows[0]["idle_days"], "30")
 
 
+class AbandonmentTests(unittest.TestCase):
+    """The filter that separates the thesis from the noise.
+
+    Seed sampling selects contracts that were busy in the chosen era, and busy
+    contracts are usually still busy: large live systems whose balances belong
+    to their users. A mechanism that paid a caller last week has a keeper.
+    """
+
+    def _scan_last_paid(self, days_ago, now):
+        return scan(last_seen=now - days_ago * 86400)
+
+    def test_recently_paying_methods_are_flagged_as_still_active(self):
+        now = 1_800_000_000
+        rows = build_candidate_rows([self._scan_last_paid(10, now)], {}, {}, now=now)
+        self.assertIn("still-active", rows[0]["flags"])
+
+    def test_long_dormant_methods_are_not_flagged(self):
+        now = 1_800_000_000
+        rows = build_candidate_rows([self._scan_last_paid(900, now)], {}, {}, now=now)
+        self.assertNotIn("still-active", rows[0]["flags"])
+
+    def test_min_idle_days_drops_contracts_that_still_have_a_keeper(self):
+        now = 1_800_000_000
+        scans = [self._scan_last_paid(10, now)]
+        self.assertEqual(build_candidate_rows(scans, {}, {}, min_idle_days=365, now=now), [])
+
+    def test_min_idle_days_keeps_dormant_contracts(self):
+        now = 1_800_000_000
+        scans = [self._scan_last_paid(900, now)]
+        self.assertEqual(len(build_candidate_rows(scans, {}, {}, min_idle_days=365, now=now)), 1)
+
+    def test_unknown_last_seen_is_dropped_when_filtering_on_idleness(self):
+        # An unknown age cannot be shown to be dormant.
+        scans = [scan(last_seen=0)]
+        self.assertEqual(build_candidate_rows(scans, {}, {}, min_idle_days=365), [])
+
+
 if __name__ == "__main__":
     unittest.main()

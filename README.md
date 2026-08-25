@@ -72,6 +72,29 @@ through keccak at import rather than hardcoded as hex, so it cannot drift from
 the hashes the rest of the tool computes, and recognised selectors are printed
 by name.
 
+### The sampling bias, stated plainly
+
+`sample-era` selects contracts that were **busy** in the chosen era. Busy
+contracts are usually still busy — large, live systems that never lost their
+keeper. The first real scan bore this out: 15 of 40 seeds showed caller payouts,
+and the biggest held over 15,000 ETH, which is not the balance of a forgotten
+contract.
+
+That is the opposite of what this project is looking for, so the abandonment
+filter is not optional:
+
+```bash
+python -m dustkeeper table --min-idle-days 365 --only-live
+```
+
+A mechanism that paid a caller last week has a keeper. Rows paying within 90
+days are flagged `still-active` regardless of what else they score.
+
+**A live contract's balance is not unclaimed.** `work_now=yes` on a busy
+exchange or vault almost always means pending balances that belong to its
+users — explicitly out of bounds under `CONCEPT.md`. Treat a work signal on a
+`still-active` contract as a false positive, not a find.
+
 ### What this command can and cannot do
 
 It reads block data, which shows who called what. It cannot see native currency
@@ -336,6 +359,7 @@ The `flags` column marks rows that need care:
 | `no-l1-fee` | OP-stack chain scanned without `--with-l1-fee`; net profit is overstated |
 | `ramping` | payouts grow with delay — waiting increases the prize |
 | `resurrected` | was marginal when abandoned, comfortably profitable at today's gas |
+| `still-active` | paid a caller within 90 days — it has a keeper, it is not forgotten |
 | `killed` | probing found no code or no balance |
 | `unprobed` | current state unknown; run `dustkeeper probe` |
 
