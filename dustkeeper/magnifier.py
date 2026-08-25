@@ -78,6 +78,22 @@ def looks_self_service(function_name: str) -> bool:
     return any(word in bare for word in SELF_SERVICE_WORDS)
 
 
+def _takes_no_arguments(group: list[RewardEvent]) -> bool:
+    """True when every sample of calldata is a bare 4-byte selector.
+
+    A function with no arguments cannot be told which job or address to pay --
+    the only information it has is msg.sender. So a zero-argument function is
+    self-service by construction whenever it merely looks withdrawal-shaped:
+    there is no other place the payout amount could come from except a balance
+    the contract already tracks against the caller. This is the pattern that
+    catches CryptoPunksMarket's bare withdraw(), where variance in payout size
+    can be low enough by chance to slip past a coefficient-of-variation check
+    even though the mechanism is unambiguously self-service.
+    """
+    samples = [x.input_data for x in group if x.input_data]
+    return bool(samples) and all(len(x) <= 10 for x in samples)
+
+
 def reward_coefficient_of_variation(rewards: list[int]) -> float:
     """Spread of payout size relative to its mean, 0 when undefined."""
     if len(rewards) < 2:
@@ -187,7 +203,9 @@ def summarize_methods(
             warnings.append("net excludes the OP-stack L1 data fee; run with --with-l1-fee")
 
         cv = reward_coefficient_of_variation(rewards)
-        self_service = looks_self_service(fn) and cv > SELF_SERVICE_CV_THRESHOLD
+        self_service = looks_self_service(fn) and (
+            cv > SELF_SERVICE_CV_THRESHOLD or _takes_no_arguments(group)
+        )
         if self_service:
             warnings.append(
                 "payout size varies with the caller on a withdrawal-shaped name -- "

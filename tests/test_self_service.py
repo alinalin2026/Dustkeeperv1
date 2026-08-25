@@ -98,3 +98,43 @@ class SummaryIntegrationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ZeroArgumentSelfServiceTests(unittest.TestCase):
+    """CryptoPunksMarket's real withdraw() -- the case a live run found that
+    the coefficient-of-variation check alone missed. A zero-argument function
+    has no way to know which job or address to pay except its own internal
+    ledger keyed by msg.sender, so it is self-service regardless of variance."""
+
+    def _event(self, reward, caller, calldata):
+        return RewardEvent(
+            tx_hash="0x", block_number=1, timestamp=1, caller=caller, method_id="0x3ccfd60b",
+            function_name="withdraw()", reward_wei=reward, gas_used=100_000, gas_cost_wei=0,
+            net_wei=reward, caller_sent_native=False, input_data=calldata,
+        )
+
+    def test_bare_withdraw_is_self_service_even_with_low_variance(self):
+        # Payout sizes similar enough that CV alone would not trip the threshold.
+        events = [self._event(10**18, addr, "0x3ccfd60b") for addr in "abcd"]
+        summary = summarize_methods(events, "")[0]
+        self.assertTrue(summary.self_service)
+
+    def test_a_function_taking_an_argument_still_needs_the_variance_signal(self):
+        # withdrawBidForPunk(uint256) takes an argument, so zero-arg alone
+        # cannot decide it; low-variance payouts should not be flagged here.
+        calldata = "0x979bc638" + "00" * 32
+        events = [
+            RewardEvent(
+                tx_hash="0x", block_number=1, timestamp=i, caller=f"0x{i}",
+                method_id="0x979bc638", function_name="withdrawBidForPunk(uint256)",
+                reward_wei=10**18, gas_used=100_000, gas_cost_wei=0, net_wei=10**18,
+                caller_sent_native=False, input_data=calldata,
+            )
+            for i in range(4)
+        ]
+        summary = summarize_methods(events, "")[0]
+        self.assertFalse(summary.self_service)
+
+    def test_missing_calldata_does_not_crash_the_check(self):
+        events = [self._event(10**18, "0xa", "")]
+        summarize_methods(events, "")  # must not raise

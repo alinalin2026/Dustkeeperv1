@@ -97,6 +97,20 @@ size per method and flags `self_service` when a withdrawal-shaped name
 Both signals are demotions in ranking, not exclusions — the heuristic can be
 wrong in either direction, so the row stays visible rather than disappearing.
 
+A live run also found the coefficient-of-variation check alone missing a real
+case: CryptoPunksMarket's `withdraw()` -- an address-keyed balance from selling
+punks or losing a bid, one of the most famous stuck-fund patterns on Ethereum,
+excluded under `CONCEPT.md` as "another wallet's claim" all the same. Its
+payouts happened to vary little enough to slip past the variance threshold. The
+fix does not need variance at all: a **zero-argument** function has no
+calldata to say which job or address to pay, so the only place the amount can
+come from is a balance the contract already tracks against `msg.sender`. That
+makes it self-service by construction whenever the name also looks
+withdrawal-shaped, independent of how flat the historical payouts look.
+A function taking an argument (`withdrawBidForPunk(uint256)`) still needs the
+variance signal, since the argument could in principle name an arbitrary
+target.
+
 ### The sampling bias, stated plainly
 
 `sample-era` selects contracts that were **busy** in the chosen era. Busy
