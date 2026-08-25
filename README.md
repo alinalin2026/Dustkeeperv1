@@ -288,6 +288,15 @@ saved to the database so `dustkeeper table` can report it.
 an **archive-capable RPC endpoint**. A standard node will fail with a missing
 trie node error on old blocks.
 
+The fork's EVM hardfork is pinned to London regardless of which block it forks
+from. Anvil's `eth_sendTransaction` always builds an EIP-1559 transaction, and
+a fork left to auto-detect its hardfork from a pre-London block (before ~April
+2021 — most of the archaeology era) then rejects its own transaction with "not
+supported by the current hardfork." Pinning keeps the *state* historical while
+letting the EVM accept the shape Anvil constructs; it does not change
+application logic, and the gas-cost differences between hardforks are already
+covered by doubling the estimated gas limit before sending.
+
 ## Batch scanning
 
 ```bash

@@ -221,7 +221,15 @@ REVERT_CLASSES = (
     (
         "permissioned",
         ("only", "not authorized", "unauthorized", "forbidden", "caller is not",
-         "access", "owner", "role", "whitelist", "not keeper", "denied"),
+         "access", "owner", "role", "whitelist", "not keeper", "denied",
+         # Per-job beneficiary checks: the calldata replayed was for a specific
+         # historical job, and its stored recipient is not the replaying
+         # address. This is what a live run surfaced: "Invalid withdrawal
+         # sender" on a contract with 28 distinct historical callers -- diverse
+         # across its whole history, but each individual call restricted to
+         # the one address that created that job. Diverse callers over time is
+         # not the same claim as any one call being open to an arbitrary caller.
+         "sender", "recipient", "beneficiary"),
     ),
     (
         "precursor",

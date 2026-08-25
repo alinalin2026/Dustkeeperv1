@@ -39,6 +39,19 @@ def _free_port() -> int:
 
 
 class AnvilFork:
+    # Anvil's eth_sendTransaction always populates EIP-1559 fee fields
+    # (maxFeePerGas / maxPriorityFeePerGas) regardless of which block it forked
+    # from. Left to auto-detect, Anvil sets its active hardfork from the forked
+    # block number, and any block before London (~April 2021) then rejects
+    # those fields with "not supported by the current hardfork" -- which fails
+    # every historical replay against the pre-2021 era this project is for.
+    # Pinning execution to a post-London hardfork keeps the *state* historical
+    # (from --fork-block-number) while making the EVM accept the transaction
+    # shape Anvil itself constructs. It does not touch application logic; the
+    # gas-cost deltas between hardforks are already covered by doubling the
+    # estimated gas limit before sending.
+    HARDFORK = "london"
+
     def __init__(self, upstream_rpc: str, block_number: int | None):
         self.upstream_rpc = upstream_rpc
         self.block_number = block_number
@@ -52,7 +65,10 @@ class AnvilFork:
             raise RuntimeError(
                 "anvil not found. Install Foundry first; V1 deliberately uses a local fork rather than a paid simulation API."
             )
-        cmd = [anvil, "--fork-url", self.upstream_rpc, "--port", str(self.port), "--silent", "--auto-impersonate"]
+        cmd = [
+            anvil, "--fork-url", self.upstream_rpc, "--port", str(self.port),
+            "--silent", "--auto-impersonate", "--hardfork", self.HARDFORK,
+        ]
         if self.block_number is not None:
             cmd += ["--fork-block-number", str(self.block_number)]
         self.proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)

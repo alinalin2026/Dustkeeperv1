@@ -143,3 +143,17 @@ class WorkSignalTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SenderBoundRewardTests(unittest.TestCase):
+    """The real case a live run surfaced: 28 distinct historical callers across
+    a contract's whole history, yet each individual call is restricted to the
+    one address that created that specific job. Diverse callers over time is
+    not the same claim as any one call being open to an arbitrary caller."""
+
+    def test_invalid_withdrawal_sender_is_permissioned(self):
+        self.assertEqual(classify_revert("Invalid withdrawal sender"), "permissioned")
+
+    def test_recipient_and_beneficiary_checks_are_permissioned(self):
+        for text in ("invalid recipient", "beneficiary mismatch", "wrong recipient"):
+            self.assertEqual(classify_revert(text), "permissioned", text)
