@@ -1,0 +1,202 @@
+from __future__ import annotations
+
+import math
+import re
+import statistics
+from collections import defaultdict
+from typing import Any
+
+from .models import MethodSummary, RewardEvent
+
+
+POSITIVE_WORDS = {
+    "reward": 10,
+    "keeper": 12,
+    "bounty": 12,
+    "executor": 8,
+    "executionfee": 10,
+    "gascompensation": 10,
+    "settle": 6,
+    "finalize": 6,
+    "expire": 5,
+    "cancel": 3,
+    "liquidate": 8,
+    "harvest": 5,
+    "poke": 6,
+    "msg.sender": 5,
+}
+
+ACCESS_WORDS = (
+    "onlyowner",
+    "onlyrole",
+    "whitelist",
+    "authorized",
+    "authorised",
+    "keeperonly",
+    "onlykeeper",
+)
+
+
+def _int(value: Any) -> int:
+    if value in (None, ""):
+        return 0
+    return int(value)
+
+
+def _function_context(source: str, function_name: str) -> str:
+    """Return a small source window around a Solidity function definition when possible.
+
+    Scoring an entire contract gives unrelated functions credit for a reward keyword elsewhere,
+    so V1 deliberately prefers local context. If the named function is not found, only the
+    function name itself is scored.
+    """
+    bare = function_name.split("(", 1)[0].strip()
+    if not source or not bare:
+        return function_name
+    match = re.search(rf"\bfunction\s+{re.escape(bare)}\b", source, flags=re.IGNORECASE)
+    if not match:
+        return function_name
+    start = max(0, match.start() - 250)
+    end = min(len(source), match.start() + 1800)
+    return source[start:end] + "\n" + function_name
+
+
+def source_keyword_score(source: str, function_name: str = "") -> tuple[int, list[str]]:
+    haystack = _function_context(source, function_name).lower().replace("_", "")
+    score = 0
+    for word, weight in POSITIVE_WORDS.items():
+        if word.replace("_", "") in haystack:
+            score += weight
+    warnings = []
+    for word in ACCESS_WORDS:
+        if word in haystack:
+            warnings.append(f"function context contains access-control clue: {word}")
+    return min(score, 100), warnings
+
+
+def find_native_caller_rewards(
+    contract: str,
+    normal_txs: list[dict[str, Any]],
+    internal_txs: list[dict[str, Any]],
+) -> list[RewardEvent]:
+    """Find historical transactions where the target contract sent native currency back to the outer caller.
+
+    This is a *signal*, not proof of a permissionless bounty. Calls where the caller sent native
+    currency into the contract are retained but explicitly flagged, because refunds are a common false positive.
+    """
+    c = contract.lower()
+    internals_by_hash: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for item in internal_txs:
+        h = str(item.get("hash", "")).lower()
+        if h:
+            internals_by_hash[h].append(item)
+
+    events: list[RewardEvent] = []
+    for tx in normal_txs:
+        if str(tx.get("to", "")).lower() != c:
+            continue
+        if str(tx.get("isError", "0")) == "1":
+            continue
+        caller = str(tx.get("from", "")).lower()
+        if not caller:
+            continue
+        sent_value = _int(tx.get("value"))
+        reward = 0
+        for internal in internals_by_hash.get(str(tx.get("hash", "")).lower(), []):
+            if str(internal.get("isError", "0")) == "1":
+                continue
+            if str(internal.get("from", "")).lower() != c:
+                continue
+            if str(internal.get("to", "")).lower() != caller:
+                continue
+            reward += _int(internal.get("value"))
+        if reward <= 0:
+            continue
+
+        gas_used = _int(tx.get("gasUsed"))
+        gas_price = _int(tx.get("gasPrice"))
+        gas_cost = gas_used * gas_price
+        method_id = str(tx.get("methodId") or str(tx.get("input", ""))[:10] or "0x")
+        events.append(
+            RewardEvent(
+                tx_hash=str(tx.get("hash", "")),
+                block_number=_int(tx.get("blockNumber")),
+                timestamp=_int(tx.get("timeStamp")),
+                caller=caller,
+                method_id=method_id,
+                function_name=str(tx.get("functionName", "")),
+                reward_wei=reward,
+                gas_cost_wei=gas_cost,
+                net_wei=reward - gas_cost - sent_value,
+                caller_sent_native=sent_value > 0,
+            )
+        )
+    return events
+
+
+def summarize_methods(events: list[RewardEvent], source: str) -> list[MethodSummary]:
+    grouped: dict[str, list[RewardEvent]] = defaultdict(list)
+    for event in events:
+        grouped[event.method_id].append(event)
+
+    summaries: list[MethodSummary] = []
+    for selector, group in grouped.items():
+        group.sort(key=lambda x: x.timestamp)
+        rewards = [x.reward_wei for x in group]
+        gaps = [b.timestamp - a.timestamp for a, b in zip(group, group[1:]) if b.timestamp >= a.timestamp]
+        fn = next((x.function_name for x in group if x.function_name), "")
+        keyword_score, warnings = source_keyword_score(source, fn)
+        if any(x.caller_sent_native for x in group):
+            warnings.append("some historical callers sent native currency into the contract")
+        summaries.append(
+            MethodSummary(
+                method_id=selector,
+                function_name=fn,
+                events=len(group),
+                unique_callers=len({x.caller for x in group}),
+                total_reward_wei=sum(rewards),
+                median_reward_wei=int(statistics.median(rewards)),
+                total_historical_net_wei=sum(x.net_wei for x in group),
+                first_seen=group[0].timestamp,
+                last_seen=group[-1].timestamp,
+                median_gap_seconds=int(statistics.median(gaps)) if gaps else None,
+                keyword_score=keyword_score,
+                warnings=warnings,
+            )
+        )
+
+    def rank(s: MethodSummary) -> float:
+        diversity = math.log10(max(1, s.unique_callers)) * 10
+        history = math.log10(max(1, s.events)) * 10
+        return s.keyword_score + diversity + history
+
+    return sorted(summaries, key=rank, reverse=True)
+
+
+def extract_candidate_functions_from_abi(abi_text: str, source: str) -> list[dict[str, Any]]:
+    import json
+
+    try:
+        abi = json.loads(abi_text) if abi_text else []
+    except json.JSONDecodeError:
+        return []
+    out = []
+    for item in abi:
+        if item.get("type") != "function":
+            continue
+        if item.get("stateMutability") in ("view", "pure"):
+            continue
+        name = str(item.get("name", ""))
+        score, warnings = source_keyword_score(source, name)
+        if score <= 0:
+            continue
+        out.append(
+            {
+                "name": name,
+                "inputs": [x.get("type") for x in item.get("inputs", [])],
+                "state_mutability": item.get("stateMutability"),
+                "keyword_score": score,
+                "warnings": warnings,
+            }
+        )
+    return sorted(out, key=lambda x: x["keyword_score"], reverse=True)
