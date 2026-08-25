@@ -62,7 +62,9 @@ class Etherscan:
         meta["ImplementationABI"] = impl_meta.get("ABI", "")
         return meta, impl_source, implementation
 
-    def _paged_account(self, action: str, address: str, max_pages: int, offset: int = PAGE_SIZE) -> list[dict[str, Any]]:
+    def _paged_account(
+        self, action: str, address: str, max_pages: int, offset: int = PAGE_SIZE, sort: str = "asc"
+    ) -> list[dict[str, Any]]:
         allowed = max(1, MAX_ROWS // offset)
         pages = min(max_pages, allowed)
         rows: list[dict[str, Any]] = []
@@ -75,7 +77,7 @@ class Etherscan:
                 endblock=9999999999,
                 page=page,
                 offset=offset,
-                sort="asc",
+                sort=sort,
             )
             if not chunk:
                 break
@@ -89,6 +91,15 @@ class Etherscan:
 
     def internal_transactions(self, address: str, max_pages: int = 3) -> list[dict[str, Any]]:
         return self._paged_account("txlistinternal", address, max_pages=max_pages)
+
+    def recent_transactions(self, address: str, max_pages: int = 3) -> list[dict[str, Any]]:
+        """Newest-first history, for profiling a wallet cheaply.
+
+        A keeper bot can have tens of thousands of transactions. Sorting
+        descending puts the most recent activity — which is what decides whether
+        the wallet went silent — on the first page.
+        """
+        return self._paged_account("txlist", address, max_pages=max_pages, sort="desc")
 
 
 def pagination_truncated(max_pages: int, offset: int = PAGE_SIZE) -> bool:

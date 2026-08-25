@@ -5,12 +5,14 @@ import json
 import os
 import sys
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 from .chains import get_chain
 from .config import load_dotenv, require_env
 from .db import Database
 from .etherscan import Etherscan, pagination_truncated
+from .keepers import new_targets, profile_keeper
 from .l1fee import enrich_l1_fees
 from .magnifier import extract_candidate_functions_from_abi, find_native_caller_rewards, summarize_methods
 from .net import rpc
@@ -254,6 +256,75 @@ def _probe_line(address: str, result: dict) -> str:
     return f"{address} balance={eth(result.get('balance_wei', 0))} work={result.get('work_signal')}{detail}"
 
 
+def trace_keepers(args: argparse.Namespace) -> int:
+    """Profile the wallets that were paid, and follow them to what else they fed on.
+
+    Every caller in a stored payout is a wallet somebody automated because it
+    was profitable. Its own history names the other contracts it serviced, which
+    is a far cheaper candidate source than enumerating contracts, and the
+    evidence is stronger: those contracts demonstrably paid an arbitrary address.
+    """
+    chain = get_chain(args.chain)
+    key = require_env("ETHERSCAN_API_KEY")
+    client = Etherscan(key, chain.chain_id)
+    db = Database(args.database)
+
+    callers = db.callers_from_scans(chain.slug)
+    if args.caller:
+        wanted = args.caller.lower()
+        callers = {wanted: callers.get(wanted, set())}
+    if not callers:
+        db.close()
+        print("No payout callers stored. Run magnify or scan-many first.", file=sys.stderr)
+        return 1
+
+    already = set() if args.force else db.profiled_keepers(chain.slug)
+    now = int(datetime.now(timezone.utc).timestamp())
+    profiles = []
+    counts = {"abandoned": 0, "migrated": 0, "active": 0, "not_keeper": 0}
+
+    for index, (caller, serviced) in enumerate(sorted(callers.items()), 1):
+        if caller in already:
+            print(f"[{index}/{len(callers)}] {caller} already profiled, skipping", file=sys.stderr)
+            continue
+        try:
+            txs = client.recent_transactions(caller, max_pages=args.max_pages)
+        except Exception as exc:
+            print(f"[{index}/{len(callers)}] {caller} FAILED: {exc}", file=sys.stderr)
+            continue
+        profile = profile_keeper(
+            caller, txs, now=now, serviced=serviced,
+            min_calls=args.min_calls, silence_days=args.silence_days,
+        )
+        profiles.append(profile)
+        counts[profile.verdict] = counts.get(profile.verdict, 0) + 1
+        db.save_keeper(chain.slug, profile.to_dict())
+        print(
+            f"[{index}/{len(callers)}] {caller} {profile.verdict}: {profile.total_calls} calls, "
+            f"{profile.distinct_targets} targets, silent {profile.silent_days}d",
+            file=sys.stderr,
+        )
+        if args.sleep:
+            time.sleep(args.sleep)
+
+    known = db.scanned_addresses(chain.slug) | {c.lower() for s in callers.values() for c in s}
+    targets = new_targets(profiles, known, abandoned_only=not args.include_active)
+    db.close()
+
+    print(
+        f"\nprofiled={len(profiles)} abandoned={counts['abandoned']} migrated={counts['migrated']} "
+        f"active={counts['active']} not_keeper={counts['not_keeper']}"
+    )
+    if targets:
+        Path(args.output).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.output).write_text("\n".join(targets) + "\n", encoding="utf-8")
+        print(f"{len(targets)} new candidate contract(s) -> {args.output}")
+        print(f"Next: dustkeeper scan-many {args.output} --chain {chain.slug}")
+    else:
+        print("No new candidate contracts found.")
+    return 0
+
+
 def probe(args: argparse.Namespace) -> int:
     """Ask stored candidates whether there is claimable work right now.
 
@@ -452,6 +523,27 @@ def build_parser() -> argparse.ArgumentParser:
     d.add_argument("--end-block", type=int, required=True)
     d.add_argument("--output", default="contracts.txt")
     d.set_defaults(func=discover_creations)
+
+    tk = sub.add_parser(
+        "trace-keepers",
+        help="Profile the wallets that were paid and follow them to the contracts they serviced",
+    )
+    tk.add_argument("--chain", default="base")
+    tk.add_argument("--database", default="dustkeeper.sqlite3")
+    tk.add_argument("--caller", help="Profile one wallet instead of every stored caller")
+    tk.add_argument("--force", action="store_true", help="Re-profile wallets already profiled")
+    tk.add_argument("--max-pages", type=int, default=3, help="Etherscan pages of wallet history")
+    tk.add_argument("--min-calls", type=int, default=25, help="Calls below which a wallet is not automated")
+    tk.add_argument(
+        "--silence-days", type=int, default=180, help="Days of inactivity before a keeper counts as stopped"
+    )
+    tk.add_argument(
+        "--include-active",
+        action="store_true",
+        help="Also emit targets of keepers that are still running (they are usually still covered)",
+    )
+    tk.add_argument("--output", default="candidates.txt")
+    tk.set_defaults(func=trace_keepers)
 
     demo_p = sub.add_parser("demo", help="Run the magnifier on bundled fake data")
     demo_p.set_defaults(func=demo)

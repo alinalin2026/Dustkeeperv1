@@ -56,6 +56,19 @@ CREATE TABLE IF NOT EXISTS probes (
     result_json TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_probes_chain_address ON probes(chain, address);
+
+CREATE TABLE IF NOT EXISTS keepers (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    profiled_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    chain TEXT NOT NULL,
+    address TEXT NOT NULL,
+    verdict TEXT NOT NULL,
+    total_calls INTEGER NOT NULL DEFAULT 0,
+    distinct_targets INTEGER NOT NULL DEFAULT 0,
+    silent_days INTEGER NOT NULL DEFAULT 0,
+    profile_json TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_keepers_chain_address ON keepers(chain, address);
 """
 
 
@@ -130,6 +143,23 @@ class Database:
                 result.get("work_signal", "unknown"),
                 result.get("kill_reason"),
                 json.dumps(result),
+            ),
+        )
+        self.conn.commit()
+        return int(cur.lastrowid)
+
+    def save_keeper(self, chain: str, profile: dict[str, Any]) -> int:
+        cur = self.conn.execute(
+            """INSERT INTO keepers(chain,address,verdict,total_calls,distinct_targets,silent_days,profile_json)
+               VALUES(?,?,?,?,?,?,?)""",
+            (
+                chain,
+                str(profile["address"]).lower(),
+                profile["verdict"],
+                int(profile.get("total_calls", 0)),
+                int(profile.get("distinct_targets", 0)),
+                int(profile.get("silent_days", 0)),
+                json.dumps(profile),
             ),
         )
         self.conn.commit()
@@ -213,6 +243,25 @@ class Database:
                 "kill_reason": row["kill_reason"],
                 "probed_at": row["probed_at"],
             }
+        return out
+
+    def profiled_keepers(self, chain: str) -> set[str]:
+        rows = self.conn.execute("SELECT DISTINCT address FROM keepers WHERE chain=?", (chain,))
+        return {str(r["address"]) for r in rows}
+
+    def callers_from_scans(self, chain: str) -> dict[str, set[str]]:
+        """Map each caller address -> the contracts it was paid by, from stored scans."""
+        out: dict[str, set[str]] = {}
+        for row in self.latest_scans(chain):
+            try:
+                report = json.loads(row["report_json"])
+            except json.JSONDecodeError:
+                continue
+            contract = str(report.get("address") or row["address"]).lower()
+            for event in report.get("reward_events", []):
+                caller = str(event.get("caller", "")).lower()
+                if caller:
+                    out.setdefault(caller, set()).add(contract)
         return out
 
     def close(self) -> None:

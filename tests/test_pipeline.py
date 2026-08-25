@@ -230,6 +230,65 @@ class PipelineTests(unittest.TestCase):
         rc, _, _ = self._run_probe({})
         self.assertEqual(rc, 1)
 
+    def _trace_args(self, **over):
+        args = dict(
+            chain="base", database=self.db_path, caller=None, force=False, max_pages=1,
+            min_calls=25, silence_days=180, include_active=False,
+            output=str(self.root / "candidates.txt"), sleep=0.0,
+        )
+        args.update(over)
+        return argparse.Namespace(**args)
+
+    def _run_trace(self, history, **over):
+        class TracingEtherscan(FakeEtherscan):
+            def recent_transactions(self, address, max_pages=3):
+                return history.get(address.lower(), [])
+
+        with mock.patch.object(cli, "Etherscan", TracingEtherscan), \
+             mock.patch.object(cli, "require_env", return_value="key"), \
+             redirect_stdout(io.StringIO()) as out, redirect_stderr(io.StringIO()) as err:
+            rc = cli.trace_keepers(self._trace_args(**over))
+        return rc, out.getvalue(), err.getvalue()
+
+    def _bot_history(self, last_ts, extra_target="0x9999999999999999999999999999999999999999"):
+        import time
+        now = int(time.time())
+        return [
+            {"from": CALLER_A, "to": CONTRACT, "timeStamp": str(now - last_ts),
+             "isError": "0", "methodId": "0x11112222", "input": "0x11112222" + "00" * 32}
+            for _ in range(60)
+        ] + [
+            {"from": CALLER_A, "to": extra_target, "timeStamp": str(now - last_ts),
+             "isError": "0", "methodId": "0x11112222", "input": "0x11112222" + "00" * 32}
+            for _ in range(60)
+        ]
+
+    def test_dead_keeper_expands_into_new_candidate_contracts(self):
+        self._run_scan()
+        rc, out, _ = self._run_trace({CALLER_A: self._bot_history(700 * 86400)})
+        self.assertEqual(rc, 0)
+        self.assertIn("abandoned=1", out)
+        # The wallet's other feeding ground becomes a new candidate.
+        written = (self.root / "candidates.txt").read_text().split()
+        self.assertIn("0x9999999999999999999999999999999999999999", written)
+        self.assertNotIn(CONTRACT, written)
+
+    def test_live_keeper_targets_are_not_emitted(self):
+        self._run_scan()
+        _, out, _ = self._run_trace({CALLER_A: self._bot_history(86400)})
+        self.assertIn("active=1", out)
+        self.assertIn("No new candidate contracts", out)
+
+    def test_trace_resumes_on_a_second_run(self):
+        self._run_scan()
+        self._run_trace({CALLER_A: self._bot_history(700 * 86400)})
+        _, _, err = self._run_trace({CALLER_A: self._bot_history(700 * 86400)})
+        self.assertIn("already profiled", err)
+
+    def test_trace_without_a_scan_exits_nonzero(self):
+        rc, _, _ = self._run_trace({})
+        self.assertEqual(rc, 1)
+
     def test_reports_are_written_per_contract(self):
         self._run_scan()
         written = sorted(p.name for p in (self.root / "reports").glob("*.json"))

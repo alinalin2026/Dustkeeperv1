@@ -14,14 +14,57 @@ and whether the contract still holds a balance to pay from.
 So the funnel puts the cheap kill-shot questions first:
 
 ```
-scan-many   ->  probe        ->  replay          ->  table
-history         alive?           does it still       ranked evidence
-                funded?          work locally?
-                work now?
+                 trace-keepers  ->  scan-many  ->  probe     ->  replay    ->  table
+seed contract -> follow the         history        alive?        still         ranked
+                 dead bots                         funded?       works?        evidence
+                     ^                             work now?
+                     |                                 |
+                     +--- new candidate contracts <----+
 ```
 
 `probe` costs two RPC calls to kill a dead or empty candidate, and only
 survivors justify a fork replay. `table --only-live` shows what is left.
+
+## Following dead keepers instead of enumerating contracts
+
+Scanning contracts to find ones that paid arbitrary callers is expensive and
+biased: it can only rank what already has a rich history, and a rich history
+correlates with an emptied queue.
+
+Inverting the search is cheaper and the evidence is stronger. Every caller in a
+detected payout is, by construction, a wallet somebody automated because calling
+that contract paid. Pull that wallet's own history and it names every other
+contract it serviced — contracts that demonstrably paid an arbitrary address,
+were profitable enough to automate, and that nobody had to guess at.
+
+```bash
+python -m dustkeeper trace-keepers --chain ethereum --output candidates.txt
+python -m dustkeeper scan-many candidates.txt --chain ethereum
+```
+
+One seed contract expands into a candidate set, and each scan yields more
+callers to follow. It also removes the need to hand-assemble a starting list.
+
+### The distinction that decides whether this works
+
+A keeper that stopped is not automatically a lead. What matters is **how** it
+stopped:
+
+| verdict | meaning | worth following? |
+| --- | --- | --- |
+| `abandoned` | the wallet went silent everywhere — the operator quit | **yes** — its feeding grounds may still hold work |
+| `migrated` | still running, but stopped calling the contracts that paid it | **no** — it chose to stop, usually because nothing was left |
+| `active` | still working those contracts | no — still covered |
+| `not_keeper` | too few calls, or too varied to be automated | no |
+
+Silence is measured against **the contracts that paid the wallet**, not the
+wallet's activity in general — a bot that moved to new work is not silent, but
+it has still stopped feeding here. Only `abandoned` keepers' targets are emitted
+by default; `--include-active` overrides that.
+
+Conflating `abandoned` with `migrated` is the fastest way to spend a month
+digging empty holes, because a bot that walks away from a contract is direct
+evidence about that contract.
 
 ## What V1 does
 
@@ -36,6 +79,8 @@ survivors justify a fork replay. `table --only-live` shows what is left.
 - Replays a historical transaction on a local Anvil fork.
 - Can replay from an alternate caller to test whether `msg.sender` appears permissionless.
 - Batch-scans a list of contracts, resuming where a previous run stopped.
+- Profiles the wallets that were paid and follows them to the other contracts
+  they serviced, distinguishing an abandoned bot from one that merely moved on.
 - Probes current state: runtime code, native balance, standard keeper
   interfaces (`checkUpkeep`, `workable`, `checker`) and ABI-derived queue views.
 - Renders the V1 evidence table joining current state, payout history and
