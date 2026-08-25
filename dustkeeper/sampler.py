@@ -5,10 +5,22 @@ hand means already knowing the answer. This samples blocks from a chosen era
 and looks for the keeper shape directly in block data: one function selector,
 called by many different addresses, repeatedly.
 
-That is the same signal the magnifier looks for, computed before any Etherscan
-call, so a seed costs only block reads. Dates are resolved to block numbers by
-binary search on block timestamps rather than a hardcoded table, so nothing has
-to be remembered or kept up to date.
+Two things the first real run made obvious.
+
+**Sample windows, not scattered blocks.** Blocks spread evenly across eighteen
+months sit ~17,000 apart, so a keeper firing every single block still appears
+exactly once. Repetition -- the whole automation signature -- is invisible by
+construction. Contiguous windows make it visible at the same block-read cost.
+
+**Rank by calls per sender, not by sender count.** Ranking on distinct senders
+surfaces the busiest contracts on the chain: USDT transfers at 1.7 calls per
+sender, Uniswap swaps at 1.05. That is a crowd of people each doing a thing
+once. Automation is the opposite shape -- a handful of addresses, each calling
+the same selector over and over -- so the ratio is the discriminator and the
+crowd is what has to be excluded.
+
+Dates are resolved to block numbers by binary search on block timestamps rather
+than a hardcoded table, so nothing has to be remembered or kept up to date.
 """
 
 from __future__ import annotations
@@ -26,11 +38,21 @@ class SelectorActivity:
     address: str
     selector: str
     calls: int = 0
+    zero_value_calls: int = 0
     senders: set[str] = field(default_factory=set)
 
     @property
     def distinct_senders(self) -> int:
         return len(self.senders)
+
+    @property
+    def calls_per_sender(self) -> float:
+        return self.calls / len(self.senders) if self.senders else 0.0
+
+    @property
+    def zero_value_ratio(self) -> float:
+        # A keeper is paid for calling; it does not send currency in.
+        return self.zero_value_calls / self.calls if self.calls else 0.0
 
 
 def parse_date(text: str) -> int:
@@ -73,6 +95,22 @@ def sample_block_numbers(start: int, end: int, count: int) -> list[int]:
     return sorted({start + round(i * step) for i in range(count)})
 
 
+def sample_block_windows(start: int, end: int, windows: int, window_size: int) -> list[int]:
+    """Contiguous runs of blocks, spread across the era.
+
+    Repetition within a window is what separates a bot from a crowd, and a
+    scattered sample cannot see it however many blocks it reads.
+    """
+    if end < start:
+        start, end = end, start
+    window_size = max(1, window_size)
+    anchors = sample_block_numbers(start, max(start, end - window_size + 1), windows)
+    numbers: set[int] = set()
+    for anchor in anchors:
+        numbers.update(range(anchor, min(anchor + window_size, end + 1)))
+    return sorted(numbers)
+
+
 def collect_selector_activity(
     rpc_url: str,
     block_numbers: list[int],
@@ -99,6 +137,8 @@ def collect_selector_activity(
                 entry = activity[key] = SelectorActivity(address=key[0], selector=key[1])
             entry.calls += 1
             entry.senders.add(str(tx.get("from", "")).lower())
+            if int(str(tx.get("value") or "0x0"), 16) == 0:
+                entry.zero_value_calls += 1
         if progress:
             progress(index, len(block_numbers), len(activity))
     return activity
@@ -107,21 +147,32 @@ def collect_selector_activity(
 def rank_keeper_shaped(
     activity: dict[tuple[str, str], SelectorActivity],
     *,
-    min_senders: int = 3,
-    max_senders: int = 5000,
+    min_senders: int = 2,
+    max_senders: int = 60,
+    min_calls_per_sender: float = 2.0,
 ) -> list[SelectorActivity]:
-    """Selectors called by several distinct addresses.
+    """Selectors that a small set of addresses called repeatedly.
 
-    A single sender repeating a call is one operator's bot and says nothing
-    about whether anyone else may call it. Many distinct senders on the same
-    selector is the permissionless shape. The upper bound drops selectors so
-    universal they are just transfers or router hops.
+    Three constraints, each removing a different false positive:
+
+    - at least `min_senders` distinct callers, because one operator's private
+      bot proves nothing about whether anyone else may call it;
+    - at most `max_senders`, because thousands of callers means a token
+      transfer or a router hop, not a bounty;
+    - at least `min_calls_per_sender`, because a crowd each acting once is
+      users doing things for themselves, while automation repeats.
     """
     candidates = [
-        entry for entry in activity.values()
+        entry
+        for entry in activity.values()
         if min_senders <= entry.distinct_senders <= max_senders
+        and entry.calls_per_sender >= min_calls_per_sender
     ]
-    return sorted(candidates, key=lambda e: (e.distinct_senders, e.calls), reverse=True)
+    return sorted(
+        candidates,
+        key=lambda e: (round(e.calls_per_sender, 2), e.zero_value_ratio, e.distinct_senders),
+        reverse=True,
+    )
 
 
 def unique_addresses(entries: list[SelectorActivity], limit: int) -> list[str]:

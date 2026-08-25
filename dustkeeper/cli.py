@@ -23,7 +23,7 @@ from .sampler import (
     find_block_by_timestamp,
     parse_date,
     rank_keeper_shaped,
-    sample_block_numbers,
+    sample_block_windows,
     unique_addresses,
 )
 from .reporting import (
@@ -302,14 +302,25 @@ def sample_era(args: argparse.Namespace) -> int:
         raise RuntimeError("from-date must be earlier than to-date")
     print(f"Era spans blocks {start:,} .. {end:,}", file=sys.stderr)
 
-    numbers = sample_block_numbers(start, end, args.blocks)
+    # Contiguous windows, not scattered blocks: repetition inside a window is
+    # what separates a bot from a crowd, and a scattered sample cannot see it.
+    numbers = sample_block_windows(start, end, args.windows, args.window_size)
+    print(
+        f"Reading {len(numbers)} blocks in {args.windows} windows of {args.window_size}",
+        file=sys.stderr,
+    )
 
     def progress(done: int, total: int, distinct: int) -> None:
         if done % 25 == 0 or done == total:
             print(f"  block {done}/{total}, {distinct:,} selector pairs seen", file=sys.stderr)
 
     activity = collect_selector_activity(upstream, numbers, progress=progress)
-    ranked = rank_keeper_shaped(activity, min_senders=args.min_senders, max_senders=args.max_senders)
+    ranked = rank_keeper_shaped(
+        activity,
+        min_senders=args.min_senders,
+        max_senders=args.max_senders,
+        min_calls_per_sender=args.min_repeat,
+    )
     addresses = unique_addresses(ranked, args.limit)
 
     if not addresses:
@@ -321,8 +332,12 @@ def sample_era(args: argparse.Namespace) -> int:
 
     print(f"\nSampled {len(numbers)} blocks; {len(activity):,} contract/selector pairs.")
     print(f"Top keeper-shaped candidates written to {args.output}:\n")
-    for entry in ranked[: min(10, len(ranked))]:
-        print(f"  {entry.address} {entry.selector}  {entry.distinct_senders} senders / {entry.calls} calls")
+    for entry in ranked[: min(15, len(ranked))]:
+        print(
+            f"  {entry.address} {entry.selector}  "
+            f"{entry.calls_per_sender:5.1f} calls/sender  "
+            f"({entry.distinct_senders} senders, {entry.calls} calls)"
+        )
     print(f"\nNext: dustkeeper scan-many {args.output} --chain {chain.slug} --max-pages 2")
     return 0
 
@@ -634,11 +649,16 @@ def build_parser() -> argparse.ArgumentParser:
     se.add_argument("--chain", default="ethereum")
     se.add_argument("--from-date", required=True, help="YYYY-MM-DD")
     se.add_argument("--to-date", required=True, help="YYYY-MM-DD")
-    se.add_argument("--blocks", type=int, default=200, help="Blocks to sample across the era")
-    se.add_argument("--min-senders", type=int, default=3, help="Distinct callers a selector needs")
+    se.add_argument("--windows", type=int, default=25, help="Sampling windows across the era")
+    se.add_argument("--window-size", type=int, default=12, help="Consecutive blocks per window")
+    se.add_argument("--min-senders", type=int, default=2, help="Distinct callers a selector needs")
     se.add_argument(
-        "--max-senders", type=int, default=5000,
-        help="Drop selectors so universal they are transfers or router hops",
+        "--max-senders", type=int, default=60,
+        help="Drop selectors with a crowd of callers: transfers and router hops",
+    )
+    se.add_argument(
+        "--min-repeat", type=float, default=2.0,
+        help="Minimum calls per sender; a crowd each acting once is users, not automation",
     )
     se.add_argument("--limit", type=int, default=40, help="Maximum seed addresses to write")
     se.add_argument("--output", default="seeds.txt")

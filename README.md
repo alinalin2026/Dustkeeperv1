@@ -29,21 +29,42 @@ survivors justify a fork replay. `table --only-live` shows what is left.
 
 Starting a hunt needs a contract that once paid callers, and picking one by hand
 means already knowing the answer. `sample-era` reads blocks from a chosen period
-and looks for the keeper shape in raw block data — **one selector, called by many
-different addresses** — before any Etherscan call is made:
+and looks for the automation shape in raw block data — **a few addresses calling
+the same selector over and over** — before any Etherscan call is made:
 
 ```bash
 python -m dustkeeper sample-era --chain ethereum \
-  --from-date 2020-01-01 --to-date 2021-06-30 --blocks 200
+  --from-date 2020-01-01 --to-date 2021-06-30
 ```
 
 Dates are resolved to block numbers by binary search on block timestamps, so
-nothing is hardcoded and nothing goes stale. Cost is one block read per sample.
+nothing is hardcoded and nothing goes stale.
 
-A single sender repeating a call is one operator's bot and says nothing about
-whether anyone else may call it, so selectors below `--min-senders` distinct
-callers are dropped. Selectors so universal they are plain transfers or router
-hops are dropped by `--max-senders`.
+### What the first real run taught this command
+
+Ranking by distinct sender count returns the busiest contracts on the chain:
+
+| contract | senders | calls | calls/sender |
+| --- | --- | --- | --- |
+| USDT `transfer` | 2726 | 4602 | 1.7 |
+| Uniswap V2 `swapExactETHForTokens` | 839 | 883 | **1.05** |
+
+One call per sender is a crowd of people each doing a thing once — users acting
+for themselves, and the most picked-over contracts in existence. Automation is
+the opposite shape: **a handful of addresses, each calling repeatedly.** So the
+ratio is the signal and the crowd is what has to be excluded:
+
+- `--min-senders` (2) — one operator's private bot proves nothing about whether
+  anyone else may call it.
+- `--max-senders` (60) — thousands of callers means a token transfer or a router
+  hop, not a bounty.
+- `--min-repeat` (2.0) — calls per sender, the automation signature itself.
+
+Sampling had a second flaw the same run exposed. Blocks spread evenly across
+eighteen months sit ~17,000 apart, so a keeper firing every block still appears
+**once**, and repetition is invisible by construction. The command now reads
+`--windows` runs of `--window-size` consecutive blocks instead, at the same
+total block-read cost.
 
 Output feeds straight into `scan-many`.
 
