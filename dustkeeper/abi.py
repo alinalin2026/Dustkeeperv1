@@ -57,3 +57,35 @@ def decode_bool(data: str, index: int = 0) -> bool | None:
 
 def is_empty_return(data: str | None) -> bool:
     return not data or data in ("0x", "0x0")
+
+
+ERROR_STRING_SELECTOR = "0x08c379a0"  # Error(string)
+PANIC_SELECTOR = "0x4e487b71"  # Panic(uint256)
+
+
+def decode_revert(data: Any) -> str | None:
+    """Turn revert payload into the contract's own require() message when present.
+
+    Handles the two standard encodings. Nodes vary in where they put the payload
+    -- sometimes a hex string, sometimes a dict carrying one -- so both shapes
+    are accepted.
+    """
+    if isinstance(data, dict):
+        data = data.get("data") or data.get("originalError", {}).get("data")
+    if not isinstance(data, str):
+        return None
+    payload = data if data.startswith("0x") else "0x" + data
+    if payload.startswith(PANIC_SELECTOR):
+        code = decode_uint(payload[len(PANIC_SELECTOR):], 0)
+        return None if code is None else f"panic({hex(code)})"
+    if not payload.startswith(ERROR_STRING_SELECTOR):
+        return None
+    body = payload[len(ERROR_STRING_SELECTOR):]
+    length = decode_uint(body, 1)
+    if length is None:
+        return None
+    raw = bytes.fromhex(body[4 * WORD : 4 * WORD + length * 2]) if length else b""
+    try:
+        return raw.decode("utf-8").strip() or None
+    except UnicodeDecodeError:
+        return None

@@ -117,6 +117,7 @@ def build_candidate_rows(
         if only_live and probe:
             if not probe.get("has_code") or probe.get("balance_wei", 0) == 0:
                 continue
+            # "precursor" means blocked on something, not consumed -- a lead.
             if probe.get("work_signal") == "no":
                 continue
         for method in report.get("method_summaries", []):
@@ -164,6 +165,7 @@ def build_candidate_rows(
         # work right now beats one with a decade of payouts and an empty queue.
         return (
             1 if row["work_now"] == "yes" else 0,
+            1 if row["work_now"] == "precursor" else 0,
             0 if row["alive"] == "no" else 1,
             1 if row["balance"] not in ("-", "0.00000000") else 0,
             1 if row["alt_replay"] == "yes" else 0,

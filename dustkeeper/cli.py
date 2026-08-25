@@ -237,11 +237,17 @@ def table(args: argparse.Namespace) -> int:
 
 
 def _probe_and_store(db: Database, rpc_url: str, chain_slug: str, address: str, report: dict) -> dict:
+    samples = [
+        (str(m.get("method_id", "")), str(m.get("sample_calldata", "")))
+        for m in report.get("method_summaries", [])
+        if m.get("sample_calldata")
+    ]
     result = probe_contract(
         rpc_url,
         chain_slug,
         address,
         [tuple(v) for v in report.get("state_view_candidates", [])],
+        samples,
     ).to_dict()
     db.save_probe(result)
     return result
@@ -252,7 +258,14 @@ def _probe_line(address: str, result: dict) -> str:
         return f"{address} KILLED: {result['kill_reason']}"
     hits = [h["signature"] for h in result.get("keeper_hits", []) if h["work_available"]]
     hits += [r["signature"] for r in result.get("state_reads", []) if r["tier"] == "strong" and r["nonzero"]]
+    blockers = [
+        f"{c['method_id']}: {c['revert_reason']}"
+        for c in result.get("reward_calls", [])
+        if c["classification"] == "precursor"
+    ]
     detail = f" via {', '.join(hits[:3])}" if hits else ""
+    if blockers:
+        detail += f" blocked on [{'; '.join(blockers[:2])}]"
     return f"{address} balance={eth(result.get('balance_wei', 0))} work={result.get('work_signal')}{detail}"
 
 
@@ -353,7 +366,7 @@ def probe(args: argparse.Namespace) -> int:
         return 1
 
     already = set() if args.force else db.probed_addresses(chain.slug)
-    alive = funded = working = killed = 0
+    alive = funded = working = precursors = killed = 0
     for index, (address, report) in enumerate(targets, 1):
         if address.lower() in already:
             print(f"[{index}/{len(targets)}] {address} already probed, skipping", file=sys.stderr)
@@ -369,12 +382,17 @@ def probe(args: argparse.Namespace) -> int:
             funded += 1
         if result["work_signal"] == "yes":
             working += 1
+        if result["work_signal"] == "precursor":
+            precursors += 1
         if result.get("kill_reason"):
             killed += 1
         print(f"[{index}/{len(targets)}] {_probe_line(address, result)}", file=sys.stderr)
     db.close()
 
-    print(f"\nprobed={len(targets)} alive={alive} funded={funded} work_now={working} killed={killed}")
+    print(
+        f"\nprobed={len(targets)} alive={alive} funded={funded} work_now={working} "
+        f"precursor={precursors} killed={killed}"
+    )
     print(f"Next: dustkeeper table --chain {chain.slug} --only-live")
     return 0
 

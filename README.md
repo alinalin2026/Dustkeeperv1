@@ -172,9 +172,36 @@ For every stored scan it checks, in order:
 3. **Work signal** — call standard keeper entrypoints and any zero-argument
    view whose name suggests a queue.
 
-The work signal is deliberately conservative. `work_now=yes` requires either a
-standard keeper interface returning true (`checkUpkeep`, `workable`, `checker`,
-`canExec`) or a **strong** state view returning non-zero — a name containing
+It also re-runs each historical reward call today, as a static `eth_call` from
+an address that is not the original caller, and reads **why** it fails.
+
+### Revert reasons are evidence, not errors
+
+Every terminal-reward scanner treats a reverting call as a dead end. The reason
+string says otherwise:
+
+| revert says | classification | meaning |
+| --- | --- | --- |
+| call succeeds | `callable` | satisfiable from an arbitrary address right now |
+| `already settled` | `done` | that job is consumed |
+| `epoch not closed`, `too early`, `cooldown` | **`precursor`** | the reward is real and something else must happen first |
+| `only keeper`, `caller is not owner` | `permissioned` | not permissionless; killed |
+| `Pausable: paused` | `paused` | switched off |
+
+`precursor` is the interesting one, and it is why `work_now` has four states
+rather than two. A contract whose reward function reverts with *"epoch not
+closed"* is not empty — it is **waiting on an action that itself pays nothing**,
+which is exactly why nobody has done it. That is the cheap, tractable end of
+chasing multi-step opportunities: rather than searching forward through
+sequences of harmless actions, work backward from a reward that is already
+known to pay and ask what is blocking it.
+
+`--only-live` keeps `precursor` rows. Only a consumed queue is a kill.
+
+The work signal is otherwise deliberately conservative. `work_now=yes` requires
+a reward call that succeeds, a standard keeper interface returning true
+(`checkUpkeep`, `workable`, `checker`, `canExec`), or a **strong** state view
+returning non-zero — a name containing
 `pending`, `unclaimed`, `claimable`, `outstanding`, `due`, `ready`. Names like
 `count`, `total` or `length` are recorded but treated as **weak**: a lifetime
 total says nothing about what is still open. `work_now=unknown` means nothing

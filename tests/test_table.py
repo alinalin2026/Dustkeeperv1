@@ -95,6 +95,25 @@ class ProbeColumnTests(unittest.TestCase):
             build_candidate_rows([scan()], {}, self._probe(work_signal="no"), only_live=True), []
         )
 
+    def test_only_live_keeps_precursor_rows(self):
+        # Blocked on something is a lead; only a consumed queue is a kill.
+        rows = build_candidate_rows([scan()], {}, self._probe(work_signal="precursor"), only_live=True)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["work_now"], "precursor")
+
+    def test_precursor_ranks_above_plain_history(self):
+        other = scan()
+        other["address"] = other["report"]["address"] = "0xdead"
+        other["report"]["method_summaries"][0]["keyword_score"] = 99
+        probes = {
+            ("base", "0xabc"): {"has_code": True, "balance_wei": 10**18,
+                                "work_signal": "precursor", "kill_reason": None},
+            ("base", "0xdead"): {"has_code": True, "balance_wei": 10**18,
+                                 "work_signal": "unknown", "kill_reason": None},
+        }
+        rows = build_candidate_rows([scan(), other], {}, probes)
+        self.assertEqual(rows[0]["address"], "0xabc")
+
     def test_only_live_keeps_unprobed_rows(self):
         # Absence of a probe is not a negative result.
         self.assertEqual(len(build_candidate_rows([scan()], {}, {}, only_live=True)), 1)

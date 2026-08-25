@@ -8,6 +8,22 @@ import urllib.request
 from typing import Any
 
 
+class RpcError(RuntimeError):
+    """A JSON-RPC error that keeps its payload.
+
+    An eth_call that reverts carries the revert data in error.data. Collapsing
+    that into a string throws away the contract's own explanation of why the
+    call cannot proceed, which is the difference between "already settled" and
+    "epoch not closed" -- a dead end versus a lead.
+    """
+
+    def __init__(self, method: str, error: dict[str, Any]):
+        super().__init__(f"RPC {method} failed: {error}")
+        self.code = error.get("code")
+        self.message = str(error.get("message", ""))
+        self.data = error.get("data")
+
+
 RETRY_STATUS = {408, 425, 429, 500, 502, 503, 504}
 MAX_ATTEMPTS = 4
 
@@ -58,5 +74,5 @@ def rpc(url: str, method: str, params: list[Any] | None = None, timeout: int = 3
     )
     body = _request(req, timeout)
     if "error" in body:
-        raise RuntimeError(f"RPC {method} failed: {body['error']}")
+        raise RpcError(method, body["error"] if isinstance(body["error"], dict) else {"message": body["error"]})
     return body.get("result")

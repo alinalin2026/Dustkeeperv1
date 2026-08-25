@@ -131,6 +131,7 @@ def find_native_caller_rewards(
                 gas_cost_wei=gas_cost,
                 net_wei=reward - gas_cost - sent_value,
                 caller_sent_native=sent_value > 0,
+                input_data=str(tx.get("input") or ""),
                 l1_fee_known=l1_fee_known,
             )
         )
@@ -167,6 +168,7 @@ def summarize_methods(events: list[RewardEvent], source: str) -> list[MethodSumm
                 last_seen=group[-1].timestamp,
                 median_gap_seconds=int(statistics.median(gaps)) if gaps else None,
                 keyword_score=keyword_score,
+                sample_calldata=next((x.input_data for x in group if x.input_data), ""),
                 warnings=warnings,
                 net_excludes_l1_data_fee=missing_l1,
             )

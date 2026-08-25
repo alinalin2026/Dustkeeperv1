@@ -29,7 +29,8 @@ from .abi import (
     encode_no_args,
     is_empty_return,
 )
-from .net import rpc
+from .abi import decode_revert
+from .net import RpcError, rpc
 
 # Standard keeper entrypoints. A truthy first return word means the protocol
 # itself is saying there is work available right now, which is the single
@@ -64,7 +65,8 @@ class ProbeResult:
     balance_wei: int
     keeper_hits: list[dict[str, Any]] = field(default_factory=list)
     state_reads: list[dict[str, Any]] = field(default_factory=list)
-    work_signal: str = "unknown"  # yes | no | unknown
+    reward_calls: list[dict[str, Any]] = field(default_factory=list)
+    work_signal: str = "unknown"  # yes | precursor | no | unknown
     kill_reason: str | None = None
     errors: list[str] = field(default_factory=list)
 
@@ -126,6 +128,7 @@ def probe_contract(
     chain: str,
     address: str,
     state_views: list[tuple[str, str]] | None = None,
+    reward_samples: list[tuple[str, str]] | None = None,
     *,
     max_state_reads: int = 25,
 ) -> ProbeResult:
@@ -176,15 +179,105 @@ def probe_contract(
             {"signature": signature, "tier": tier, "value": str(value), "nonzero": value != 0}
         )
 
+    if reward_samples:
+        result.reward_calls = probe_reward_calls(rpc_url, address, reward_samples)
+        classes = {c["classification"] for c in result.reward_calls}
+        if classes and classes <= {"permissioned"}:
+            result.kill_reason = "every historical reward call is permission-gated today"
+
     result.work_signal = _work_signal(result)
     return result
 
 
 def _work_signal(result: ProbeResult) -> str:
+    # The reward call succeeding from an arbitrary address is the strongest
+    # evidence available without executing anything.
+    if any(call["classification"] == "callable" for call in result.reward_calls):
+        return "yes"
     if any(hit["work_available"] for hit in result.keeper_hits):
         return "yes"
     if any(read["tier"] == "strong" and read["nonzero"] for read in result.state_reads):
         return "yes"
-    if result.keeper_hits or result.state_reads:
+    # Not claimable now, but blocked on something rather than consumed. This is
+    # the lead a terminal-reward scanner discards.
+    if any(call["classification"] == "precursor" for call in result.reward_calls):
+        return "precursor"
+    if result.keeper_hits or result.state_reads or result.reward_calls:
         return "no"
     return "unknown"
+
+
+# Why a reward call reverts today decides whether it is a dead end or a lead.
+# "already settled" means that job is consumed. "epoch not closed" means the
+# reward is real and something else has to happen first -- which is exactly the
+# precursor a normal bounty scanner never looks for, because the precursor
+# itself pays nothing.
+REVERT_CLASSES = (
+    (
+        "done",
+        ("already", "settled", "claimed", "processed", "executed", "finished",
+         "complete", "nothing to", "no reward", "zero", "empty"),
+    ),
+    (
+        "permissioned",
+        ("only", "not authorized", "unauthorized", "forbidden", "caller is not",
+         "access", "owner", "role", "whitelist", "not keeper", "denied"),
+    ),
+    (
+        "precursor",
+        ("not ready", "too early", "not yet", "not due", "not closed", "not expired",
+         "not started", "not finalized", "not finalised", "epoch", "cooldown",
+         "wait", "pending", "still active", "in progress", "not elapsed",
+         "period", "deadline", "timelock", "stale", "must update", "needs update"),
+    ),
+    ("paused", ("paused", "shutdown", "shut down", "disabled", "halted", "frozen")),
+)
+
+
+def classify_revert(reason: str | None) -> str:
+    if not reason:
+        return "unknown"
+    lowered = reason.lower()
+    for label, words in REVERT_CLASSES:
+        if any(word in lowered for word in words):
+            return label
+    return "unknown"
+
+
+def probe_reward_calls(
+    rpc_url: str,
+    address: str,
+    samples: list[tuple[str, str]],
+    *,
+    caller: str = "0x00000000000000000000000000000000dEaDBeef",
+) -> list[dict[str, Any]]:
+    """Re-run each historical reward call today, from an address that is not the
+    original caller, and record why it fails.
+
+    This is a static eth_call: nothing is executed and nothing is signed. A
+    success means the mechanism is still satisfiable from an arbitrary address.
+    A revert is not merely a negative -- its reason says whether the job is
+    consumed, gated on permissions, or waiting on a precursor.
+    """
+    out: list[dict[str, Any]] = []
+    for method_id, calldata in samples:
+        if not calldata or len(calldata) < 10:
+            continue
+        reason: str | None = None
+        succeeded = False
+        try:
+            rpc(rpc_url, "eth_call", [{"to": address, "from": caller, "data": calldata}, "latest"])
+            succeeded = True
+        except RpcError as exc:
+            reason = decode_revert(exc.data) or (exc.message or None)
+        except Exception as exc:
+            reason = str(exc)
+        out.append(
+            {
+                "method_id": method_id,
+                "succeeded": succeeded,
+                "revert_reason": reason,
+                "classification": "callable" if succeeded else classify_revert(reason),
+            }
+        )
+    return out

@@ -16,6 +16,7 @@ class RewardEvent:
     gas_cost_wei: int
     net_wei: int
     caller_sent_native: bool
+    input_data: str = ""
     # OP-stack L1 data fee, populated only when receipts are enriched over RPC.
     l1_fee_wei: int = 0
     l1_fee_known: bool = True
@@ -37,6 +38,7 @@ class MethodSummary:
     last_seen: int
     median_gap_seconds: int | None
     keyword_score: int
+    sample_calldata: str = ""
     warnings: list[str] = field(default_factory=list)
     net_excludes_l1_data_fee: bool = False
 
