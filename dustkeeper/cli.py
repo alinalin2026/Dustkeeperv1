@@ -18,6 +18,7 @@ from .l1fee import enrich_l1_fees
 from .magnifier import extract_candidate_functions_from_abi, find_native_caller_rewards, summarize_methods
 from .net import rpc
 from .probe import candidate_state_views, probe_contract
+from .selectors import describe
 from .sampler import (
     collect_selector_activity,
     find_block_by_timestamp,
@@ -320,6 +321,7 @@ def sample_era(args: argparse.Namespace) -> int:
         min_senders=args.min_senders,
         max_senders=args.max_senders,
         min_calls_per_sender=args.min_repeat,
+        drop_token_calls=not args.include_token_calls,
     )
     addresses = unique_addresses(ranked, args.limit)
 
@@ -334,9 +336,8 @@ def sample_era(args: argparse.Namespace) -> int:
     print(f"Top keeper-shaped candidates written to {args.output}:\n")
     for entry in ranked[: min(15, len(ranked))]:
         print(
-            f"  {entry.address} {entry.selector}  "
-            f"{entry.calls_per_sender:5.1f} calls/sender  "
-            f"({entry.distinct_senders} senders, {entry.calls} calls)"
+            f"  {entry.address}  {entry.calls_per_sender:5.1f} calls/sender  "
+            f"({entry.distinct_senders} senders, {entry.calls} calls)  {describe(entry.selector)}"
         )
     print(f"\nNext: dustkeeper scan-many {args.output} --chain {chain.slug} --max-pages 2")
     return 0
@@ -659,6 +660,10 @@ def build_parser() -> argparse.ArgumentParser:
     se.add_argument(
         "--min-repeat", type=float, default=2.0,
         help="Minimum calls per sender; a crowd each acting once is users, not automation",
+    )
+    se.add_argument(
+        "--include-token-calls", action="store_true",
+        help="Keep standard token and ownership selectors, which are normally dropped as noise",
     )
     se.add_argument("--limit", type=int, default=40, help="Maximum seed addresses to write")
     se.add_argument("--output", default="seeds.txt")

@@ -60,6 +60,27 @@ ratio is the signal and the crowd is what has to be excluded:
   hop, not a bounty.
 - `--min-repeat` (2.0) — calls per sender, the automation signature itself.
 
+The second run then returned token `transfer` in nine of fifteen rows, at up to
+22.7 calls per sender. Those pass every test above — an exchange hot wallet or a
+payout script calling `transfer` hundreds of times **is** automation — but it is
+automation moving its own funds, and nobody is paying those callers. Standard
+token and ownership selectors are therefore dropped outright, overridable with
+`--include-token-calls`.
+
+The selector table in `dustkeeper/selectors.py` is computed from signatures
+through keccak at import rather than hardcoded as hex, so it cannot drift from
+the hashes the rest of the tool computes, and recognised selectors are printed
+by name.
+
+### What this command can and cannot do
+
+It reads block data, which shows who called what. It cannot see native currency
+moving *back* to the caller — that needs receipts or traces. So it is a cheap
+noise filter that produces plausible candidates, not a test of whether anything
+paid. `scan-many` and the magnifier are that test, by joining internal
+transactions to callers. Do not expect `sample-era` output to be full of
+bounties; expect it to be worth scanning.
+
 Sampling had a second flaw the same run exposed. Blocks spread evenly across
 eighteen months sit ~17,000 apart, so a keeper firing every block still appears
 **once**, and repetition is invisible by construction. The command now reads

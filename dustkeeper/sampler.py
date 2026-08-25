@@ -31,6 +31,7 @@ from datetime import datetime, timezone
 from typing import Any, Callable
 
 from .net import rpc
+from .selectors import is_noise
 
 
 @dataclass
@@ -150,6 +151,7 @@ def rank_keeper_shaped(
     min_senders: int = 2,
     max_senders: int = 60,
     min_calls_per_sender: float = 2.0,
+    drop_token_calls: bool = True,
 ) -> list[SelectorActivity]:
     """Selectors that a small set of addresses called repeatedly.
 
@@ -161,12 +163,18 @@ def rank_keeper_shaped(
       transfer or a router hop, not a bounty;
     - at least `min_calls_per_sender`, because a crowd each acting once is
       users doing things for themselves, while automation repeats.
+
+    Standard token and ownership selectors are dropped outright. They pass all
+    three tests -- an exchange hot wallet calling `transfer` hundreds of times
+    is automation by any measure -- but it is automation moving its own funds,
+    and nobody is paying it.
     """
     candidates = [
         entry
         for entry in activity.values()
         if min_senders <= entry.distinct_senders <= max_senders
         and entry.calls_per_sender >= min_calls_per_sender
+        and not (drop_token_calls and is_noise(entry.selector))
     ]
     return sorted(
         candidates,
