@@ -11,6 +11,7 @@ from pathlib import Path
 from .chains import get_chain
 from .config import load_dotenv, require_env
 from .db import Database
+from .doctor import BAD, render, run_checks
 from .etherscan import Etherscan, pagination_truncated
 from .keepers import new_targets, profile_keeper
 from .l1fee import enrich_l1_fees
@@ -267,6 +268,13 @@ def _probe_line(address: str, result: dict) -> str:
     if blockers:
         detail += f" blocked on [{'; '.join(blockers[:2])}]"
     return f"{address} balance={eth(result.get('balance_wei', 0))} work={result.get('work_signal')}{detail}"
+
+
+def doctor(args: argparse.Namespace) -> int:
+    """Verify keys, connectivity and tooling before a long run wastes them."""
+    checks = run_checks(get_chain(args.chain))
+    print(render(checks))
+    return 1 if any(c.status == BAD for c in checks) else 0
 
 
 def trace_keepers(args: argparse.Namespace) -> int:
@@ -562,6 +570,10 @@ def build_parser() -> argparse.ArgumentParser:
     )
     tk.add_argument("--output", default="candidates.txt")
     tk.set_defaults(func=trace_keepers)
+
+    doc = sub.add_parser("doctor", help="Check keys, network and tooling before scanning")
+    doc.add_argument("--chain", default="ethereum")
+    doc.set_defaults(func=doctor)
 
     demo_p = sub.add_parser("demo", help="Run the magnifier on bundled fake data")
     demo_p.set_defaults(func=demo)

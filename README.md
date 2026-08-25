@@ -103,12 +103,34 @@ Alchemy currently documents a 30M-compute-unit monthly free tier. Foundry/Anvil 
 
 ## Setup
 
-Requires Python 3.11+.
+Requires Python 3.11+. On a fresh machine:
+
+```bash
+bash setup.sh
+```
+
+It checks the Python version, prompts for your keys, writes a `600`-mode
+`.env` (git-ignored), and runs the checks below. To do it by hand instead:
 
 ```bash
 cp .env.example .env
 # add ETHERSCAN_API_KEY and at least one RPC_URL_... value
 ```
+
+## Check before you scan
+
+```bash
+python -m dustkeeper doctor --chain ethereum
+```
+
+Every check answers one question that would otherwise surface as an opaque
+traceback halfway through a long run: is the key present, does the host answer,
+is the key valid, is the RPC pointed at the chain you think, does it serve
+archive state, and is `anvil` installed.
+
+Only missing or rejected keys and an unreachable or wrong-chain RPC block a
+scan. A non-archive node is a warning: `scan-many`, `trace-keepers` and `probe`
+all work without archive access, and only `replay --historical` needs it.
 
 For historical fork replay, install Foundry so `anvil` is available. Official docs: https://getfoundry.sh/
 
