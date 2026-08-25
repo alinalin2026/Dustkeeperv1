@@ -8,6 +8,11 @@ from .net import get_json
 
 API = "https://api.etherscan.io/v2/api"
 
+# Etherscan serves at most 10,000 rows across a paged account query, so
+# page * offset beyond that returns an error rather than more history.
+MAX_ROWS = 10_000
+PAGE_SIZE = 1000
+
 
 class Etherscan:
     def __init__(self, api_key: str, chain_id: int, min_interval: float = 0.36):
@@ -35,9 +40,33 @@ class Etherscan:
         result = self._call(module="contract", action="getsourcecode", address=address)
         return result[0] if result else {}
 
-    def _paged_account(self, action: str, address: str, max_pages: int, offset: int = 1000) -> list[dict[str, Any]]:
+    def resolved_source(self, address: str) -> tuple[dict[str, Any], str, str]:
+        """Return (proxy metadata, source to score, address the source came from).
+
+        A proxy's own source is a few lines of delegatecall and contains none of
+        the reward vocabulary the scorer looks for, so the implementation source
+        is fetched and scored instead when Etherscan reports one.
+        """
+        meta = self.source(address)
+        source = str(meta.get("SourceCode", ""))
+        implementation = str(meta.get("Implementation", "")).strip()
+        is_proxy = str(meta.get("Proxy", "")).strip() in ("1", "true", "True")
+        if not (is_proxy and implementation and implementation.lower() != address.lower()):
+            return meta, source, address
+        impl_meta = self.source(implementation)
+        impl_source = str(impl_meta.get("SourceCode", ""))
+        if not impl_source:
+            return meta, source, address
+        meta = dict(meta)
+        meta["ImplementationContractName"] = impl_meta.get("ContractName", "")
+        meta["ImplementationABI"] = impl_meta.get("ABI", "")
+        return meta, impl_source, implementation
+
+    def _paged_account(self, action: str, address: str, max_pages: int, offset: int = PAGE_SIZE) -> list[dict[str, Any]]:
+        allowed = max(1, MAX_ROWS // offset)
+        pages = min(max_pages, allowed)
         rows: list[dict[str, Any]] = []
-        for page in range(1, max_pages + 1):
+        for page in range(1, pages + 1):
             chunk = self._call(
                 module="account",
                 action=action,
@@ -60,3 +89,7 @@ class Etherscan:
 
     def internal_transactions(self, address: str, max_pages: int = 3) -> list[dict[str, Any]]:
         return self._paged_account("txlistinternal", address, max_pages=max_pages)
+
+
+def pagination_truncated(max_pages: int, offset: int = PAGE_SIZE) -> bool:
+    return max_pages * offset > MAX_ROWS

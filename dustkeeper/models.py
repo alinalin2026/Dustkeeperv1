@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from typing import Any
 
 
@@ -16,6 +16,9 @@ class RewardEvent:
     gas_cost_wei: int
     net_wei: int
     caller_sent_native: bool
+    # OP-stack L1 data fee, populated only when receipts are enriched over RPC.
+    l1_fee_wei: int = 0
+    l1_fee_known: bool = True
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -34,7 +37,8 @@ class MethodSummary:
     last_seen: int
     median_gap_seconds: int | None
     keyword_score: int
-    warnings: list[str]
+    warnings: list[str] = field(default_factory=list)
+    net_excludes_l1_data_fee: bool = False
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

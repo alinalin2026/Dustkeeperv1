@@ -11,9 +11,13 @@ Dustkeeper looks for historical transactions where a smart contract paid native 
 - Detects `contract -> outer caller` native payouts.
 - Groups payout patterns by function selector and caller diversity.
 - Scores reward-like source/ABI clues.
-- Saves JSON reports + SQLite history.
+- Follows a proxy to its implementation so upgradeable contracts are scored on real logic.
+- Subtracts the OP-stack L1 data fee so net profit on Base/Optimism is not overstated.
+- Saves JSON reports + SQLite history for both scans and replays.
 - Replays a historical transaction on a local Anvil fork.
 - Can replay from an alternate caller to test whether `msg.sender` appears permissionless.
+- Batch-scans a list of contracts, resuming where a previous run stopped.
+- Renders the V1 evidence table joining payout history to replay outcomes.
 - Can extract newly-created contract addresses from a small historical block range.
 
 ## What V1 deliberately does NOT do
@@ -69,7 +73,56 @@ python -m dustkeeper replay 0xYOUR_CONTRACT \
   --alt-caller
 ```
 
-The transaction is executed only inside a local Anvil fork.
+The transaction is executed only inside a local Anvil fork, and the outcome is
+saved to the database so `dustkeeper table` can report it.
+
+`--historical` forks at the block before the original transaction, which needs
+an **archive-capable RPC endpoint**. A standard node will fail with a missing
+trie node error on old blocks.
+
+## Batch scanning
+
+```bash
+python -m dustkeeper scan-many contracts.txt --chain ethereum --max-pages 2
+```
+
+One address per line; `#` comments and blank lines are ignored. Addresses already
+present in the database are skipped, so an interrupted run resumes for free.
+Use `--force` to re-scan.
+
+## The V1 evidence table
+
+This is the artefact `V1_SPEC.md` defines success by. It joins every stored scan
+to every stored replay, one row per contract/function that historically paid a
+caller:
+
+```bash
+python -m dustkeeper table --chain ethereum
+python -m dustkeeper table --format csv --output reports/candidates.csv
+python -m dustkeeper table --min-callers 3 --min-payouts 5 --limit 25
+```
+
+Rows are ranked by proven alternate-caller replay first, then successful
+historical replay, then keyword score and caller diversity. The `flags` column
+marks rows that need care:
+
+| flag | meaning |
+| --- | --- |
+| `refund-like` | some callers sent native currency in; the payout may be a refund, not a reward |
+| `access-control-clue` | the function's source context mentions `onlyOwner`/`onlyKeeper`/similar |
+| `no-l1-fee` | OP-stack chain scanned without `--with-l1-fee`; net profit is overstated |
+
+## L2 gas accuracy
+
+On Base and Optimism, `gasUsed * gasPrice` omits the L1 data fee, which was
+historically often larger than L2 execution cost. Pass `--with-l1-fee` to fetch
+it from receipts (one RPC call per payout, capped by `--l1-fee-limit`):
+
+```bash
+python -m dustkeeper magnify 0xCONTRACT --chain base --with-l1-fee
+```
+
+Arbitrum prices its L1 cost into `gasUsed` already, so it needs no enrichment.
 
 ## Small automatic discovery experiment
 

@@ -78,6 +78,8 @@ def find_native_caller_rewards(
     contract: str,
     normal_txs: list[dict[str, Any]],
     internal_txs: list[dict[str, Any]],
+    *,
+    l1_fee_known: bool = True,
 ) -> list[RewardEvent]:
     """Find historical transactions where the target contract sent native currency back to the outer caller.
 
@@ -129,6 +131,7 @@ def find_native_caller_rewards(
                 gas_cost_wei=gas_cost,
                 net_wei=reward - gas_cost - sent_value,
                 caller_sent_native=sent_value > 0,
+                l1_fee_known=l1_fee_known,
             )
         )
     return events
@@ -148,6 +151,9 @@ def summarize_methods(events: list[RewardEvent], source: str) -> list[MethodSumm
         keyword_score, warnings = source_keyword_score(source, fn)
         if any(x.caller_sent_native for x in group):
             warnings.append("some historical callers sent native currency into the contract")
+        missing_l1 = any(not x.l1_fee_known for x in group)
+        if missing_l1:
+            warnings.append("net excludes the OP-stack L1 data fee; run with --with-l1-fee")
         summaries.append(
             MethodSummary(
                 method_id=selector,
@@ -162,6 +168,7 @@ def summarize_methods(events: list[RewardEvent], source: str) -> list[MethodSumm
                 median_gap_seconds=int(statistics.median(gaps)) if gaps else None,
                 keyword_score=keyword_score,
                 warnings=warnings,
+                net_excludes_l1_data_fee=missing_l1,
             )
         )
 

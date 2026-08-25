@@ -1,0 +1,152 @@
+"""End-to-end check that scan-many -> table produces the V1 evidence table.
+
+The Etherscan client is stubbed, so this runs with no API key and no network.
+"""
+
+import argparse
+import io
+import tempfile
+import unittest
+from contextlib import redirect_stdout, redirect_stderr
+from pathlib import Path
+from unittest import mock
+
+from dustkeeper import cli
+from dustkeeper.db import Database
+
+CONTRACT = "0x1111111111111111111111111111111111111111"
+OTHER = "0x2222222222222222222222222222222222222222"
+CALLER_A = "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+CALLER_B = "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+
+SOURCE = "function settle(uint256 id) external { payable(msg.sender).transfer(executionFee[id]); }"
+
+
+def _tx(tx_hash, caller, to=CONTRACT):
+    return {
+        "hash": tx_hash, "from": caller, "to": to, "value": "0", "blockNumber": "100",
+        "timeStamp": "1700000000", "gasPrice": "1000000000", "gasUsed": "50000",
+        "isError": "0", "methodId": "0x11112222", "functionName": "settle(uint256 id)",
+    }
+
+
+def _internal(tx_hash, recipient):
+    return {"hash": tx_hash, "from": CONTRACT, "to": recipient, "value": "300000000000000", "isError": "0"}
+
+
+class FakeEtherscan:
+    def __init__(self, *_args, **_kwargs):
+        pass
+
+    def resolved_source(self, address):
+        if address.lower() == CONTRACT:
+            return {"ContractName": "RewardMachine", "ABI": "[]", "Proxy": "0"}, SOURCE, address
+        return {"ContractName": "Boring", "ABI": "[]", "Proxy": "0"}, "contract Boring {}", address
+
+    def normal_transactions(self, address, max_pages=3):
+        if address.lower() == CONTRACT:
+            return [_tx("0xaaa", CALLER_A), _tx("0xbbb", CALLER_B)]
+        return [_tx("0xccc", CALLER_A, to=OTHER)]
+
+    def internal_transactions(self, address, max_pages=3):
+        if address.lower() == CONTRACT:
+            return [_internal("0xaaa", CALLER_A), _internal("0xbbb", CALLER_B)]
+        return []
+
+
+class PipelineTests(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.root = Path(self.dir.name)
+        self.db_path = str(self.root / "t.sqlite3")
+        self.list_path = self.root / "contracts.txt"
+        self.list_path.write_text(
+            f"{CONTRACT}\n# a comment\n{OTHER}  # trailing note\nnot-an-address\n{CONTRACT}\n"
+        )
+        self._cwd = Path.cwd()
+        import os
+        os.chdir(self.root)  # scan-many writes reports/ relative to cwd
+
+    def tearDown(self):
+        import os
+        os.chdir(self._cwd)
+        self.dir.cleanup()
+
+    def _scan_args(self, **over):
+        args = dict(
+            input=str(self.list_path), chain="base", max_pages=1, database=self.db_path,
+            with_l1_fee=False, l1_fee_limit=50, force=False, sleep=0.0,
+        )
+        args.update(over)
+        return argparse.Namespace(**args)
+
+    def _table_args(self, **over):
+        args = dict(
+            chain="base", database=self.db_path, format="markdown", output=None,
+            min_callers=1, min_payouts=1, limit=0,
+        )
+        args.update(over)
+        return argparse.Namespace(**args)
+
+    def _run_scan(self, **over):
+        with mock.patch.object(cli, "Etherscan", FakeEtherscan), \
+             mock.patch.object(cli, "require_env", return_value="key"), \
+             redirect_stdout(io.StringIO()) as out, redirect_stderr(io.StringIO()):
+            code = cli.scan_many(self._scan_args(**over))
+        return code, out.getvalue()
+
+    def test_scan_many_then_table_yields_evidence_rows(self):
+        code, out = self._run_scan()
+        self.assertEqual(code, 0)
+        self.assertIn("scanned=2", out)
+        self.assertIn("with_payouts=1", out)
+
+        with redirect_stdout(io.StringIO()) as table_out:
+            cli.table(self._table_args())
+        rendered = table_out.getvalue()
+        self.assertIn("0x11112222", rendered)
+        self.assertIn("RewardMachine", rendered)
+        # Two unique callers were joined from the internal transactions.
+        self.assertRegex(rendered, r"\|\s*2\s*\|\s*2\s*\|")
+
+    def test_duplicate_and_malformed_lines_are_ignored(self):
+        _, out = self._run_scan()
+        self.assertIn("total=2", out)
+
+    def test_second_run_resumes_instead_of_rescanning(self):
+        self._run_scan()
+        _, out = self._run_scan()
+        self.assertIn("scanned=0", out)
+        self.assertIn("skipped=2", out)
+
+    def test_force_rescans(self):
+        self._run_scan()
+        _, out = self._run_scan(force=True)
+        self.assertIn("scanned=2", out)
+
+    def test_replay_outcome_appears_in_the_table(self):
+        self._run_scan()
+        db = Database(self.db_path)
+        db.save_replay("base", CONTRACT, "0xaaa", "0x11112222", 99, {
+            "original_caller_replay": {"success": True, "gas_used": 50000, "gas_cost_wei": 1,
+                                       "inferred_gross_native_reward_wei": 300000000000000},
+            "alternate_caller_replay": {"success": True, "gas_used": 50000, "gas_cost_wei": 1,
+                                        "inferred_gross_native_reward_wei": 300000000000000},
+        })
+        db.close()
+        with redirect_stdout(io.StringIO()) as table_out:
+            cli.table(self._table_args(format="csv"))
+        rows = table_out.getvalue().splitlines()
+        header, first = rows[0].split(","), rows[1].split(",")
+        record = dict(zip(header, first))
+        self.assertEqual(record["replay"], "yes")
+        self.assertEqual(record["alt_replay"], "yes")
+
+    def test_reports_are_written_per_contract(self):
+        self._run_scan()
+        written = sorted(p.name for p in (self.root / "reports").glob("*.json"))
+        self.assertEqual(written, [f"base-{CONTRACT}.json", f"base-{OTHER}.json"])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -4,31 +4,67 @@ import argparse
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
 from .chains import get_chain
 from .config import load_dotenv, require_env
 from .db import Database
-from .etherscan import Etherscan
+from .etherscan import Etherscan, pagination_truncated
+from .l1fee import enrich_l1_fees
 from .magnifier import extract_candidate_functions_from_abi, find_native_caller_rewards, summarize_methods
 from .net import rpc
-from .reporting import print_report
+from .reporting import (
+    build_candidate_rows,
+    print_report,
+    render_csv_table,
+    render_markdown_table,
+)
 from .simulator import simulate_transaction
 
 
-def magnify(args: argparse.Namespace) -> int:
-    chain = get_chain(args.chain)
-    key = require_env("ETHERSCAN_API_KEY")
-    client = Etherscan(key, chain.chain_id)
-    address = args.address.lower()
+def _scan_one(
+    client: Etherscan,
+    chain,
+    address: str,
+    *,
+    max_pages: int,
+    with_l1_fee: bool,
+    l1_fee_limit: int,
+) -> dict:
+    """Fetch, analyse and package one contract. Returns the report dict."""
+    source_meta, source, source_address = client.resolved_source(address)
+    abi = str(source_meta.get("ImplementationABI") or source_meta.get("ABI", ""))
+    normal = client.normal_transactions(address, max_pages=max_pages)
+    internal = client.internal_transactions(address, max_pages=max_pages)
 
-    source_meta = client.source(address)
-    source = str(source_meta.get("SourceCode", ""))
-    abi = str(source_meta.get("ABI", ""))
-    normal = client.normal_transactions(address, max_pages=args.max_pages)
-    internal = client.internal_transactions(address, max_pages=args.max_pages)
-    events = find_native_caller_rewards(address, normal, internal)
+    rpc_url = os.getenv(chain.rpc_env, "").strip()
+    # On OP-stack chains the L1 data fee is missing until receipts are fetched.
+    l1_known = not chain.op_stack
+    events = find_native_caller_rewards(address, normal, internal, l1_fee_known=l1_known)
+
+    l1_notes: list[str] = []
+    if chain.op_stack and with_l1_fee and events:
+        if not rpc_url:
+            l1_notes.append(f"--with-l1-fee needs {chain.rpc_env}; net still excludes the L1 data fee")
+        else:
+            enriched, errors = enrich_l1_fees(rpc_url, events, l1_fee_limit)
+            l1_notes.append(f"L1 data fee applied to {enriched}/{len(events)} payout transactions")
+            if len(events) > l1_fee_limit:
+                l1_notes.append(f"only the first {l1_fee_limit} payouts were enriched (--l1-fee-limit)")
+            l1_notes.extend(f"l1Fee lookup failed {e}" for e in errors[:5])
+
     summaries = summarize_methods(events, source)
+
+    limits = [
+        "V1 recognizes native-currency payouts to outer callers only.",
+        "Payouts routed through an intermediary contract are not detected yet.",
+        "Historical payout pattern is a clue, not proof of permissionless authorization.",
+        "Only the fetched transaction-history pages were examined.",
+    ]
+    if pagination_truncated(max_pages):
+        limits.append("Etherscan caps a paged account query at 10,000 rows; older history was not read.")
+    limits.extend(l1_notes)
 
     report = {
         "chain": chain.slug,
@@ -38,34 +74,156 @@ def magnify(args: argparse.Namespace) -> int:
         "verified_source": bool(source),
         "proxy": source_meta.get("Proxy", ""),
         "implementation": source_meta.get("Implementation", ""),
+        "source_scored_from": source_address,
         "normal_transactions_examined": len(normal),
         "internal_transactions_examined": len(internal),
         "reward_events": [x.to_dict() for x in events],
         "method_summaries": [x.to_dict() for x in summaries],
         "abi_candidates": extract_candidate_functions_from_abi(abi, source),
-        "limits": [
-            "V1 recognizes native-currency payouts to outer callers only.",
-            "Historical payout pattern is a clue, not proof of permissionless authorization.",
-            "Only the fetched transaction-history pages were examined.",
-        ],
+        "limits": limits,
     }
 
-    if os.getenv(chain.rpc_env):
+    if rpc_url:
         try:
-            bal = rpc(os.environ[chain.rpc_env], "eth_getBalance", [address, "latest"])
+            bal = rpc(rpc_url, "eth_getBalance", [address, "latest"])
             report["current_native_balance_wei"] = int(bal, 16)
         except Exception as exc:
             report["rpc_warning"] = str(exc)
+    return report
 
+
+def magnify(args: argparse.Namespace) -> int:
+    chain = get_chain(args.chain)
+    key = require_env("ETHERSCAN_API_KEY")
+    client = Etherscan(key, chain.chain_id)
+    address = args.address.lower()
+
+    report = _scan_one(
+        client,
+        chain,
+        address,
+        max_pages=args.max_pages,
+        with_l1_fee=args.with_l1_fee,
+        l1_fee_limit=args.l1_fee_limit,
+    )
     print_report(report)
+
     out = Path(args.output) if args.output else Path("reports") / f"{chain.slug}-{address}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2), encoding="utf-8")
     db = Database(args.database)
-    scan_id = db.save_scan(chain.slug, address, str(source_meta.get("ContractName", "")), report)
+    scan_id = db.save_scan(chain.slug, address, str(report.get("contract_name", "")), report)
     db.close()
     print(f"Saved report: {out}")
     print(f"Saved database scan id: {scan_id}")
+    return 0
+
+
+def scan_many(args: argparse.Namespace) -> int:
+    """Magnify a list of contracts, skipping ones already scanned, never aborting on one failure."""
+    chain = get_chain(args.chain)
+    key = require_env("ETHERSCAN_API_KEY")
+    client = Etherscan(key, chain.chain_id)
+
+    raw = Path(args.input).read_text(encoding="utf-8").splitlines()
+    addresses: list[str] = []
+    seen: set[str] = set()
+    for line in raw:
+        candidate = line.strip().split("#", 1)[0].strip().lower()
+        if not candidate.startswith("0x") or len(candidate) != 42:
+            continue
+        if candidate not in seen:
+            seen.add(candidate)
+            addresses.append(candidate)
+    if not addresses:
+        print(f"No contract addresses found in {args.input}", file=sys.stderr)
+        return 1
+
+    db = Database(args.database)
+    already = set() if args.force else db.scanned_addresses(chain.slug)
+    reports_dir = Path("reports")
+    reports_dir.mkdir(parents=True, exist_ok=True)
+
+    scanned = skipped = failed = with_payouts = 0
+    for index, address in enumerate(addresses, 1):
+        if address in already:
+            skipped += 1
+            print(f"[{index}/{len(addresses)}] {address} already scanned, skipping", file=sys.stderr)
+            continue
+        try:
+            report = _scan_one(
+                client,
+                chain,
+                address,
+                max_pages=args.max_pages,
+                with_l1_fee=args.with_l1_fee,
+                l1_fee_limit=args.l1_fee_limit,
+            )
+        except Exception as exc:
+            failed += 1
+            print(f"[{index}/{len(addresses)}] {address} FAILED: {exc}", file=sys.stderr)
+            continue
+        methods = report.get("method_summaries", [])
+        if methods:
+            with_payouts += 1
+        db.save_scan(chain.slug, address, str(report.get("contract_name", "")), report)
+        (reports_dir / f"{chain.slug}-{address}.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+        scanned += 1
+        top = methods[0] if methods else None
+        label = f"{top.get('function_name') or top.get('method_id')}" if top else "no caller payouts"
+        print(f"[{index}/{len(addresses)}] {address} {len(methods)} method(s); top: {label}", file=sys.stderr)
+        if args.sleep:
+            time.sleep(args.sleep)
+    db.close()
+
+    print(
+        f"\nscanned={scanned} with_payouts={with_payouts} skipped={skipped} failed={failed} "
+        f"total={len(addresses)}"
+    )
+    print("Next: dustkeeper table --chain " + chain.slug)
+    return 0
+
+
+def table(args: argparse.Namespace) -> int:
+    """Render the V1 success-criterion evidence table from stored scans and replays."""
+    db = Database(args.database)
+    chain_filter = get_chain(args.chain).slug if args.chain else None
+    scans = []
+    replays_by_key: dict[tuple[str, str], dict] = {}
+    for row in db.latest_scans(chain_filter):
+        try:
+            report = json.loads(row["report_json"])
+        except json.JSONDecodeError:
+            continue
+        scans.append(
+            {
+                "chain": row["chain"],
+                "address": row["address"],
+                "contract_name": row["contract_name"],
+                "report": report,
+            }
+        )
+        replays_by_key[(row["chain"], str(row["address"]).lower())] = db.replay_outcomes(
+            row["chain"], row["address"]
+        )
+    db.close()
+
+    rows = build_candidate_rows(
+        scans,
+        replays_by_key,
+        min_callers=args.min_callers,
+        min_payouts=args.min_payouts,
+    )
+    if args.limit:
+        rows = rows[: args.limit]
+
+    rendered = render_csv_table(rows) if args.format == "csv" else render_markdown_table(rows)
+    if args.output:
+        Path(args.output).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.output).write_text(rendered, encoding="utf-8")
+        print(f"Wrote {len(rows)} row(s) to {args.output}")
+    else:
+        print(rendered)
     return 0
 
 
@@ -86,6 +244,12 @@ def replay(args: argparse.Namespace) -> int:
         alt = simulate_transaction(upstream, tx, fork_block=fork_block, alternate_caller=True)
         result["alternate_caller_replay"] = alt.to_dict()
     print(json.dumps(result, indent=2))
+
+    method_id = str(tx.get("input") or "0x")[:10]
+    db = Database(args.database)
+    replay_id = db.save_replay(chain.slug, args.address, args.tx_hash, method_id, fork_block, result)
+    db.close()
+    print(f"Saved database replay id: {replay_id}", file=sys.stderr)
     return 0
 
 
@@ -107,6 +271,7 @@ def discover_creations(args: argparse.Namespace) -> int:
         print(f"block {number}: cumulative creations {len(found)}", file=sys.stderr)
     Path(args.output).write_text("\n".join(found) + ("\n" if found else ""), encoding="utf-8")
     print(f"Found {len(found)} contract creations -> {args.output}")
+    print("Note: only top-level deploys are seen; factory/clone deployments are missed.", file=sys.stderr)
     return 0
 
 
@@ -130,6 +295,9 @@ def demo(_: argparse.Namespace) -> int:
         "abi_candidates": [],
     }
     print_report(report)
+    print("Evidence table for this scan:\n")
+    rows = build_candidate_rows([{"chain": "demo", "address": address, "contract_name": "RewardMachine", "report": report}], {})
+    print(render_markdown_table(rows))
     return 0
 
 
@@ -137,18 +305,45 @@ def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="dustkeeper", description="Read-only EVM reward archaeology tool")
     sub = p.add_subparsers(dest="command", required=True)
 
+    def add_scan_flags(parser: argparse.ArgumentParser) -> None:
+        parser.add_argument("--chain", default="base")
+        parser.add_argument("--max-pages", type=int, default=3, help="Etherscan pages per transaction endpoint")
+        parser.add_argument("--database", default="dustkeeper.sqlite3")
+        parser.add_argument(
+            "--with-l1-fee",
+            action="store_true",
+            help="Fetch OP-stack L1 data fees over RPC so net profit is not overstated (1 RPC call per payout)",
+        )
+        parser.add_argument("--l1-fee-limit", type=int, default=50, help="Cap on L1 fee receipt lookups per contract")
+
     m = sub.add_parser("magnify", help="Inspect one contract for historical caller-payout patterns")
     m.add_argument("address")
-    m.add_argument("--chain", default="base")
-    m.add_argument("--max-pages", type=int, default=3, help="Etherscan pages per transaction endpoint")
     m.add_argument("--output")
-    m.add_argument("--database", default="dustkeeper.sqlite3")
+    add_scan_flags(m)
     m.set_defaults(func=magnify)
+
+    sm = sub.add_parser("scan-many", help="Magnify every contract listed in a file, resuming past work")
+    sm.add_argument("input", help="File with one contract address per line; # comments allowed")
+    sm.add_argument("--force", action="store_true", help="Re-scan addresses already present in the database")
+    sm.add_argument("--sleep", type=float, default=0.0, help="Extra seconds to wait between contracts")
+    add_scan_flags(sm)
+    sm.set_defaults(func=scan_many)
+
+    t = sub.add_parser("table", help="Render the V1 evidence table from stored scans and replays")
+    t.add_argument("--chain", default=None, help="Limit to one chain (default: all)")
+    t.add_argument("--database", default="dustkeeper.sqlite3")
+    t.add_argument("--format", choices=("markdown", "csv"), default="markdown")
+    t.add_argument("--output", help="Write to a file instead of stdout")
+    t.add_argument("--min-callers", type=int, default=1, help="Drop methods below this many unique callers")
+    t.add_argument("--min-payouts", type=int, default=1, help="Drop methods below this many historical payouts")
+    t.add_argument("--limit", type=int, default=0, help="Keep only the top N rows")
+    t.set_defaults(func=table)
 
     r = sub.add_parser("replay", help="Replay one historical call on a local Anvil fork")
     r.add_argument("address")
     r.add_argument("--tx-hash", required=True)
     r.add_argument("--chain", default="base")
+    r.add_argument("--database", default="dustkeeper.sqlite3")
     r.add_argument("--historical", action="store_true", help="Fork at block immediately before original transaction")
     r.add_argument("--alt-caller", action="store_true", help="Also replay from a different address")
     r.set_defaults(func=replay)
