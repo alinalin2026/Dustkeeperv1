@@ -41,6 +41,8 @@ class MethodSummary:
     keyword_score: int
     sample_calldata: str = ""
     economics: dict[str, Any] = field(default_factory=dict)
+    reward_cv: float = 0.0
+    self_service: bool = False
     warnings: list[str] = field(default_factory=list)
     net_excludes_l1_data_fee: bool = False
 

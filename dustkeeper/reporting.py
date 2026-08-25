@@ -151,6 +151,10 @@ def build_candidate_rows(
                 flags.append("refund-like")
             if idle != "?" and int(idle) < 90:
                 flags.append("still-active")
+            if method.get("self_service"):
+                flags.append("self-service")
+            if method.get("unique_callers", 0) <= 1:
+                flags.append("single-caller")
             economics = method.get("economics") or {}
             if economics.get("resurrection"):
                 flags.append("resurrected")
@@ -194,6 +198,11 @@ def build_candidate_rows(
             # Waiting makes a ramping reward bigger, not the queue emptier.
             1 if "ramping" in row["flags"] else 0,
             1 if "resurrected" in row["flags"] else 0,
+            # A single caller is almost always the owner withdrawing their own
+            # funds, not a permissionless mechanism -- demoted, not dropped,
+            # since a genuinely rare one-off bounty would look the same.
+            0 if "single-caller" in row["flags"] else 1,
+            0 if "self-service" in row["flags"] else 1,
             0 if row["alive"] == "no" else 1,
             1 if row["balance"] not in ("-", "0.00000000") else 0,
             1 if row["alt_replay"] == "yes" else 0,

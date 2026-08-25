@@ -27,6 +27,17 @@ POSITIVE_WORDS = {
     "msg.sender": 5,
 }
 
+# Functions where the caller receives money they deposited themselves --
+# unwrapping WETH, exiting a vault, redeeming a position -- pass the same
+# money-first filter as a caller reward: the contract sends native currency
+# to whoever called it. The two are opposite in meaning. A fixed bounty pays
+# roughly the same amount every time; a self-service withdrawal pays back
+# whatever that caller happened to put in, so payout size varies with the
+# caller rather than the mechanism. High variance on a withdrawal-shaped
+# name is the signature of "give me my own money back," not a bounty.
+SELF_SERVICE_WORDS = ("withdraw", "unwrap", "redeem", "exit", "unstake")
+SELF_SERVICE_CV_THRESHOLD = 0.5
+
 ACCESS_WORDS = (
     "onlyowner",
     "onlyrole",
@@ -60,6 +71,21 @@ def _function_context(source: str, function_name: str) -> str:
     start = max(0, match.start() - 250)
     end = min(len(source), match.start() + 1800)
     return source[start:end] + "\n" + function_name
+
+
+def looks_self_service(function_name: str) -> bool:
+    bare = function_name.split("(", 1)[0].lower()
+    return any(word in bare for word in SELF_SERVICE_WORDS)
+
+
+def reward_coefficient_of_variation(rewards: list[int]) -> float:
+    """Spread of payout size relative to its mean, 0 when undefined."""
+    if len(rewards) < 2:
+        return 0.0
+    mean = statistics.fmean(rewards)
+    if mean <= 0:
+        return 0.0
+    return round(statistics.pstdev(rewards) / mean, 3)
 
 
 def source_keyword_score(source: str, function_name: str = "") -> tuple[int, list[str]]:
@@ -159,6 +185,14 @@ def summarize_methods(
         missing_l1 = any(not x.l1_fee_known for x in group)
         if missing_l1:
             warnings.append("net excludes the OP-stack L1 data fee; run with --with-l1-fee")
+
+        cv = reward_coefficient_of_variation(rewards)
+        self_service = looks_self_service(fn) and cv > SELF_SERVICE_CV_THRESHOLD
+        if self_service:
+            warnings.append(
+                "payout size varies with the caller on a withdrawal-shaped name -- "
+                "likely callers withdrawing their own deposited funds, not a bounty"
+            )
         summaries.append(
             MethodSummary(
                 method_id=selector,
@@ -174,22 +208,27 @@ def summarize_methods(
                 keyword_score=keyword_score,
                 sample_calldata=next((x.input_data for x in group if x.input_data), ""),
                 economics=analyse(group, current_gas_price_wei).to_dict(),
+                reward_cv=cv,
+                self_service=self_service,
                 warnings=warnings,
                 net_excludes_l1_data_fee=missing_l1,
             )
         )
 
-    def rank(s: MethodSummary) -> tuple[int, int, float]:
+    def rank(s: MethodSummary) -> tuple[int, int, int, float]:
         # Measured economics outrank a text heuristic. keyword_score is a guess
         # about what source code means; ramp and resurrection are computed from
         # what the contract actually paid, so they take strict precedence
-        # rather than competing on the same scale.
+        # rather than competing on the same scale. self_service is a demotion,
+        # not an exclusion -- the heuristic can be wrong -- so it sorts below
+        # otherwise-equal rows rather than being dropped.
         economics = s.economics or {}
         diversity = math.log10(max(1, s.unique_callers)) * 10
         history = math.log10(max(1, s.events)) * 10
         return (
             1 if economics.get("ramp") == "ramping" else 0,
             1 if economics.get("resurrection") else 0,
+            0 if s.self_service else 1,
             s.keyword_score + diversity + history,
         )
 

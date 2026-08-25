@@ -72,6 +72,31 @@ through keccak at import rather than hardcoded as hex, so it cannot drift from
 the hashes the rest of the tool computes, and recognised selectors are printed
 by name.
 
+### Two false-positive classes the first real scan surfaced
+
+Both pass the money-first filter — the contract sends native currency to
+whoever called it — but neither is a permissionless caller reward.
+
+**Owner withdrawal.** `withdrawEth(uint256)`, `claimProfits()` and similar
+showed up with exactly one payout to exactly one caller. That is the contract
+owner taking their own money out, not an arbitrary caller earning a fee.
+`unique_callers <= 1` is flagged `single-caller` and demoted in ranking rather
+than dropped, since a genuinely rare one-off bounty would look identical from
+the outside and should stay visible under `--min-callers`.
+
+**Self-service withdrawal.** The sharper case: WETH's `withdraw(uint256)`
+returned in the same scan with 70 distinct callers across 118 payouts —
+diverse, repeated, exactly the shape a keeper scan looks for. Every one of
+those payouts was a user unwrapping WETH they had deposited themselves.
+`unique_callers` cannot tell this apart from a real bounty; the payout amounts
+can. A fixed bounty pays roughly the same amount every time. A self-service
+withdrawal pays back whatever that specific caller happened to put in, so the
+variance is high. Dustkeeper computes the coefficient of variation of payout
+size per method and flags `self_service` when a withdrawal-shaped name
+(`withdraw`, `unwrap`, `redeem`, `exit`, `unstake`) combines with high variance.
+Both signals are demotions in ranking, not exclusions — the heuristic can be
+wrong in either direction, so the row stays visible rather than disappearing.
+
 ### The sampling bias, stated plainly
 
 `sample-era` selects contracts that were **busy** in the chosen era. Busy
@@ -360,6 +385,8 @@ The `flags` column marks rows that need care:
 | `ramping` | payouts grow with delay — waiting increases the prize |
 | `resurrected` | was marginal when abandoned, comfortably profitable at today's gas |
 | `still-active` | paid a caller within 90 days — it has a keeper, it is not forgotten |
+| `single-caller` | only one address has ever been paid — almost always the owner withdrawing their own funds |
+| `self-service` | payout size varies with the caller on a withdrawal-shaped name — likely their own deposited funds, not a bounty |
 | `killed` | probing found no code or no balance |
 | `unprobed` | current state unknown; run `dustkeeper probe` |
 

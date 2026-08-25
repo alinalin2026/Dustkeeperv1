@@ -177,5 +177,37 @@ class AbandonmentTests(unittest.TestCase):
         self.assertEqual(build_candidate_rows(scans, {}, {}, min_idle_days=365), [])
 
 
+class NewFalsePositiveFlagsTests(unittest.TestCase):
+    """The two classes the first real scan exposed: owner-only withdrawals
+    (unique_callers=1) and self-service withdrawals (WETH-shaped)."""
+
+    def test_single_caller_is_flagged(self):
+        rows = build_candidate_rows([scan(unique_callers=1)], {}, {})
+        self.assertIn("single-caller", rows[0]["flags"])
+
+    def test_diverse_callers_are_not_flagged_single_caller(self):
+        rows = build_candidate_rows([scan(unique_callers=5)], {}, {})
+        self.assertNotIn("single-caller", rows[0]["flags"])
+
+    def test_self_service_flag_passes_through_from_the_summary(self):
+        rows = build_candidate_rows([scan(self_service=True)], {}, {})
+        self.assertIn("self-service", rows[0]["flags"])
+
+    def test_single_caller_and_self_service_rank_below_a_clean_row(self):
+        clean = scan()
+        clean["report"]["method_summaries"][0]["method_id"] = "0xclean"
+        flawed = scan(unique_callers=1, self_service=True, keyword_score=99)
+        flawed["report"]["method_summaries"][0]["method_id"] = "0xflawed"
+        merged = {
+            "chain": "base", "address": "0xabc", "contract_name": "C",
+            "report": {"chain": "base", "address": "0xabc", "method_summaries": [
+                clean["report"]["method_summaries"][0],
+                flawed["report"]["method_summaries"][0],
+            ]},
+        }
+        rows = build_candidate_rows([merged], {}, {})
+        self.assertEqual(rows[0]["method_id"], "0xclean")
+
+
 if __name__ == "__main__":
     unittest.main()
