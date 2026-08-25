@@ -67,7 +67,13 @@ def _scan_one(
                 l1_notes.append(f"only the first {l1_fee_limit} payouts were enriched (--l1-fee-limit)")
             l1_notes.extend(f"l1Fee lookup failed {e}" for e in errors[:5])
 
-    summaries = summarize_methods(events, source)
+    current_gas = 0
+    if rpc_url:
+        try:
+            current_gas = int(rpc(rpc_url, "eth_gasPrice"), 16)
+        except Exception as exc:
+            l1_notes.append(f"current gas price unavailable: {exc}")
+    summaries = summarize_methods(events, source, current_gas)
 
     limits = [
         "V1 recognizes native-currency payouts to outer callers only.",

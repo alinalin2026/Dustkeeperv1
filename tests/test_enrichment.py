@@ -10,7 +10,7 @@ from dustkeeper.models import RewardEvent
 def event(tx_hash="0xaaa", net=1000, l1_known=False):
     return RewardEvent(
         tx_hash=tx_hash, block_number=1, timestamp=1, caller="0xc", method_id="0x1111",
-        function_name="settle()", reward_wei=5000, gas_cost_wei=4000, net_wei=net,
+        function_name="settle()", reward_wei=5000, gas_used=100, gas_cost_wei=4000, net_wei=net,
         caller_sent_native=False, l1_fee_known=l1_known,
     )
 

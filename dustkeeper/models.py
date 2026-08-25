@@ -13,6 +13,7 @@ class RewardEvent:
     method_id: str
     function_name: str
     reward_wei: int
+    gas_used: int
     gas_cost_wei: int
     net_wei: int
     caller_sent_native: bool
@@ -39,6 +40,7 @@ class MethodSummary:
     median_gap_seconds: int | None
     keyword_score: int
     sample_calldata: str = ""
+    economics: dict[str, Any] = field(default_factory=dict)
     warnings: list[str] = field(default_factory=list)
     net_excludes_l1_data_fee: bool = False
 

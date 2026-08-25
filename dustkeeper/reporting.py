@@ -59,6 +59,8 @@ TABLE_COLUMNS = [
     "balance",
     "work_now",
     "idle_days",
+    "ramp",
+    "breakeven_gwei",
     "method_id",
     "payouts",
     "unique_callers",
@@ -76,6 +78,10 @@ def _tick(value: bool | None) -> str:
     if value is None:
         return "-"
     return "yes" if value else "no"
+
+
+def _gwei(wei: int) -> str:
+    return f"{wei / 10**9:.2f}" if wei else "-"
 
 
 def _idle_days(last_seen: int, now: int | None = None) -> str:
@@ -133,6 +139,11 @@ def build_candidate_rows(
                 flags.append("access-control-clue")
             if any("sent native currency into" in w for w in method.get("warnings", [])):
                 flags.append("refund-like")
+            economics = method.get("economics") or {}
+            if economics.get("resurrection"):
+                flags.append("resurrected")
+            if economics.get("ramp") == "ramping":
+                flags.append("ramping")
             if probe and probe.get("kill_reason"):
                 flags.append("killed")
             if not probe:
@@ -147,6 +158,8 @@ def build_candidate_rows(
                     "balance": "-" if not probe else eth(probe.get("balance_wei", 0)),
                     "work_now": "-" if not probe else str(probe.get("work_signal", "unknown")),
                     "idle_days": _idle_days(method.get("last_seen", 0), now),
+                    "ramp": (method.get("economics") or {}).get("ramp", "unknown"),
+                    "breakeven_gwei": _gwei((method.get("economics") or {}).get("break_even_gas_wei", 0)),
                     "method_id": method.get("method_id", ""),
                     "payouts": method.get("events", 0),
                     "unique_callers": method.get("unique_callers", 0),
@@ -166,6 +179,9 @@ def build_candidate_rows(
         return (
             1 if row["work_now"] == "yes" else 0,
             1 if row["work_now"] == "precursor" else 0,
+            # Waiting makes a ramping reward bigger, not the queue emptier.
+            1 if "ramping" in row["flags"] else 0,
+            1 if "resurrected" in row["flags"] else 0,
             0 if row["alive"] == "no" else 1,
             1 if row["balance"] not in ("-", "0.00000000") else 0,
             1 if row["alt_replay"] == "yes" else 0,

@@ -285,6 +285,8 @@ The `flags` column marks rows that need care:
 | `refund-like` | some callers sent native currency in; the payout may be a refund, not a reward |
 | `access-control-clue` | the function's source context mentions `onlyOwner`/`onlyKeeper`/similar |
 | `no-l1-fee` | OP-stack chain scanned without `--with-l1-fee`; net profit is overstated |
+| `ramping` | payouts grow with delay — waiting increases the prize |
+| `resurrected` | was marginal when abandoned, comfortably profitable at today's gas |
 | `killed` | probing found no code or no balance |
 | `unprobed` | current state unknown; run `dustkeeper probe` |
 

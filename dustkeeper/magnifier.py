@@ -6,6 +6,7 @@ import statistics
 from collections import defaultdict
 from typing import Any
 
+from .economics import analyse
 from .models import MethodSummary, RewardEvent
 
 
@@ -128,6 +129,7 @@ def find_native_caller_rewards(
                 method_id=method_id,
                 function_name=str(tx.get("functionName", "")),
                 reward_wei=reward,
+                gas_used=gas_used,
                 gas_cost_wei=gas_cost,
                 net_wei=reward - gas_cost - sent_value,
                 caller_sent_native=sent_value > 0,
@@ -138,7 +140,9 @@ def find_native_caller_rewards(
     return events
 
 
-def summarize_methods(events: list[RewardEvent], source: str) -> list[MethodSummary]:
+def summarize_methods(
+    events: list[RewardEvent], source: str, current_gas_price_wei: int = 0
+) -> list[MethodSummary]:
     grouped: dict[str, list[RewardEvent]] = defaultdict(list)
     for event in events:
         grouped[event.method_id].append(event)
@@ -169,15 +173,25 @@ def summarize_methods(events: list[RewardEvent], source: str) -> list[MethodSumm
                 median_gap_seconds=int(statistics.median(gaps)) if gaps else None,
                 keyword_score=keyword_score,
                 sample_calldata=next((x.input_data for x in group if x.input_data), ""),
+                economics=analyse(group, current_gas_price_wei).to_dict(),
                 warnings=warnings,
                 net_excludes_l1_data_fee=missing_l1,
             )
         )
 
-    def rank(s: MethodSummary) -> float:
+    def rank(s: MethodSummary) -> tuple[int, int, float]:
+        # Measured economics outrank a text heuristic. keyword_score is a guess
+        # about what source code means; ramp and resurrection are computed from
+        # what the contract actually paid, so they take strict precedence
+        # rather than competing on the same scale.
+        economics = s.economics or {}
         diversity = math.log10(max(1, s.unique_callers)) * 10
         history = math.log10(max(1, s.events)) * 10
-        return s.keyword_score + diversity + history
+        return (
+            1 if economics.get("ramp") == "ramping" else 0,
+            1 if economics.get("resurrection") else 0,
+            s.keyword_score + diversity + history,
+        )
 
     return sorted(summaries, key=rank, reverse=True)
 
