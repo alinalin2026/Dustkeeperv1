@@ -18,6 +18,14 @@ from .l1fee import enrich_l1_fees
 from .magnifier import extract_candidate_functions_from_abi, find_native_caller_rewards, summarize_methods
 from .net import rpc
 from .probe import candidate_state_views, probe_contract
+from .sampler import (
+    collect_selector_activity,
+    find_block_by_timestamp,
+    parse_date,
+    rank_keeper_shaped,
+    sample_block_numbers,
+    unique_addresses,
+)
 from .reporting import (
     build_candidate_rows,
     eth,
@@ -268,6 +276,49 @@ def _probe_line(address: str, result: dict) -> str:
     if blockers:
         detail += f" blocked on [{'; '.join(blockers[:2])}]"
     return f"{address} balance={eth(result.get('balance_wei', 0))} work={result.get('work_signal')}{detail}"
+
+
+def sample_era(args: argparse.Namespace) -> int:
+    """Find seed contracts by reading blocks from a chosen era.
+
+    Looks for the keeper shape in raw block data — one selector, many distinct
+    callers — so a starting point costs only block reads and requires knowing
+    nothing in advance.
+    """
+    chain = get_chain(args.chain)
+    upstream = require_env(chain.rpc_env)
+    head = int(rpc(upstream, "eth_blockNumber"), 16)
+
+    print(f"Resolving {args.from_date} .. {args.to_date} to block numbers", file=sys.stderr)
+    start = find_block_by_timestamp(upstream, parse_date(args.from_date), head)
+    end = find_block_by_timestamp(upstream, parse_date(args.to_date), head)
+    if start >= end:
+        raise RuntimeError("from-date must be earlier than to-date")
+    print(f"Era spans blocks {start:,} .. {end:,}", file=sys.stderr)
+
+    numbers = sample_block_numbers(start, end, args.blocks)
+
+    def progress(done: int, total: int, distinct: int) -> None:
+        if done % 25 == 0 or done == total:
+            print(f"  block {done}/{total}, {distinct:,} selector pairs seen", file=sys.stderr)
+
+    activity = collect_selector_activity(upstream, numbers, progress=progress)
+    ranked = rank_keeper_shaped(activity, min_senders=args.min_senders, max_senders=args.max_senders)
+    addresses = unique_addresses(ranked, args.limit)
+
+    if not addresses:
+        print("\nNo keeper-shaped activity in this sample. Try more --blocks or a wider era.")
+        return 0
+
+    Path(args.output).parent.mkdir(parents=True, exist_ok=True)
+    Path(args.output).write_text("\n".join(addresses) + "\n", encoding="utf-8")
+
+    print(f"\nSampled {len(numbers)} blocks; {len(activity):,} contract/selector pairs.")
+    print(f"Top keeper-shaped candidates written to {args.output}:\n")
+    for entry in ranked[: min(10, len(ranked))]:
+        print(f"  {entry.address} {entry.selector}  {entry.distinct_senders} senders / {entry.calls} calls")
+    print(f"\nNext: dustkeeper scan-many {args.output} --chain {chain.slug} --max-pages 2")
+    return 0
 
 
 def doctor(args: argparse.Namespace) -> int:
@@ -570,6 +621,22 @@ def build_parser() -> argparse.ArgumentParser:
     )
     tk.add_argument("--output", default="candidates.txt")
     tk.set_defaults(func=trace_keepers)
+
+    se = sub.add_parser(
+        "sample-era", help="Find seed contracts by sampling blocks from a historical era"
+    )
+    se.add_argument("--chain", default="ethereum")
+    se.add_argument("--from-date", required=True, help="YYYY-MM-DD")
+    se.add_argument("--to-date", required=True, help="YYYY-MM-DD")
+    se.add_argument("--blocks", type=int, default=200, help="Blocks to sample across the era")
+    se.add_argument("--min-senders", type=int, default=3, help="Distinct callers a selector needs")
+    se.add_argument(
+        "--max-senders", type=int, default=5000,
+        help="Drop selectors so universal they are transfers or router hops",
+    )
+    se.add_argument("--limit", type=int, default=40, help="Maximum seed addresses to write")
+    se.add_argument("--output", default="seeds.txt")
+    se.set_defaults(func=sample_era)
 
     doc = sub.add_parser("doctor", help="Check keys, network and tooling before scanning")
     doc.add_argument("--chain", default="ethereum")

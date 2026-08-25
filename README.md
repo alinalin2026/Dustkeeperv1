@@ -14,16 +14,38 @@ and whether the contract still holds a balance to pay from.
 So the funnel puts the cheap kill-shot questions first:
 
 ```
-                 trace-keepers  ->  scan-many  ->  probe     ->  replay    ->  table
-seed contract -> follow the         history        alive?        still         ranked
-                 dead bots                         funded?       works?        evidence
-                     ^                             work now?
-                     |                                 |
-                     +--- new candidate contracts <----+
+sample-era  ->  scan-many  ->  trace-keepers  ->  probe     ->  replay   ->  table
+find seeds      history        follow the         alive?        still        ranked
+from old                       dead bots          funded?       works?       evidence
+blocks              ^                             work now?
+                    |                                 |
+                    +---- new candidate contracts <---+
 ```
 
 `probe` costs two RPC calls to kill a dead or empty candidate, and only
 survivors justify a fork replay. `table --only-live` shows what is left.
+
+## Finding a seed with no prior knowledge
+
+Starting a hunt needs a contract that once paid callers, and picking one by hand
+means already knowing the answer. `sample-era` reads blocks from a chosen period
+and looks for the keeper shape in raw block data — **one selector, called by many
+different addresses** — before any Etherscan call is made:
+
+```bash
+python -m dustkeeper sample-era --chain ethereum \
+  --from-date 2020-01-01 --to-date 2021-06-30 --blocks 200
+```
+
+Dates are resolved to block numbers by binary search on block timestamps, so
+nothing is hardcoded and nothing goes stale. Cost is one block read per sample.
+
+A single sender repeating a call is one operator's bot and says nothing about
+whether anyone else may call it, so selectors below `--min-senders` distinct
+callers are dropped. Selectors so universal they are plain transfers or router
+hops are dropped by `--max-senders`.
+
+Output feeds straight into `scan-many`.
 
 ## Following dead keepers instead of enumerating contracts
 
