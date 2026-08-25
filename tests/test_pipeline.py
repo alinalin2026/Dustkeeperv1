@@ -82,7 +82,7 @@ class PipelineTests(unittest.TestCase):
     def _scan_args(self, **over):
         args = dict(
             input=str(self.list_path), chain="base", max_pages=1, database=self.db_path,
-            with_l1_fee=False, l1_fee_limit=50, force=False, sleep=0.0,
+            with_l1_fee=False, l1_fee_limit=50, force=False, sleep=0.0, max_failures=3,
         )
         args.update(over)
         return argparse.Namespace(**args)
@@ -288,6 +288,33 @@ class PipelineTests(unittest.TestCase):
     def test_trace_without_a_scan_exits_nonzero(self):
         rc, _, _ = self._run_trace({})
         self.assertEqual(rc, 1)
+
+    def test_a_plan_error_stops_the_batch_immediately(self):
+        from dustkeeper.etherscan import EtherscanConfigError
+
+        class Rejecting(FakeEtherscan):
+            def resolved_source(self, address):
+                raise EtherscanConfigError("plan does not cover chain id 8453")
+
+        with mock.patch.object(cli, "Etherscan", Rejecting), \
+             mock.patch.object(cli, "require_env", return_value="key"), \
+             redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()) as err:
+            rc = cli.scan_many(self._scan_args())
+        self.assertEqual(rc, 1)
+        self.assertIn("Stopping after 0 scanned", err.getvalue())
+
+    def test_repeated_ordinary_failures_stop_the_batch(self):
+        class Broken(FakeEtherscan):
+            def resolved_source(self, address):
+                raise RuntimeError("boom")
+
+        self.list_path.write_text("\n".join(f"0x{i:040x}" for i in range(10)))
+        with mock.patch.object(cli, "Etherscan", Broken), \
+             mock.patch.object(cli, "require_env", return_value="key"), \
+             redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()) as err:
+            rc = cli.scan_many(self._scan_args(max_failures=3))
+        self.assertEqual(rc, 1)
+        self.assertIn("3 consecutive failures", err.getvalue())
 
     def test_reports_are_written_per_contract(self):
         self._run_scan()

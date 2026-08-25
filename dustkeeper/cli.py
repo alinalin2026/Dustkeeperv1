@@ -12,7 +12,7 @@ from .chains import get_chain
 from .config import load_dotenv, require_env
 from .db import Database
 from .doctor import BAD, render, run_checks
-from .etherscan import Etherscan, pagination_truncated
+from .etherscan import Etherscan, EtherscanConfigError, pagination_truncated
 from .keepers import new_targets, profile_keeper
 from .l1fee import enrich_l1_fees
 from .magnifier import extract_candidate_functions_from_abi, find_native_caller_rewards, summarize_methods
@@ -181,9 +181,21 @@ def scan_many(args: argparse.Namespace) -> int:
                 with_l1_fee=args.with_l1_fee,
                 l1_fee_limit=args.l1_fee_limit,
             )
+        except EtherscanConfigError as exc:
+            db.close()
+            print(f"\nStopping after {scanned} scanned: {exc}", file=sys.stderr)
+            return 1
         except Exception as exc:
             failed += 1
             print(f"[{index}/{len(addresses)}] {address} FAILED: {exc}", file=sys.stderr)
+            if failed >= args.max_failures and scanned == 0:
+                db.close()
+                print(
+                    f"\nStopping: {failed} consecutive failures with nothing scanned. "
+                    "Run `dustkeeper doctor --chain " + chain.slug + "` to check the setup.",
+                    file=sys.stderr,
+                )
+                return 1
             continue
         methods = report.get("method_summaries", [])
         if methods:
@@ -345,8 +357,9 @@ def sample_era(args: argparse.Namespace) -> int:
 
 def doctor(args: argparse.Namespace) -> int:
     """Verify keys, connectivity and tooling before a long run wastes them."""
-    checks = run_checks(get_chain(args.chain))
-    print(render(checks))
+    chain = get_chain(args.chain)
+    checks = run_checks(chain)
+    print(render(checks, chain.slug))
     return 1 if any(c.status == BAD for c in checks) else 0
 
 
@@ -557,7 +570,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub = p.add_subparsers(dest="command", required=True)
 
     def add_scan_flags(parser: argparse.ArgumentParser) -> None:
-        parser.add_argument("--chain", default="base")
+        parser.add_argument("--chain", default="ethereum")
         parser.add_argument("--max-pages", type=int, default=3, help="Etherscan pages per transaction endpoint")
         parser.add_argument("--database", default="dustkeeper.sqlite3")
         parser.add_argument(
@@ -577,6 +590,10 @@ def build_parser() -> argparse.ArgumentParser:
     sm.add_argument("input", help="File with one contract address per line; # comments allowed")
     sm.add_argument("--force", action="store_true", help="Re-scan addresses already present in the database")
     sm.add_argument("--sleep", type=float, default=0.0, help="Extra seconds to wait between contracts")
+    sm.add_argument(
+        "--max-failures", type=int, default=3,
+        help="Give up after this many failures if nothing has scanned successfully",
+    )
     add_scan_flags(sm)
     sm.set_defaults(func=scan_many)
 
@@ -596,7 +613,7 @@ def build_parser() -> argparse.ArgumentParser:
     t.set_defaults(func=table)
 
     pr = sub.add_parser("probe", help="Check stored candidates for claimable work right now")
-    pr.add_argument("--chain", default="base")
+    pr.add_argument("--chain", default="ethereum")
     pr.add_argument("--database", default="dustkeeper.sqlite3")
     pr.add_argument("--address", help="Probe one stored contract instead of all of them")
     pr.add_argument("--force", action="store_true", help="Re-probe contracts already probed")
@@ -610,14 +627,14 @@ def build_parser() -> argparse.ArgumentParser:
     r = sub.add_parser("replay", help="Replay one historical call on a local Anvil fork")
     r.add_argument("address")
     r.add_argument("--tx-hash", required=True)
-    r.add_argument("--chain", default="base")
+    r.add_argument("--chain", default="ethereum")
     r.add_argument("--database", default="dustkeeper.sqlite3")
     r.add_argument("--historical", action="store_true", help="Fork at block immediately before original transaction")
     r.add_argument("--alt-caller", action="store_true", help="Also replay from a different address")
     r.set_defaults(func=replay)
 
     d = sub.add_parser("discover-creations", help="Extract contract creations from a small block range")
-    d.add_argument("--chain", default="base")
+    d.add_argument("--chain", default="ethereum")
     d.add_argument("--start-block", type=int, required=True)
     d.add_argument("--end-block", type=int, required=True)
     d.add_argument("--output", default="contracts.txt")
@@ -627,7 +644,7 @@ def build_parser() -> argparse.ArgumentParser:
         "trace-keepers",
         help="Profile the wallets that were paid and follow them to the contracts they serviced",
     )
-    tk.add_argument("--chain", default="base")
+    tk.add_argument("--chain", default="ethereum")
     tk.add_argument("--database", default="dustkeeper.sqlite3")
     tk.add_argument("--caller", help="Profile one wallet instead of every stored caller")
     tk.add_argument("--force", action="store_true", help="Re-profile wallets already profiled")

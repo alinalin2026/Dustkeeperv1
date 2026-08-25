@@ -192,8 +192,11 @@ traceback halfway through a long run: is the key present, does the host answer,
 is the key valid, is the RPC pointed at the chain you think, does it serve
 archive state, and is `anvil` installed.
 
-Only missing or rejected keys and an unreachable or wrong-chain RPC block a
-scan. A non-archive node is a warning: `scan-many`, `trace-keepers` and `probe`
+The report names the chain it checked, since a key valid for one chain is not
+necessarily valid for another.
+
+Only missing or rejected keys, a plan that does not cover the chain, and an
+unreachable or wrong-chain RPC block a scan. A non-archive node is a warning: `scan-many`, `trace-keepers` and `probe`
 all work without archive access, and only `replay --historical` needs it.
 
 For historical fork replay, install Foundry so `anvil` is available. Official docs: https://getfoundry.sh/
@@ -209,8 +212,12 @@ python -m dustkeeper demo
 ## Magnify a real contract
 
 ```bash
-python -m dustkeeper magnify 0xYOUR_CONTRACT --chain base --max-pages 2
+python -m dustkeeper magnify 0xYOUR_CONTRACT --max-pages 2
 ```
+
+Every command defaults to `--chain ethereum`. A free Etherscan key covers
+Ethereum mainnet only; other chains need a paid plan, and the error says so
+rather than repeating a doomed request for every address in a batch.
 
 It creates a JSON report under `reports/` and stores the scan in `dustkeeper.sqlite3`.
 

@@ -114,3 +114,41 @@ class PaginationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ConfigErrorTests(unittest.TestCase):
+    """Key and plan failures are permanent; a batch must stop, not retry each row."""
+
+    def _raise(self, result_text):
+        from dustkeeper.etherscan import Etherscan
+
+        client = Etherscan("key", 8453)
+        with mock.patch(
+            "dustkeeper.etherscan.get_json",
+            return_value={"status": "0", "message": "NOTOK", "result": result_text},
+        ):
+            return client.normal_transactions("0xabc", max_pages=1)
+
+    def test_unsupported_chain_raises_a_config_error(self):
+        from dustkeeper.etherscan import EtherscanConfigError
+
+        with self.assertRaises(EtherscanConfigError) as ctx:
+            self._raise("Free API access is not supported for this chain. Please upgrade your api plan")
+        self.assertIn("8453", str(ctx.exception))
+        self.assertIn("--chain ethereum", str(ctx.exception))
+
+    def test_invalid_key_raises_a_config_error(self):
+        from dustkeeper.etherscan import EtherscanConfigError
+
+        with self.assertRaises(EtherscanConfigError):
+            self._raise("Invalid API Key")
+
+    def test_ordinary_errors_stay_ordinary(self):
+        from dustkeeper.etherscan import EtherscanConfigError
+
+        with self.assertRaises(RuntimeError) as ctx:
+            self._raise("Something else went wrong")
+        self.assertNotIsInstance(ctx.exception, EtherscanConfigError)
+
+    def test_empty_results_are_still_not_errors(self):
+        self.assertEqual(self._raise("No transactions found"), [])

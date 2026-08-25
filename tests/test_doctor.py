@@ -96,3 +96,34 @@ class DoctorTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ChainPlanTests(unittest.TestCase):
+    """A free key covers Ethereum only; scanning another chain fails uniformly.
+
+    Forty identical failures in a row is a configuration problem, not forty
+    contract problems, and it should be reported as one.
+    """
+
+    def test_plan_error_names_the_chain(self):
+        from dustkeeper.chains import get_chain
+
+        class Rejecting:
+            def __init__(self, *a, **k):
+                pass
+
+            def normal_transactions(self, address, max_pages=3):
+                raise RuntimeError(
+                    "Etherscan error: NOTOK: Free API access is not supported for this chain."
+                )
+
+        with mock.patch.dict("os.environ", {"ETHERSCAN_API_KEY": "x"}, clear=True), \
+             mock.patch.object(doc, "Etherscan", Rejecting), \
+             mock.patch.object(doc.shutil, "which", return_value=None):
+            checks = {c.name: c for c in run_checks(get_chain("base"))}
+        self.assertEqual(checks["Etherscan"].status, BAD)
+        self.assertIn("8453", checks["Etherscan"].detail)
+
+    def test_render_names_the_chain_that_was_checked(self):
+        self.assertIn("(chain: base)", render([], "base"))
+        self.assertNotIn("chain:", render([]))

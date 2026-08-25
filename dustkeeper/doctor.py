@@ -42,6 +42,14 @@ def _etherscan_checks(chain: Chain) -> list[Check]:
         text = str(exc)
         if "Invalid API Key" in text or "invalid api key" in text.lower():
             return [Check("Etherscan", BAD, "key rejected — check for stray spaces in .env")]
+        if "not supported for this chain" in text or "upgrade your api plan" in text:
+            return [
+                Check(
+                    "Etherscan",
+                    BAD,
+                    f"plan does not cover chain id {chain.chain_id}; free keys cover ethereum",
+                )
+            ]
         if "rate limit" in text.lower():
             return [Check("Etherscan", WARN, "rate limited right now; the key itself works")]
         if "403" in text or "Tunnel connection failed" in text:
@@ -102,9 +110,10 @@ def run_checks(chain: Chain) -> list[Check]:
     return [*_etherscan_checks(chain), *_rpc_checks(chain), *_tooling_checks()]
 
 
-def render(checks: list[Check]) -> str:
+def render(checks: list[Check], chain_slug: str = "") -> str:
+    chain_note = f"  (chain: {chain_slug})" if chain_slug else ""
     marks = {OK: "  OK  ", WARN: " WARN ", BAD: " FAIL "}
-    lines = ["", "DUSTKEEPER DOCTOR", "=" * 60]
+    lines = ["", f"DUSTKEEPER DOCTOR{chain_note}", "=" * 60]
     lines += [f"[{marks[c.status]}] {c.name:<14} {c.detail}" for c in checks]
     lines.append("=" * 60)
 

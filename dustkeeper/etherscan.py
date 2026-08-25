@@ -6,6 +6,14 @@ from typing import Any
 from .net import get_json
 
 
+class EtherscanConfigError(RuntimeError):
+    """A key or plan problem: every subsequent request will fail the same way.
+
+    Distinguished from a per-contract error so a batch can stop immediately
+    rather than repeating a doomed request for every address in the list.
+    """
+
+
 API = "https://api.etherscan.io/v2/api"
 
 # Etherscan serves at most 10,000 rows across a paged account query, so
@@ -33,7 +41,18 @@ class Etherscan:
             # Etherscan returns status=0 for valid empty lists too.
             if result in ([], "No transactions found", "No records found"):
                 return []
-            raise RuntimeError(f"Etherscan error: {data.get('message')}: {result}")
+            text = f"{data.get('message')}: {result}"
+            lowered = str(result).lower()
+            if "not supported for this chain" in lowered or "upgrade your api plan" in lowered:
+                raise EtherscanConfigError(
+                    f"this Etherscan plan does not cover chain id {self.chain_id}. "
+                    "Free keys cover Ethereum mainnet: pass --chain ethereum, or upgrade the plan."
+                )
+            if "invalid api key" in lowered:
+                raise EtherscanConfigError(
+                    "Etherscan rejected the API key. Check ETHERSCAN_API_KEY in .env for stray spaces."
+                )
+            raise RuntimeError(f"Etherscan error: {text}")
         return data.get("result")
 
     def source(self, address: str) -> dict[str, Any]:
