@@ -14,8 +14,10 @@ from .etherscan import Etherscan, pagination_truncated
 from .l1fee import enrich_l1_fees
 from .magnifier import extract_candidate_functions_from_abi, find_native_caller_rewards, summarize_methods
 from .net import rpc
+from .probe import candidate_state_views, probe_contract
 from .reporting import (
     build_candidate_rows,
+    eth,
     print_report,
     render_csv_table,
     render_markdown_table,
@@ -80,6 +82,8 @@ def _scan_one(
         "reward_events": [x.to_dict() for x in events],
         "method_summaries": [x.to_dict() for x in summaries],
         "abi_candidates": extract_candidate_functions_from_abi(abi, source),
+        "state_view_candidates": candidate_state_views(abi),
+        "last_activity_timestamp": max((int(t.get("timeStamp") or 0) for t in normal), default=0),
         "limits": limits,
     }
 
@@ -206,13 +210,16 @@ def table(args: argparse.Namespace) -> int:
         replays_by_key[(row["chain"], str(row["address"]).lower())] = db.replay_outcomes(
             row["chain"], row["address"]
         )
+    probes_by_key = db.latest_probes(chain_filter)
     db.close()
 
     rows = build_candidate_rows(
         scans,
         replays_by_key,
+        probes_by_key,
         min_callers=args.min_callers,
         min_payouts=args.min_payouts,
+        only_live=args.only_live,
     )
     if args.limit:
         rows = rows[: args.limit]
@@ -224,6 +231,80 @@ def table(args: argparse.Namespace) -> int:
         print(f"Wrote {len(rows)} row(s) to {args.output}")
     else:
         print(rendered)
+    return 0
+
+
+def _probe_and_store(db: Database, rpc_url: str, chain_slug: str, address: str, report: dict) -> dict:
+    result = probe_contract(
+        rpc_url,
+        chain_slug,
+        address,
+        [tuple(v) for v in report.get("state_view_candidates", [])],
+    ).to_dict()
+    db.save_probe(result)
+    return result
+
+
+def _probe_line(address: str, result: dict) -> str:
+    if result.get("kill_reason"):
+        return f"{address} KILLED: {result['kill_reason']}"
+    hits = [h["signature"] for h in result.get("keeper_hits", []) if h["work_available"]]
+    hits += [r["signature"] for r in result.get("state_reads", []) if r["tier"] == "strong" and r["nonzero"]]
+    detail = f" via {', '.join(hits[:3])}" if hits else ""
+    return f"{address} balance={eth(result.get('balance_wei', 0))} work={result.get('work_signal')}{detail}"
+
+
+def probe(args: argparse.Namespace) -> int:
+    """Ask stored candidates whether there is claimable work right now.
+
+    This is the cheapest question that can kill a candidate outright, so it runs
+    before any fork replay rather than after it.
+    """
+    chain = get_chain(args.chain)
+    rpc_url = require_env(chain.rpc_env)
+    db = Database(args.database)
+
+    targets: list[tuple[str, dict]] = []
+    for row in db.latest_scans(chain.slug):
+        try:
+            report = json.loads(row["report_json"])
+        except json.JSONDecodeError:
+            continue
+        if args.address and str(row["address"]).lower() != args.address.lower():
+            continue
+        if args.only_with_payouts and not report.get("method_summaries"):
+            continue
+        targets.append((str(row["address"]), report))
+
+    if not targets:
+        db.close()
+        print("No stored scans to probe. Run magnify or scan-many first.", file=sys.stderr)
+        return 1
+
+    already = set() if args.force else db.probed_addresses(chain.slug)
+    alive = funded = working = killed = 0
+    for index, (address, report) in enumerate(targets, 1):
+        if address.lower() in already:
+            print(f"[{index}/{len(targets)}] {address} already probed, skipping", file=sys.stderr)
+            continue
+        try:
+            result = _probe_and_store(db, rpc_url, chain.slug, address, report)
+        except Exception as exc:
+            print(f"[{index}/{len(targets)}] {address} FAILED: {exc}", file=sys.stderr)
+            continue
+        if result["has_code"]:
+            alive += 1
+        if result["balance_wei"] > 0:
+            funded += 1
+        if result["work_signal"] == "yes":
+            working += 1
+        if result.get("kill_reason"):
+            killed += 1
+        print(f"[{index}/{len(targets)}] {_probe_line(address, result)}", file=sys.stderr)
+    db.close()
+
+    print(f"\nprobed={len(targets)} alive={alive} funded={funded} work_now={working} killed={killed}")
+    print(f"Next: dustkeeper table --chain {chain.slug} --only-live")
     return 0
 
 
@@ -337,7 +418,24 @@ def build_parser() -> argparse.ArgumentParser:
     t.add_argument("--min-callers", type=int, default=1, help="Drop methods below this many unique callers")
     t.add_argument("--min-payouts", type=int, default=1, help="Drop methods below this many historical payouts")
     t.add_argument("--limit", type=int, default=0, help="Keep only the top N rows")
+    t.add_argument(
+        "--only-live",
+        action="store_true",
+        help="Drop rows that probing already killed: no code, no balance, or an empty queue",
+    )
     t.set_defaults(func=table)
+
+    pr = sub.add_parser("probe", help="Check stored candidates for claimable work right now")
+    pr.add_argument("--chain", default="base")
+    pr.add_argument("--database", default="dustkeeper.sqlite3")
+    pr.add_argument("--address", help="Probe one stored contract instead of all of them")
+    pr.add_argument("--force", action="store_true", help="Re-probe contracts already probed")
+    pr.add_argument(
+        "--only-with-payouts",
+        action="store_true",
+        help="Probe only contracts where a historical caller payout was detected",
+    )
+    pr.set_defaults(func=probe)
 
     r = sub.add_parser("replay", help="Replay one historical call on a local Anvil fork")
     r.add_argument("address")

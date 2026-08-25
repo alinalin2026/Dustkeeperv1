@@ -4,6 +4,25 @@ A read-only research tool for **EVM reward archaeology**.
 
 Dustkeeper looks for historical transactions where a smart contract paid native currency back to the caller, then helps replay those transactions on a **local Anvil fork**. The objective is to discover old permissionless keeper/executor reward mechanisms without racing live bots or risking funds.
 
+## The order that matters
+
+Payout history answers *"did this mechanism ever pay a caller"*. That is not the
+question that decides whether a candidate is worth anything. Two contracts with
+identical, rich histories differ entirely on whether any job is still unclaimed
+and whether the contract still holds a balance to pay from.
+
+So the funnel puts the cheap kill-shot questions first:
+
+```
+scan-many   ->  probe        ->  replay          ->  table
+history         alive?           does it still       ranked evidence
+                funded?          work locally?
+                work now?
+```
+
+`probe` costs two RPC calls to kill a dead or empty candidate, and only
+survivors justify a fork replay. `table --only-live` shows what is left.
+
 ## What V1 does
 
 - Etherscan V2 source + ABI retrieval.
@@ -17,7 +36,10 @@ Dustkeeper looks for historical transactions where a smart contract paid native 
 - Replays a historical transaction on a local Anvil fork.
 - Can replay from an alternate caller to test whether `msg.sender` appears permissionless.
 - Batch-scans a list of contracts, resuming where a previous run stopped.
-- Renders the V1 evidence table joining payout history to replay outcomes.
+- Probes current state: runtime code, native balance, standard keeper
+  interfaces (`checkUpkeep`, `workable`, `checker`) and ABI-derived queue views.
+- Renders the V1 evidence table joining current state, payout history and
+  replay outcomes.
 - Can extract newly-created contract addresses from a small historical block range.
 
 ## What V1 deliberately does NOT do
@@ -90,6 +112,35 @@ One address per line; `#` comments and blank lines are ignored. Addresses alread
 present in the database are skipped, so an interrupted run resumes for free.
 Use `--force` to re-scan.
 
+## Probing for work that exists right now
+
+This is the stage that kills most candidates, and it runs before any replay:
+
+```bash
+python -m dustkeeper probe --chain ethereum --only-with-payouts
+```
+
+For every stored scan it checks, in order:
+
+1. **Runtime code** — `eth_getCode` empty means self-destructed. Dead, stop.
+2. **Native balance** — zero means nothing to pay a native reward from.
+3. **Work signal** — call standard keeper entrypoints and any zero-argument
+   view whose name suggests a queue.
+
+The work signal is deliberately conservative. `work_now=yes` requires either a
+standard keeper interface returning true (`checkUpkeep`, `workable`, `checker`,
+`canExec`) or a **strong** state view returning non-zero — a name containing
+`pending`, `unclaimed`, `claimable`, `outstanding`, `due`, `ready`. Names like
+`count`, `total` or `length` are recorded but treated as **weak**: a lifetime
+total says nothing about what is still open. `work_now=unknown` means nothing
+was callable, which is not the same as an empty queue.
+
+Only zero-argument views are probed. Calling `pendingAt(uint256)` would need a
+guessed job id, and a wrong guess reverts indistinguishably from an empty queue.
+
+Probing needs only an RPC endpoint — the view candidates are extracted from the
+ABI during `magnify`, so no second Etherscan call is made.
+
 ## The V1 evidence table
 
 This is the artefact `V1_SPEC.md` defines success by. It joins every stored scan
@@ -97,20 +148,29 @@ to every stored replay, one row per contract/function that historically paid a
 caller:
 
 ```bash
-python -m dustkeeper table --chain ethereum
+python -m dustkeeper table --chain ethereum --only-live
 python -m dustkeeper table --format csv --output reports/candidates.csv
 python -m dustkeeper table --min-callers 3 --min-payouts 5 --limit 25
 ```
 
-Rows are ranked by proven alternate-caller replay first, then successful
-historical replay, then keyword score and caller diversity. The `flags` column
-marks rows that need care:
+Rows are ranked with **current state ahead of history**: work available now,
+then alive, then funded, then proven alternate-caller replay, then historical
+replay, then keyword score and caller diversity. A contract with a decade of
+payouts and an empty queue ranks below one that says it has work today.
+
+`--only-live` drops rows that probing already killed — no code, no balance, or
+an explicit empty-queue signal. Unprobed contracts are kept, because absence of
+a probe is not a negative result.
+
+The `flags` column marks rows that need care:
 
 | flag | meaning |
 | --- | --- |
 | `refund-like` | some callers sent native currency in; the payout may be a refund, not a reward |
 | `access-control-clue` | the function's source context mentions `onlyOwner`/`onlyKeeper`/similar |
 | `no-l1-fee` | OP-stack chain scanned without `--with-l1-fee`; net profit is overstated |
+| `killed` | probing found no code or no balance |
+| `unprobed` | current state unknown; run `dustkeeper probe` |
 
 ## L2 gas accuracy
 

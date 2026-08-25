@@ -47,18 +47,24 @@ def print_report(report: dict[str, Any]) -> None:
             print(f"  - {c['name']}({args}) score={c['keyword_score']}")
 
 
+# Column order puts the three questions that kill a candidate first: is the
+# contract alive, is it funded, and is there work right now. Payout history is
+# context for those answers, not a substitute for them.
 TABLE_COLUMNS = [
     "chain",
     "address",
     "contract",
-    "method_id",
     "function",
+    "alive",
+    "balance",
+    "work_now",
+    "idle_days",
+    "method_id",
     "payouts",
     "unique_callers",
     "total_reward",
     "median_reward",
     "historical_net",
-    "last_seen",
     "keyword_score",
     "replay",
     "alt_replay",
@@ -72,25 +78,47 @@ def _tick(value: bool | None) -> str:
     return "yes" if value else "no"
 
 
+def _idle_days(last_seen: int, now: int | None = None) -> str:
+    if not last_seen:
+        return "?"
+    now = now if now is not None else int(datetime.now(timezone.utc).timestamp())
+    return str(max(0, (now - last_seen) // 86400))
+
+
 def build_candidate_rows(
     scans: list[dict[str, Any]],
     replays_by_key: dict[tuple[str, str], dict[str, dict[str, Any]]],
+    probes_by_key: dict[tuple[str, str], dict[str, Any]] | None = None,
     *,
     min_callers: int = 1,
     min_payouts: int = 1,
+    only_live: bool = False,
+    now: int | None = None,
 ) -> list[dict[str, Any]]:
-    """Flatten stored scans and replay outcomes into the V1 evidence table.
+    """Flatten stored scans, probes and replay outcomes into the V1 evidence table.
 
     One row per (contract, function selector) that historically paid a caller,
-    annotated with whether the historical replay and the alternate-caller
-    replay reproduced it locally.
+    annotated with current-state evidence first — alive, funded, work available
+    now — and only then with the historical replay outcome.
+
+    `only_live` drops rows that current-state probing has already killed: no
+    runtime code, no balance, or an explicit empty-queue signal. Unprobed
+    contracts are kept, since absence of a probe is not a negative result.
     """
+    probes_by_key = probes_by_key or {}
     rows: list[dict[str, Any]] = []
     for scan in scans:
         report = scan.get("report", {})
         chain = str(report.get("chain") or scan.get("chain") or "")
         address = str(report.get("address") or scan.get("address") or "")
         outcomes = replays_by_key.get((chain, address.lower()), {})
+        probe = probes_by_key.get((chain, address.lower()))
+
+        if only_live and probe:
+            if not probe.get("has_code") or probe.get("balance_wei", 0) == 0:
+                continue
+            if probe.get("work_signal") == "no":
+                continue
         for method in report.get("method_summaries", []):
             if method.get("unique_callers", 0) < min_callers:
                 continue
@@ -104,19 +132,26 @@ def build_candidate_rows(
                 flags.append("access-control-clue")
             if any("sent native currency into" in w for w in method.get("warnings", [])):
                 flags.append("refund-like")
+            if probe and probe.get("kill_reason"):
+                flags.append("killed")
+            if not probe:
+                flags.append("unprobed")
             rows.append(
                 {
                     "chain": chain,
                     "address": address,
                     "contract": scan.get("contract_name") or report.get("contract_name") or "",
-                    "method_id": method.get("method_id", ""),
                     "function": (method.get("function_name") or "").split("(")[0] or "unknown",
+                    "alive": "-" if not probe else ("yes" if probe.get("has_code") else "no"),
+                    "balance": "-" if not probe else eth(probe.get("balance_wei", 0)),
+                    "work_now": "-" if not probe else str(probe.get("work_signal", "unknown")),
+                    "idle_days": _idle_days(method.get("last_seen", 0), now),
+                    "method_id": method.get("method_id", ""),
                     "payouts": method.get("events", 0),
                     "unique_callers": method.get("unique_callers", 0),
                     "total_reward": eth(method.get("total_reward_wei", 0)),
                     "median_reward": eth(method.get("median_reward_wei", 0)),
                     "historical_net": eth(method.get("total_historical_net_wei", 0)),
-                    "last_seen": fmt_time(method.get("last_seen", 0)),
                     "keyword_score": method.get("keyword_score", 0),
                     "replay": _tick(outcome.get("original_success") if outcome else None),
                     "alt_replay": _tick(outcome.get("alt_success") if outcome else None),
@@ -124,8 +159,13 @@ def build_candidate_rows(
                 }
             )
 
-    def rank(row: dict[str, Any]) -> tuple[int, int, int, int]:
+    def rank(row: dict[str, Any]) -> tuple[int, ...]:
+        # Current-state evidence outranks history: a contract that says it has
+        # work right now beats one with a decade of payouts and an empty queue.
         return (
+            1 if row["work_now"] == "yes" else 0,
+            0 if row["alive"] == "no" else 1,
+            1 if row["balance"] not in ("-", "0.00000000") else 0,
             1 if row["alt_replay"] == "yes" else 0,
             1 if row["replay"] == "yes" else 0,
             int(row["keyword_score"]),

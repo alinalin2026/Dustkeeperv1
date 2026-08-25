@@ -5,6 +5,7 @@ The Etherscan client is stubbed, so this runs with no API key and no network.
 
 import argparse
 import io
+import json
 import tempfile
 import unittest
 from contextlib import redirect_stdout, redirect_stderr
@@ -20,6 +21,12 @@ CALLER_A = "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
 CALLER_B = "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
 
 SOURCE = "function settle(uint256 id) external { payable(msg.sender).transfer(executionFee[id]); }"
+ABI = json.dumps([
+    {"type": "function", "name": "pendingJobs", "stateMutability": "view",
+     "inputs": [], "outputs": [{"type": "uint256"}]},
+    {"type": "function", "name": "settle", "stateMutability": "nonpayable",
+     "inputs": [{"type": "uint256"}], "outputs": []},
+])
 
 
 def _tx(tx_hash, caller, to=CONTRACT):
@@ -40,7 +47,7 @@ class FakeEtherscan:
 
     def resolved_source(self, address):
         if address.lower() == CONTRACT:
-            return {"ContractName": "RewardMachine", "ABI": "[]", "Proxy": "0"}, SOURCE, address
+            return {"ContractName": "RewardMachine", "ABI": ABI, "Proxy": "0"}, SOURCE, address
         return {"ContractName": "Boring", "ABI": "[]", "Proxy": "0"}, "contract Boring {}", address
 
     def normal_transactions(self, address, max_pages=3):
@@ -83,7 +90,7 @@ class PipelineTests(unittest.TestCase):
     def _table_args(self, **over):
         args = dict(
             chain="base", database=self.db_path, format="markdown", output=None,
-            min_callers=1, min_payouts=1, limit=0,
+            min_callers=1, min_payouts=1, limit=0, only_live=False,
         )
         args.update(over)
         return argparse.Namespace(**args)
@@ -141,6 +148,87 @@ class PipelineTests(unittest.TestCase):
         record = dict(zip(header, first))
         self.assertEqual(record["replay"], "yes")
         self.assertEqual(record["alt_replay"], "yes")
+
+    def _probe_args(self, **over):
+        args = dict(
+            chain="base", database=self.db_path, address=None, force=False,
+            only_with_payouts=False,
+        )
+        args.update(over)
+        return argparse.Namespace(**args)
+
+    def _run_probe(self, eth_call_responses, code="0x60", balance=None, **over):
+        from dustkeeper import probe as probe_mod
+
+        def fake_rpc(url, method, params=None, timeout=30):
+            if method == "eth_getCode":
+                return code
+            if method == "eth_getBalance":
+                return balance if balance is not None else hex(10**18)
+            if method == "eth_call":
+                data = params[0]["data"]
+                for prefix, value in eth_call_responses.items():
+                    if data.startswith(prefix):
+                        return value
+                raise RuntimeError("execution reverted")
+            raise RuntimeError(method)
+
+        with mock.patch.object(probe_mod, "rpc", side_effect=fake_rpc), \
+             mock.patch.object(cli, "require_env", return_value="http://rpc"), \
+             redirect_stdout(io.StringIO()) as out, redirect_stderr(io.StringIO()) as err:
+            code_out = cli.probe(self._probe_args(**over))
+        return code_out, out.getvalue(), err.getvalue()
+
+    def test_scan_probe_table_marks_a_live_candidate(self):
+        from dustkeeper.keccak import selector
+
+        self._run_scan()
+        rc, out, _ = self._run_probe({selector("pendingJobs()"): "0x" + (4).to_bytes(32, "big").hex()})
+        self.assertEqual(rc, 0)
+        # Only the reward contract exposes a pending-work view; the other has an empty ABI.
+        self.assertIn("probed=2 alive=2 funded=2 work_now=1", out)
+
+        with redirect_stdout(io.StringIO()) as table_out:
+            cli.table(self._table_args(format="csv"))
+        record = dict(zip(*[r.split(",") for r in table_out.getvalue().splitlines()[:2]]))
+        self.assertEqual(record["alive"], "yes")
+        self.assertEqual(record["work_now"], "yes")
+        self.assertEqual(record["balance"], "1.00000000")
+
+    def test_self_destructed_contract_is_killed_and_filtered(self):
+        self._run_scan()
+        _, out, err = self._run_probe({}, code="0x")
+        self.assertIn("alive=0", out)
+        self.assertIn("KILLED", err)
+
+        with redirect_stdout(io.StringIO()) as table_out:
+            cli.table(self._table_args(only_live=True))
+        self.assertIn("No candidate rows", table_out.getvalue())
+
+    def test_unfunded_contract_is_filtered_by_only_live(self):
+        self._run_scan()
+        self._run_probe({}, balance="0x0")
+        with redirect_stdout(io.StringIO()) as table_out:
+            cli.table(self._table_args(only_live=True))
+        self.assertIn("No candidate rows", table_out.getvalue())
+
+    def test_probe_resumes_and_can_be_forced(self):
+        self._run_scan()
+        self._run_probe({})
+        _, _, err = self._run_probe({})
+        self.assertIn("already probed", err)
+        _, _, err = self._run_probe({}, force=True)
+        self.assertNotIn("already probed", err)
+
+    def test_probe_can_be_limited_to_contracts_with_payouts(self):
+        self._run_scan()
+        _, out, _ = self._run_probe({}, only_with_payouts=True)
+        # Only the reward contract has detected payouts; the other is skipped.
+        self.assertIn("probed=1", out)
+
+    def test_probe_without_a_scan_exits_nonzero(self):
+        rc, _, _ = self._run_probe({})
+        self.assertEqual(rc, 1)
 
     def test_reports_are_written_per_contract(self):
         self._run_scan()

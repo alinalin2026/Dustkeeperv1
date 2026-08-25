@@ -64,5 +64,62 @@ class TableTests(unittest.TestCase):
         self.assertIn("No candidate rows", render_markdown_table([]))
 
 
+class ProbeColumnTests(unittest.TestCase):
+    def _probe(self, **over):
+        base = {"has_code": True, "balance_wei": 10**18, "work_signal": "yes", "kill_reason": None}
+        base.update(over)
+        return {("base", "0xabc"): base}
+
+    def test_probe_columns_are_populated(self):
+        rows = build_candidate_rows([scan()], {}, self._probe())
+        self.assertEqual(rows[0]["alive"], "yes")
+        self.assertEqual(rows[0]["work_now"], "yes")
+        self.assertEqual(rows[0]["balance"], "1.00000000")
+
+    def test_unprobed_rows_are_flagged_not_hidden(self):
+        rows = build_candidate_rows([scan()], {}, {})
+        self.assertEqual(rows[0]["alive"], "-")
+        self.assertIn("unprobed", rows[0]["flags"])
+
+    def test_only_live_drops_dead_contracts(self):
+        killed = self._probe(has_code=False, work_signal="no", kill_reason="no runtime code")
+        self.assertEqual(build_candidate_rows([scan()], {}, killed, only_live=True), [])
+
+    def test_only_live_drops_unfunded_contracts(self):
+        self.assertEqual(
+            build_candidate_rows([scan()], {}, self._probe(balance_wei=0), only_live=True), []
+        )
+
+    def test_only_live_drops_empty_queues(self):
+        self.assertEqual(
+            build_candidate_rows([scan()], {}, self._probe(work_signal="no"), only_live=True), []
+        )
+
+    def test_only_live_keeps_unprobed_rows(self):
+        # Absence of a probe is not a negative result.
+        self.assertEqual(len(build_candidate_rows([scan()], {}, {}, only_live=True)), 1)
+
+    def test_work_now_outranks_a_proven_replay(self):
+        rich = scan()
+        rich["report"]["method_summaries"][0]["keyword_score"] = 99
+        rich["address"] = "0xdead"
+        rich["report"]["address"] = "0xdead"
+        merged = [scan(), rich]
+        replays = {("base", "0xdead"): {"0x1111": {"original_success": True, "alt_success": True}}}
+        probes = {
+            ("base", "0xabc"): {"has_code": True, "balance_wei": 10**18, "work_signal": "yes", "kill_reason": None},
+            ("base", "0xdead"): {"has_code": True, "balance_wei": 10**18, "work_signal": "no", "kill_reason": None},
+        }
+        rows = build_candidate_rows(merged, replays, probes)
+        # 0xdead has a higher score AND a proven alt-caller replay, but its queue
+        # is empty; 0xabc says it has work right now, so it leads.
+        self.assertEqual(rows[0]["address"], "0xabc")
+
+    def test_idle_days_is_computed_from_last_payout(self):
+        now = 1700009000 + 86400 * 30
+        rows = build_candidate_rows([scan()], {}, {}, now=now)
+        self.assertEqual(rows[0]["idle_days"], "30")
+
+
 if __name__ == "__main__":
     unittest.main()

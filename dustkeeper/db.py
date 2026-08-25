@@ -43,6 +43,19 @@ CREATE TABLE IF NOT EXISTS replays (
 );
 CREATE INDEX IF NOT EXISTS idx_replays_chain_address ON replays(chain, address);
 CREATE INDEX IF NOT EXISTS idx_replays_method ON replays(chain, address, method_id);
+
+CREATE TABLE IF NOT EXISTS probes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    probed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    chain TEXT NOT NULL,
+    address TEXT NOT NULL,
+    has_code INTEGER NOT NULL,
+    balance_wei TEXT NOT NULL DEFAULT '0',
+    work_signal TEXT NOT NULL,
+    kill_reason TEXT,
+    result_json TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_probes_chain_address ON probes(chain, address);
 """
 
 
@@ -105,6 +118,23 @@ class Database:
         self.conn.commit()
         return int(cur.lastrowid)
 
+    def save_probe(self, result: dict[str, Any]) -> int:
+        cur = self.conn.execute(
+            """INSERT INTO probes(chain,address,has_code,balance_wei,work_signal,kill_reason,result_json)
+               VALUES(?,?,?,?,?,?,?)""",
+            (
+                result["chain"],
+                str(result["address"]).lower(),
+                1 if result["has_code"] else 0,
+                str(result.get("balance_wei", 0)),
+                result.get("work_signal", "unknown"),
+                result.get("kill_reason"),
+                json.dumps(result),
+            ),
+        )
+        self.conn.commit()
+        return int(cur.lastrowid)
+
     # ---------- reads ----------
 
     def scanned_addresses(self, chain: str) -> set[str]:
@@ -156,6 +186,34 @@ class Database:
             if rank(candidate) > rank(current):
                 best[key] = candidate
         return best
+
+    def probed_addresses(self, chain: str) -> set[str]:
+        rows = self.conn.execute("SELECT DISTINCT address FROM probes WHERE chain=?", (chain,))
+        return {str(r["address"]) for r in rows}
+
+    def latest_probes(self, chain: str | None = None) -> dict[tuple[str, str], dict[str, Any]]:
+        """Most recent probe per (chain, address)."""
+        sql = """
+            SELECT p.* FROM probes p
+            JOIN (
+                SELECT chain, address, MAX(id) AS max_id
+                FROM probes GROUP BY chain, address
+            ) latest ON p.id = latest.max_id
+        """
+        params: tuple[Any, ...] = ()
+        if chain:
+            sql += " WHERE p.chain = ?"
+            params = (chain,)
+        out: dict[tuple[str, str], dict[str, Any]] = {}
+        for row in self.conn.execute(sql, params):
+            out[(row["chain"], str(row["address"]).lower())] = {
+                "has_code": bool(row["has_code"]),
+                "balance_wei": int(row["balance_wei"] or 0),
+                "work_signal": row["work_signal"],
+                "kill_reason": row["kill_reason"],
+                "probed_at": row["probed_at"],
+            }
+        return out
 
     def close(self) -> None:
         self.conn.close()
