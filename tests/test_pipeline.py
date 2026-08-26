@@ -184,7 +184,7 @@ class PipelineTests(unittest.TestCase):
     def _probe_args(self, **over):
         args = dict(
             chain="base", database=self.db_path, address=None, force=False,
-            only_with_payouts=False,
+            only_with_payouts=False, sleep=0.0,
         )
         args.update(over)
         return argparse.Namespace(**args)

@@ -485,6 +485,8 @@ def probe(args: argparse.Namespace) -> int:
         if result.get("kill_reason"):
             killed += 1
         print(f"[{index}/{len(targets)}] {_probe_line(address, result)}", file=sys.stderr)
+        if args.sleep:
+            time.sleep(args.sleep)
     db.close()
 
     print(
@@ -648,6 +650,12 @@ def build_parser() -> argparse.ArgumentParser:
         "--only-with-payouts",
         action="store_true",
         help="Probe only contracts where a historical caller payout was detected",
+    )
+    pr.add_argument(
+        "--sleep", type=float, default=0.0,
+        help="Extra seconds to wait between contracts; each contract fires several RPC "
+             "calls with no pacing otherwise, which can burst past a free-tier RPC "
+             "provider's requests-per-second limit",
     )
     pr.set_defaults(func=probe)
 

@@ -341,6 +341,23 @@ This is the stage that kills most candidates, and it runs before any replay:
 python -m dustkeeper probe --chain ethereum --only-with-payouts
 ```
 
+Each contract fires several RPC calls in a row — a code check, a balance
+check, up to six keeper-interface probes, up to 25 state-view reads, and a
+reward-call replay — with nothing pacing them by default. Across hundreds of
+contracts that can burst well past a free-tier RPC provider's
+requests-per-second limit (Alchemy's free tier caps throughput at 300/s) even
+though the *total* call count is well within the monthly quota. If a provider
+dashboard shows a throughput spike, add `--sleep`:
+
+```bash
+python -m dustkeeper probe --chain ethereum --only-with-payouts --sleep 0.05
+```
+
+A provider that starts throttling (HTTP 429) is already retried with backoff
+by `net.py`, so a burst does not corrupt results — it just slows down while
+the retries absorb it. `--sleep` avoids triggering the throttle in the first
+place, which is faster in practice than paying the retry cost repeatedly.
+
 For every stored scan it checks, in order:
 
 1. **Runtime code** — `eth_getCode` empty means self-destructed. Dead, stop.
