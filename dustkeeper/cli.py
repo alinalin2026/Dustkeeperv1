@@ -663,6 +663,7 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Also emit targets of keepers that are still running (they are usually still covered)",
     )
+    tk.add_argument("--sleep", type=float, default=0.0, help="Extra seconds to wait between wallets")
     tk.add_argument("--output", default="candidates.txt")
     tk.set_defaults(func=trace_keepers)
 
