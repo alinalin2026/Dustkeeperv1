@@ -198,15 +198,23 @@ class Database:
         for row in rows:
             key = str(row["method_id"] or "")
             current = best.get(key)
+            alt_reward = int(row["alt_reward_wei"] or 0) if row["alt_reward_wei"] else 0
+            # A call can succeed on-chain (did not revert) and still transfer
+            # nothing -- that happens whenever the calldata no longer matches
+            # any live job. "alt_success" without a check on the actual reward
+            # produced a false positive on exactly that pattern, so it now
+            # requires both: the call went through AND money moved.
+            alt_success_raw = None if row["alt_success"] is None else bool(row["alt_success"])
+            alt_paid = alt_success_raw is True and alt_reward > 0
             candidate = {
                 "tx_hash": row["tx_hash"],
                 "original_success": bool(row["original_success"]),
                 "alt_attempted": bool(row["alt_attempted"]),
-                "alt_success": None if row["alt_success"] is None else bool(row["alt_success"]),
+                "alt_success": alt_paid if alt_success_raw is not None else None,
                 "alt_error": row["alt_error"],
                 "original_gas_used": row["original_gas_used"],
                 "original_reward_wei": int(row["original_reward_wei"] or 0),
-                "alt_reward_wei": int(row["alt_reward_wei"] or 0) if row["alt_reward_wei"] else 0,
+                "alt_reward_wei": alt_reward,
             }
             if current is None:
                 best[key] = candidate

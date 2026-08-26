@@ -90,7 +90,7 @@ class PipelineTests(unittest.TestCase):
     def _table_args(self, **over):
         args = dict(
             chain="base", database=self.db_path, format="markdown", output=None,
-            min_callers=1, min_payouts=1, limit=0, only_live=False, min_idle_days=0,
+            min_callers=1, min_payouts=1, limit=0, only_live=False, min_idle_days=0, gold_only=False,
         )
         args.update(over)
         return argparse.Namespace(**args)
@@ -148,6 +148,38 @@ class PipelineTests(unittest.TestCase):
         record = dict(zip(header, first))
         self.assertEqual(record["replay"], "yes")
         self.assertEqual(record["alt_replay"], "yes")
+
+    def test_gold_only_needs_a_real_reward_not_just_a_non_reverting_call(self):
+        """The exact bug a live run hit: a replay can succeed on-chain (the
+        calldata no longer matches any live job, so the call just no-ops)
+        while paying the alternate caller nothing. --gold-only must not
+        surface that as a find."""
+        self._run_scan()
+        db = Database(self.db_path)
+        db.save_replay("base", CONTRACT, "0xaaa", "0x11112222", 99, {
+            "original_caller_replay": {"success": True, "gas_used": 50000, "gas_cost_wei": 1,
+                                       "inferred_gross_native_reward_wei": 300000000000000},
+            "alternate_caller_replay": {"success": True, "gas_used": 50000, "gas_cost_wei": 1,
+                                        "inferred_gross_native_reward_wei": 0},
+        })
+        db.close()
+        with redirect_stdout(io.StringIO()) as table_out:
+            cli.table(self._table_args(gold_only=True))
+        self.assertIn("No candidate rows", table_out.getvalue())
+
+    def test_gold_only_surfaces_a_real_confirmed_payout(self):
+        self._run_scan()
+        db = Database(self.db_path)
+        db.save_replay("base", CONTRACT, "0xaaa", "0x11112222", 99, {
+            "original_caller_replay": {"success": True, "gas_used": 50000, "gas_cost_wei": 1,
+                                       "inferred_gross_native_reward_wei": 300000000000000},
+            "alternate_caller_replay": {"success": True, "gas_used": 50000, "gas_cost_wei": 1,
+                                        "inferred_gross_native_reward_wei": 300000000000000},
+        })
+        db.close()
+        with redirect_stdout(io.StringIO()) as table_out:
+            cli.table(self._table_args(format="csv", gold_only=True))
+        self.assertIn("0x11112222", table_out.getvalue())
 
     def _probe_args(self, **over):
         args = dict(

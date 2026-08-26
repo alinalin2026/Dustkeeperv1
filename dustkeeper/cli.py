@@ -30,6 +30,7 @@ from .sampler import (
 from .reporting import (
     build_candidate_rows,
     eth,
+    is_gold,
     print_report,
     render_csv_table,
     render_markdown_table,
@@ -252,6 +253,8 @@ def table(args: argparse.Namespace) -> int:
         only_live=args.only_live,
         min_idle_days=args.min_idle_days,
     )
+    if args.gold_only:
+        rows = [r for r in rows if is_gold(r)]
     if args.limit:
         rows = rows[: args.limit]
 
@@ -500,6 +503,15 @@ def replay(args: argparse.Namespace) -> int:
         raise RuntimeError("Transaction not found")
     block_number = int(tx["blockNumber"], 16)
     fork_block = block_number - 1 if args.historical else None
+    if not args.historical:
+        print(
+            "WARNING: --historical was not passed. This replays the old calldata against "
+            "TODAY's live chain state, not the moment the original transaction happened. "
+            "Whatever job or round that calldata refers to has almost certainly already been "
+            "consumed since then, so this will show zero regardless of whether the mechanism "
+            "was ever real. Add --historical to test the actual moment it paid.",
+            file=sys.stderr,
+        )
     if str(tx.get("to", "")).lower() != args.address.lower():
         raise RuntimeError("Transaction target does not match the supplied contract address")
 
@@ -614,6 +626,16 @@ def build_parser() -> argparse.ArgumentParser:
         "--only-live",
         action="store_true",
         help="Drop rows that probing already killed: no code, no balance, or an empty queue",
+    )
+    t.add_argument(
+        "--gold-only",
+        action="store_true",
+        help=(
+            "Show only rows with a real, empirically confirmed payout to a fresh wallet "
+            "(alt_replay=yes with no self-service/single-caller/still-active/refund-like/"
+            "access-control-clue/killed flag). Requires having run "
+            "`replay --historical --alt-caller` on the row already."
+        ),
     )
     t.set_defaults(func=table)
 

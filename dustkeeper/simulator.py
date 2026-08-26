@@ -130,7 +130,18 @@ def simulate_transaction(
                 "eth_sendTransaction",
                 [{"from": caller, "to": to, "data": data, "value": "0x0", "gas": gas_limit}],
             )
-            receipt = rpc(fork.url, "eth_getTransactionReceipt", [tx_hash])
+            # A fresh fork can return the tx hash before the receipt is
+            # queryable yet, especially while it is still fetching remote
+            # state for the accounts touched. A short retry avoids surfacing
+            # that timing gap as a bare crash.
+            receipt = None
+            for _ in range(10):
+                receipt = rpc(fork.url, "eth_getTransactionReceipt", [tx_hash])
+                if receipt is not None:
+                    break
+                time.sleep(0.2)
+            if receipt is None:
+                raise RuntimeError(f"no receipt for {tx_hash} after sending; the fork may still be syncing")
             after = int(rpc(fork.url, "eth_getBalance", [caller, "latest"]), 16)
             gas_used = int(receipt.get("gasUsed", "0x0"), 16)
             gas_price_hex = receipt.get("effectiveGasPrice") or "0x0"

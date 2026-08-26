@@ -1,6 +1,6 @@
 import unittest
 
-from dustkeeper.reporting import build_candidate_rows, render_csv_table, render_markdown_table
+from dustkeeper.reporting import build_candidate_rows, is_gold, render_csv_table, render_markdown_table
 
 
 def scan(**method):
@@ -207,6 +207,59 @@ class NewFalsePositiveFlagsTests(unittest.TestCase):
         }
         rows = build_candidate_rows([merged], {}, {})
         self.assertEqual(rows[0]["method_id"], "0xclean")
+
+
+class IsGoldTests(unittest.TestCase):
+    """is_gold is the answer to the only question that matters: did a fresh
+    wallet, with no history on this contract, actually get paid real money.
+    Every flag here is a real false-positive class a live run produced --
+    CryptoPunksMarket's withdraw() (self-service), an owner-only withdrawEth
+    (single-caller), 1inch's swap outputs (a user's own trade proceeds, not
+    caught by a flag but never reaching alt_replay=yes because nothing was
+    ever paid to a stranger), a contract that still has a keeper
+    (still-active), a trade-refund pattern (refund-like), and a modifier
+    that turned out to gate the call (access-control-clue)."""
+
+    def _row(self, **over):
+        row = {"alt_replay": "yes", "flags": "-"}
+        row.update(over)
+        return row
+
+    def test_no_confirmed_payout_is_never_gold(self):
+        for alt in ("no", "-", None):
+            self.assertFalse(is_gold(self._row(alt_replay=alt)), alt)
+
+    def test_confirmed_payout_with_no_bad_flags_is_gold(self):
+        self.assertTrue(is_gold(self._row()))
+
+    def test_each_disqualifying_flag_blocks_gold_on_its_own(self):
+        for flag in (
+            "self-service", "single-caller", "still-active",
+            "refund-like", "access-control-clue", "killed",
+        ):
+            self.assertFalse(is_gold(self._row(flags=flag)), flag)
+
+    def test_a_harmless_flag_does_not_block_gold(self):
+        self.assertTrue(is_gold(self._row(flags="ramping")))
+        self.assertTrue(is_gold(self._row(flags="resurrected,no-l1-fee")))
+
+    def test_gold_only_survives_the_full_table_pipeline(self):
+        gold = scan(method_id="0xgold")
+        trap = scan(method_id="0xtrap", self_service=True)
+        merged = {
+            "chain": "base", "address": "0xabc", "contract_name": "C",
+            "report": {"chain": "base", "address": "0xabc", "method_summaries": [
+                gold["report"]["method_summaries"][0],
+                trap["report"]["method_summaries"][0],
+            ]},
+        }
+        replays = {("base", "0xabc"): {
+            "0xgold": {"original_success": True, "alt_success": True},
+            "0xtrap": {"original_success": True, "alt_success": True},
+        }}
+        rows = build_candidate_rows([merged], replays, {})
+        survivors = [r for r in rows if is_gold(r)]
+        self.assertEqual([r["method_id"] for r in survivors], ["0xgold"])
 
 
 if __name__ == "__main__":

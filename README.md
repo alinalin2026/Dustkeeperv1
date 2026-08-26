@@ -311,6 +311,18 @@ letting the EVM accept the shape Anvil constructs; it does not change
 application logic, and the gas-cost differences between hardforks are already
 covered by doubling the estimated gas limit before sending.
 
+### `--historical` is not optional, and forgetting it invalidates the test
+
+Omitting `--historical` forks at **today's** chain head and replays old
+calldata against it. Whatever job or round that calldata refers to has almost
+always already been consumed since the original call, years ago, so the
+replay reports zero regardless of whether the mechanism was ever
+permissionless. A batch of manual replays run without `--historical` will
+uniformly show `inferred_gross_native_reward_wei: 0` — that is not evidence
+the candidates are dead, it is evidence the test never looked at the right
+moment. `replay` prints a loud warning to stderr whenever `--historical` is
+left off, specifically so this failure mode cannot happen silently again.
+
 ## Batch scanning
 
 ```bash
@@ -397,6 +409,30 @@ payouts and an empty queue ranks below one that says it has work today.
 `--only-live` drops rows that probing already killed — no code, no balance, or
 an explicit empty-queue signal. Unprobed contracts are kept, because absence of
 a probe is not a negative result.
+
+### `--gold-only`: rows with a real, confirmed payout
+
+Every other filter and flag in this table is a clue pointing at a candidate
+worth testing. `--gold-only` shows only rows that have actually cleared the
+one test that matters — `replay --historical --alt-caller` was run, and it
+paid real money to an address that had never touched the contract:
+
+```bash
+python -m dustkeeper table --gold-only
+```
+
+A row qualifies only when `alt_replay == yes` **and** none of `self-service`,
+`single-caller`, `still-active`, `refund-like`, `access-control-clue`, or
+`killed` are set. Nothing before that step counts, however good it looks —
+a candidate with clean flags, a long idle period, and a funded balance is
+still a guess until an alt-caller replay actually pays it.
+
+`alt_replay == yes` itself used to mean only "the call did not revert" — which
+a call can do while transferring nothing, e.g. when old calldata no longer
+matches any live job. That was fixed at the source: `alt_replay` now requires
+the alternate caller's simulated payout to be strictly greater than zero.
+Recomputing `--gold-only` needs no rescanning, since it reads from replay
+results already stored.
 
 The `flags` column marks rows that need care:
 

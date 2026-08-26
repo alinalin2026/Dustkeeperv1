@@ -37,17 +37,30 @@ class DatabaseTests(unittest.TestCase):
 
     def test_alt_caller_success_outranks_earlier_failure(self):
         base = {"success": True, "gas_used": 1, "gas_cost_wei": 0, "inferred_gross_native_reward_wei": 0}
+        paid = {**base, "inferred_gross_native_reward_wei": 10**18}
         self.db.save_replay("base", "0xAAA", "0xfail", "0x1111", 1, {
             "original_caller_replay": base,
             "alternate_caller_replay": {**base, "success": False, "error": "reverted"},
         })
         self.db.save_replay("base", "0xAAA", "0xwin", "0x1111", 2, {
             "original_caller_replay": base,
-            "alternate_caller_replay": base,
+            "alternate_caller_replay": paid,
         })
         outcome = self.db.replay_outcomes("base", "0xaaa")["0x1111"]
         self.assertTrue(outcome["alt_success"])
         self.assertEqual(outcome["tx_hash"], "0xwin")
+
+    def test_alt_success_requires_an_actual_reward_not_just_no_revert(self):
+        """A call can succeed on-chain and still transfer nothing -- e.g. the
+        calldata no longer matches any live job. That must not read as proof
+        of a permissionless payout."""
+        base = {"success": True, "gas_used": 1, "gas_cost_wei": 0, "inferred_gross_native_reward_wei": 0}
+        self.db.save_replay("base", "0xAAA", "0xzero", "0x1111", 1, {
+            "original_caller_replay": base,
+            "alternate_caller_replay": base,
+        })
+        outcome = self.db.replay_outcomes("base", "0xaaa")["0x1111"]
+        self.assertFalse(outcome["alt_success"])
 
     def test_scanned_addresses_supports_resume(self):
         self.db.save_scan("base", "0xAAA", "X", {})

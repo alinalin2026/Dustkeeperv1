@@ -214,6 +214,33 @@ def build_candidate_rows(
     return sorted(rows, key=rank, reverse=True)
 
 
+# Any one of these means the row is explained by something other than "a
+# stranger can collect this": the caller's own money, a single known address,
+# a live keeper, or a mechanism probing has already found consumed/gated.
+GOLD_DISQUALIFYING_FLAGS = {
+    "self-service", "single-caller", "still-active", "refund-like",
+    "access-control-clue", "killed",
+}
+
+
+def is_gold(row: dict[str, Any]) -> bool:
+    """True only when a fresh wallet was empirically shown to collect real money.
+
+    `alt_replay == "yes"` used to mean only "the call did not revert" -- a call
+    can succeed and still transfer nothing, which is exactly what happens when
+    old calldata no longer matches any live job. That bug is fixed at the
+    source (Database.replay_outcomes), so by the time a row reaches here,
+    `alt_replay == "yes"` means a real, nonzero reward actually moved to an
+    address that had never touched the contract. Everything else in the table
+    is a clue pointing at a candidate worth testing; this is the one thing
+    the tool exists to prove, so nothing else substitutes for it.
+    """
+    if row.get("alt_replay") != "yes":
+        return False
+    flags = set(str(row.get("flags", "")).split(","))
+    return not (flags & GOLD_DISQUALIFYING_FLAGS)
+
+
 def render_markdown_table(rows: list[dict[str, Any]]) -> str:
     if not rows:
         return "No candidate rows. Run `dustkeeper magnify` or `dustkeeper scan-many` first."
