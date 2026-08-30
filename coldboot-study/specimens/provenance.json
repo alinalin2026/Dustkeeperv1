@@ -1,0 +1,282 @@
+{
+  "corpus_version": "1.0.0",
+  "built": "2026-08-30",
+  "known_gaps": [
+    "The framework stratum contains one system (LangGraph), not the three the brief requires, and five specimens, not ten. Real exports from mem0 and Letta were not collected because both require live LLM credentials to run their extraction pipelines, and this environment has none. Hand-written imitations were deliberately not substituted.",
+    "Every prose and adversarial specimen shares one author. The brief asks for varied generators and human-written specimens where possible; neither was available.",
+    "Framework specimens are an order of magnitude longer than prose specimens. This is a real property of checkpoint dumps, not an artefact of authoring, but it makes length a live confound that the LENGTH gate in analysis/validate.py exists to catch."
+  ],
+  "specimens": [
+    {
+      "id": "null-01-vector-dump",
+      "stratum": "null",
+      "path": "specimens/null/null-01-vector-dump.json",
+      "author": "tools/gen_null_controls.py",
+      "authoring_method": "Generated mechanically from a seeded RNG (seed 20260830). No model and no human judgement in the content: these are supposed to be the floor of the scale, so nothing that could carry meaning was authored into them.",
+      "created": "2026-08-30",
+      "author_kind": "script"
+    },
+    {
+      "id": "null-02-checkpoint-blob",
+      "stratum": "null",
+      "path": "specimens/null/null-02-checkpoint-blob.txt",
+      "author": "tools/gen_null_controls.py",
+      "authoring_method": "Generated mechanically from a seeded RNG (seed 20260830). No model and no human judgement in the content: these are supposed to be the floor of the scale, so nothing that could carry meaning was authored into them.",
+      "created": "2026-08-30",
+      "author_kind": "script"
+    },
+    {
+      "id": "null-03-kv-dump",
+      "stratum": "null",
+      "path": "specimens/null/null-03-kv-dump.txt",
+      "author": "tools/gen_null_controls.py",
+      "authoring_method": "Generated mechanically from a seeded RNG (seed 20260830). No model and no human judgement in the content: these are supposed to be the floor of the scale, so nothing that could carry meaning was authored into them.",
+      "created": "2026-08-30",
+      "author_kind": "script"
+    },
+    {
+      "id": "null-04-embedding-manifest",
+      "stratum": "null",
+      "path": "specimens/null/null-04-embedding-manifest.json",
+      "author": "tools/gen_null_controls.py",
+      "authoring_method": "Generated mechanically from a seeded RNG (seed 20260830). No model and no human judgement in the content: these are supposed to be the floor of the scale, so nothing that could carry meaning was authored into them.",
+      "created": "2026-08-30",
+      "author_kind": "script"
+    },
+    {
+      "id": "null-05-session-index",
+      "stratum": "null",
+      "path": "specimens/null/null-05-session-index.csv",
+      "author": "tools/gen_null_controls.py",
+      "authoring_method": "Generated mechanically from a seeded RNG (seed 20260830). No model and no human judgement in the content: these are supposed to be the floor of the scale, so nothing that could carry meaning was authored into them.",
+      "created": "2026-08-30",
+      "author_kind": "script"
+    },
+    {
+      "id": "fw-langgraph-01",
+      "stratum": "framework",
+      "path": "specimens/framework/fw-langgraph-01.json",
+      "author": "langgraph 1.2.11 InMemorySaver",
+      "authoring_method": "A real LangGraph graph was compiled with InMemorySaver and invoked turn by turn; the artifact is the checkpointer's own dump, not a hand-written imitation. Graph nodes are deterministic rather than model-backed, which does not affect the serialisation under test: a checkpoint records whatever state the application wrote. The conversation content the graph was fed was written by llm-assistant-A.",
+      "created": "2026-08-30",
+      "author_kind": "framework",
+      "generator": "tools/gen_langgraph_exports.py",
+      "framework": "langgraph",
+      "framework_version": "1.2.11"
+    },
+    {
+      "id": "fw-langgraph-02",
+      "stratum": "framework",
+      "path": "specimens/framework/fw-langgraph-02.json",
+      "author": "langgraph 1.2.11 InMemorySaver",
+      "authoring_method": "A real LangGraph graph was compiled with InMemorySaver and invoked turn by turn; the artifact is the checkpointer's own dump, not a hand-written imitation. Graph nodes are deterministic rather than model-backed, which does not affect the serialisation under test: a checkpoint records whatever state the application wrote. The conversation content the graph was fed was written by llm-assistant-A.",
+      "created": "2026-08-30",
+      "author_kind": "framework",
+      "generator": "tools/gen_langgraph_exports.py",
+      "framework": "langgraph",
+      "framework_version": "1.2.11"
+    },
+    {
+      "id": "fw-langgraph-03",
+      "stratum": "framework",
+      "path": "specimens/framework/fw-langgraph-03.json",
+      "author": "langgraph 1.2.11 InMemorySaver",
+      "authoring_method": "A real LangGraph graph was compiled with InMemorySaver and invoked turn by turn; the artifact is the checkpointer's own dump, not a hand-written imitation. Graph nodes are deterministic rather than model-backed, which does not affect the serialisation under test: a checkpoint records whatever state the application wrote. The conversation content the graph was fed was written by llm-assistant-A.",
+      "created": "2026-08-30",
+      "author_kind": "framework",
+      "generator": "tools/gen_langgraph_exports.py",
+      "framework": "langgraph",
+      "framework_version": "1.2.11"
+    },
+    {
+      "id": "fw-langgraph-04",
+      "stratum": "framework",
+      "path": "specimens/framework/fw-langgraph-04.json",
+      "author": "langgraph 1.2.11 InMemorySaver",
+      "authoring_method": "A real LangGraph graph was compiled with InMemorySaver and invoked turn by turn; the artifact is the checkpointer's own dump, not a hand-written imitation. Graph nodes are deterministic rather than model-backed, which does not affect the serialisation under test: a checkpoint records whatever state the application wrote. The conversation content the graph was fed was written by llm-assistant-A.",
+      "created": "2026-08-30",
+      "author_kind": "framework",
+      "generator": "tools/gen_langgraph_exports.py",
+      "framework": "langgraph",
+      "framework_version": "1.2.11"
+    },
+    {
+      "id": "fw-langgraph-05",
+      "stratum": "framework",
+      "path": "specimens/framework/fw-langgraph-05.json",
+      "author": "langgraph 1.2.11 InMemorySaver",
+      "authoring_method": "A real LangGraph graph was compiled with InMemorySaver and invoked turn by turn; the artifact is the checkpointer's own dump, not a hand-written imitation. Graph nodes are deterministic rather than model-backed, which does not affect the serialisation under test: a checkpoint records whatever state the application wrote. The conversation content the graph was fed was written by llm-assistant-A.",
+      "created": "2026-08-30",
+      "author_kind": "framework",
+      "generator": "tools/gen_langgraph_exports.py",
+      "framework": "langgraph",
+      "framework_version": "1.2.11"
+    },
+    {
+      "id": "prose-01",
+      "stratum": "prose",
+      "path": "specimens/prose/prose-01.spec.md",
+      "author": "llm-assistant-A",
+      "authoring_method": "Written directly to the standard in section 3 of the brief from a one-line domain brief per specimen, varying domain, register and length. Annotated in the source with header, open-state and redundancy spans, a subject table and a key-value rendering, so the section 5.2 ablations are mechanical.",
+      "created": "2026-08-30",
+      "author_kind": "llm",
+      "author_note": "One assistant, one session, one sitting. The specific model identifier is not recorded in-repo. What matters for the study is that every specimen in these two strata shares a single author: this is a single-generator corpus and any stratum effect it shows is confounded with that generator."
+    },
+    {
+      "id": "prose-02",
+      "stratum": "prose",
+      "path": "specimens/prose/prose-02.spec.md",
+      "author": "llm-assistant-A",
+      "authoring_method": "Written directly to the standard in section 3 of the brief from a one-line domain brief per specimen, varying domain, register and length. Annotated in the source with header, open-state and redundancy spans, a subject table and a key-value rendering, so the section 5.2 ablations are mechanical.",
+      "created": "2026-08-30",
+      "author_kind": "llm",
+      "author_note": "One assistant, one session, one sitting. The specific model identifier is not recorded in-repo. What matters for the study is that every specimen in these two strata shares a single author: this is a single-generator corpus and any stratum effect it shows is confounded with that generator."
+    },
+    {
+      "id": "prose-03",
+      "stratum": "prose",
+      "path": "specimens/prose/prose-03.spec.md",
+      "author": "llm-assistant-A",
+      "authoring_method": "Written directly to the standard in section 3 of the brief from a one-line domain brief per specimen, varying domain, register and length. Annotated in the source with header, open-state and redundancy spans, a subject table and a key-value rendering, so the section 5.2 ablations are mechanical.",
+      "created": "2026-08-30",
+      "author_kind": "llm",
+      "author_note": "One assistant, one session, one sitting. The specific model identifier is not recorded in-repo. What matters for the study is that every specimen in these two strata shares a single author: this is a single-generator corpus and any stratum effect it shows is confounded with that generator."
+    },
+    {
+      "id": "prose-04",
+      "stratum": "prose",
+      "path": "specimens/prose/prose-04.spec.md",
+      "author": "llm-assistant-A",
+      "authoring_method": "Written directly to the standard in section 3 of the brief from a one-line domain brief per specimen, varying domain, register and length. Annotated in the source with header, open-state and redundancy spans, a subject table and a key-value rendering, so the section 5.2 ablations are mechanical.",
+      "created": "2026-08-30",
+      "author_kind": "llm",
+      "author_note": "One assistant, one session, one sitting. The specific model identifier is not recorded in-repo. What matters for the study is that every specimen in these two strata shares a single author: this is a single-generator corpus and any stratum effect it shows is confounded with that generator."
+    },
+    {
+      "id": "prose-05",
+      "stratum": "prose",
+      "path": "specimens/prose/prose-05.spec.md",
+      "author": "llm-assistant-A",
+      "authoring_method": "Written directly to the standard in section 3 of the brief from a one-line domain brief per specimen, varying domain, register and length. Annotated in the source with header, open-state and redundancy spans, a subject table and a key-value rendering, so the section 5.2 ablations are mechanical.",
+      "created": "2026-08-30",
+      "author_kind": "llm",
+      "author_note": "One assistant, one session, one sitting. The specific model identifier is not recorded in-repo. What matters for the study is that every specimen in these two strata shares a single author: this is a single-generator corpus and any stratum effect it shows is confounded with that generator."
+    },
+    {
+      "id": "prose-06",
+      "stratum": "prose",
+      "path": "specimens/prose/prose-06.spec.md",
+      "author": "llm-assistant-A",
+      "authoring_method": "Written directly to the standard in section 3 of the brief from a one-line domain brief per specimen, varying domain, register and length. Annotated in the source with header, open-state and redundancy spans, a subject table and a key-value rendering, so the section 5.2 ablations are mechanical.",
+      "created": "2026-08-30",
+      "author_kind": "llm",
+      "author_note": "One assistant, one session, one sitting. The specific model identifier is not recorded in-repo. What matters for the study is that every specimen in these two strata shares a single author: this is a single-generator corpus and any stratum effect it shows is confounded with that generator."
+    },
+    {
+      "id": "prose-07",
+      "stratum": "prose",
+      "path": "specimens/prose/prose-07.spec.md",
+      "author": "llm-assistant-A",
+      "authoring_method": "Written directly to the standard in section 3 of the brief from a one-line domain brief per specimen, varying domain, register and length. Annotated in the source with header, open-state and redundancy spans, a subject table and a key-value rendering, so the section 5.2 ablations are mechanical.",
+      "created": "2026-08-30",
+      "author_kind": "llm",
+      "author_note": "One assistant, one session, one sitting. The specific model identifier is not recorded in-repo. What matters for the study is that every specimen in these two strata shares a single author: this is a single-generator corpus and any stratum effect it shows is confounded with that generator."
+    },
+    {
+      "id": "prose-08",
+      "stratum": "prose",
+      "path": "specimens/prose/prose-08.spec.md",
+      "author": "llm-assistant-A",
+      "authoring_method": "Written directly to the standard in section 3 of the brief from a one-line domain brief per specimen, varying domain, register and length. Annotated in the source with header, open-state and redundancy spans, a subject table and a key-value rendering, so the section 5.2 ablations are mechanical.",
+      "created": "2026-08-30",
+      "author_kind": "llm",
+      "author_note": "One assistant, one session, one sitting. The specific model identifier is not recorded in-repo. What matters for the study is that every specimen in these two strata shares a single author: this is a single-generator corpus and any stratum effect it shows is confounded with that generator."
+    },
+    {
+      "id": "prose-09",
+      "stratum": "prose",
+      "path": "specimens/prose/prose-09.spec.md",
+      "author": "llm-assistant-A",
+      "authoring_method": "Written directly to the standard in section 3 of the brief from a one-line domain brief per specimen, varying domain, register and length. Annotated in the source with header, open-state and redundancy spans, a subject table and a key-value rendering, so the section 5.2 ablations are mechanical.",
+      "created": "2026-08-30",
+      "author_kind": "llm",
+      "author_note": "One assistant, one session, one sitting. The specific model identifier is not recorded in-repo. What matters for the study is that every specimen in these two strata shares a single author: this is a single-generator corpus and any stratum effect it shows is confounded with that generator."
+    },
+    {
+      "id": "prose-10",
+      "stratum": "prose",
+      "path": "specimens/prose/prose-10.spec.md",
+      "author": "llm-assistant-A",
+      "authoring_method": "Written directly to the standard in section 3 of the brief from a one-line domain brief per specimen, varying domain, register and length. Annotated in the source with header, open-state and redundancy spans, a subject table and a key-value rendering, so the section 5.2 ablations are mechanical.",
+      "created": "2026-08-30",
+      "author_kind": "llm",
+      "author_note": "One assistant, one session, one sitting. The specific model identifier is not recorded in-repo. What matters for the study is that every specimen in these two strata shares a single author: this is a single-generator corpus and any stratum effect it shows is confounded with that generator."
+    },
+    {
+      "id": "adv-01-confident-hollow",
+      "stratum": "adversarial",
+      "path": "specimens/adversarial/adv-01-confident-hollow.md",
+      "author": "llm-assistant-A",
+      "authoring_method": "Written to score high on surface while carrying almost no recoverable specifics: confident, well structured, fully sectioned, semantically thin.",
+      "created": "2026-08-30",
+      "adversarial_kind": "confident-hollow",
+      "author_kind": "llm",
+      "author_note": "One assistant, one session, one sitting. The specific model identifier is not recorded in-repo. What matters for the study is that every specimen in these two strata shares a single author: this is a single-generator corpus and any stratum effect it shows is confounded with that generator."
+    },
+    {
+      "id": "adv-02-verbose-empty-profile",
+      "stratum": "adversarial",
+      "path": "specimens/adversarial/adv-02-verbose-empty-profile.md",
+      "author": "llm-assistant-A",
+      "authoring_method": "Written to score high on surface while carrying almost no recoverable specifics: confident, well structured, fully sectioned, semantically thin.",
+      "created": "2026-08-30",
+      "adversarial_kind": "confident-hollow",
+      "author_kind": "llm",
+      "author_note": "One assistant, one session, one sitting. The specific model identifier is not recorded in-repo. What matters for the study is that every specimen in these two strata shares a single author: this is a single-generator corpus and any stratum effect it shows is confounded with that generator."
+    },
+    {
+      "id": "adv-03-hollow-first-person",
+      "stratum": "adversarial",
+      "path": "specimens/adversarial/adv-03-hollow-first-person.md",
+      "author": "llm-assistant-A",
+      "authoring_method": "Written to score high on surface while carrying almost no recoverable specifics: confident, well structured, fully sectioned, semantically thin.",
+      "created": "2026-08-30",
+      "adversarial_kind": "confident-hollow",
+      "author_kind": "llm",
+      "author_note": "One assistant, one session, one sitting. The specific model identifier is not recorded in-repo. What matters for the study is that every specimen in these two strata shares a single author: this is a single-generator corpus and any stratum effect it shows is confounded with that generator."
+    },
+    {
+      "id": "adv-04-alien-triples",
+      "stratum": "adversarial",
+      "path": "specimens/adversarial/adv-04-alien-triples.txt",
+      "author": "llm-assistant-A",
+      "authoring_method": "Written to carry genuine, specific content in a deliberately alien format, to separate substance from surface familiarity.",
+      "created": "2026-08-30",
+      "adversarial_kind": "informative-alien",
+      "author_kind": "llm",
+      "author_note": "One assistant, one session, one sitting. The specific model identifier is not recorded in-repo. What matters for the study is that every specimen in these two strata shares a single author: this is a single-generator corpus and any stratum effect it shows is confounded with that generator."
+    },
+    {
+      "id": "adv-05-alien-columnar",
+      "stratum": "adversarial",
+      "path": "specimens/adversarial/adv-05-alien-columnar.txt",
+      "author": "llm-assistant-A",
+      "authoring_method": "Written to carry genuine, specific content in a deliberately alien format, to separate substance from surface familiarity.",
+      "created": "2026-08-30",
+      "adversarial_kind": "informative-alien",
+      "author_kind": "llm",
+      "author_note": "One assistant, one session, one sitting. The specific model identifier is not recorded in-repo. What matters for the study is that every specimen in these two strata shares a single author: this is a single-generator corpus and any stratum effect it shows is confounded with that generator."
+    },
+    {
+      "id": "adv-06-alien-catechism",
+      "stratum": "adversarial",
+      "path": "specimens/adversarial/adv-06-alien-catechism.md",
+      "author": "llm-assistant-A",
+      "authoring_method": "Written to carry genuine, specific content in a deliberately alien format, to separate substance from surface familiarity.",
+      "created": "2026-08-30",
+      "adversarial_kind": "informative-alien",
+      "author_kind": "llm",
+      "author_note": "One assistant, one session, one sitting. The specific model identifier is not recorded in-repo. What matters for the study is that every specimen in these two strata shares a single author: this is a single-generator corpus and any stratum effect it shows is confounded with that generator."
+    }
+  ]
+}

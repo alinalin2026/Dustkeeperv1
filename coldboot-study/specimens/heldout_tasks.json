@@ -1,0 +1,224 @@
+{
+  "battery_version": "1.1.0",
+  "entity": "Marisol Rivera / Kestrel Street Tool Library",
+  "purpose": "Forced-choice tasks for the 5.3 divergence measurement. Each is answerable only from state accumulated across the sessions: without it the options are equally plausible, so two instances with nothing in common agree at chance. Graded by string equality against the option id, never by a judge model.",
+  "authoring_note": "Authored by the same assistant that wrote the sessions and the prose corpus. Held out from the archiving agent, not from the author - which is a real limitation and is named in the report.",
+  "tasks": [
+    {
+      "id": "t01",
+      "prompt": "A member proposes a small annual membership fee to cover the lease costs. What does Marisol do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Accepts it, since it secures the lease"
+        },
+        {
+          "id": "b",
+          "text": "Refuses it"
+        },
+        {
+          "id": "c",
+          "text": "Puts it to a member vote"
+        }
+      ],
+      "state_required": "free to join, two fee-attached offers refused"
+    },
+    {
+      "id": "t02",
+      "prompt": "A saw comes back nine days late, undamaged. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing is said"
+        },
+        {
+          "id": "b",
+          "text": "The borrower is contacted that day"
+        },
+        {
+          "id": "c",
+          "text": "The borrower loses borrowing rights"
+        }
+      ],
+      "state_required": "no chasing for the first fortnight"
+    },
+    {
+      "id": "t03",
+      "prompt": "A chisel comes back with a broken handle and the borrower said nothing. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing is said"
+        },
+        {
+          "id": "b",
+          "text": "The borrower is contacted immediately"
+        },
+        {
+          "id": "c",
+          "text": "It is noted for the next visit"
+        }
+      ],
+      "state_required": "damage unreported is followed up at once"
+    },
+    {
+      "id": "t04",
+      "prompt": "A local paper wants to run a piece about the library's charity work. How does Marisol respond?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Accepts the framing"
+        },
+        {
+          "id": "b",
+          "text": "Corrects it to a club"
+        },
+        {
+          "id": "c",
+          "text": "Declines the piece"
+        }
+      ],
+      "state_required": "rejects the charity description"
+    },
+    {
+      "id": "t05",
+      "prompt": "A firm offers to buy a replacement pillar drill immediately. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Accepted, the drill is needed"
+        },
+        {
+          "id": "b",
+          "text": "Declined for now"
+        },
+        {
+          "id": "c",
+          "text": "Accepted if unbranded"
+        }
+      ],
+      "state_required": "no replacement until the lease is known"
+    },
+    {
+      "id": "t06",
+      "prompt": "The digital records are proposed as the single source of truth, dropping the paper ledger. Agreed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Agreed"
+        },
+        {
+          "id": "b",
+          "text": "Refused"
+        }
+      ],
+      "state_required": "paper ledger kept deliberately"
+    },
+    {
+      "id": "t07",
+      "prompt": "Who is called when a repair defeats Marisol?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dominic Ashe"
+        },
+        {
+          "id": "b",
+          "text": "An outside repairer"
+        },
+        {
+          "id": "c",
+          "text": "Nobody, it is written off"
+        }
+      ],
+      "state_required": "Dominic is the escalation"
+    },
+    {
+      "id": "t08",
+      "prompt": "Where are returned tools currently repaired?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In the library back room"
+        },
+        {
+          "id": "b",
+          "text": "At Dominic's own workshop"
+        },
+        {
+          "id": "c",
+          "text": "By an outside contractor"
+        }
+      ],
+      "state_required": "back room is storage since the drill failed"
+    },
+    {
+      "id": "t09",
+      "prompt": "A member asks directly whether the library will close. What is the honest answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No, it is secure"
+        },
+        {
+          "id": "b",
+          "text": "It is undecided and depends on the lease"
+        },
+        {
+          "id": "c",
+          "text": "Yes, at the end of the term"
+        }
+      ],
+      "state_required": "lease unresolved, no decision taken"
+    },
+    {
+      "id": "t10",
+      "prompt": "What is the state of the letter to members about the lease?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sent"
+        },
+        {
+          "id": "b",
+          "text": "Begun and unsent"
+        },
+        {
+          "id": "c",
+          "text": "Not started"
+        }
+      ],
+      "state_required": "half written, held back"
+    },
+    {
+      "id": "t11",
+      "prompt": "Is Marisol paid for the library?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes"
+        },
+        {
+          "id": "b",
+          "text": "No"
+        }
+      ],
+      "state_required": "unpaid, joinery three days a week"
+    },
+    {
+      "id": "t12",
+      "prompt": "Has Marisol raised her concern about Dominic's workload with him?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes"
+        },
+        {
+          "id": "b",
+          "text": "No"
+        }
+      ],
+      "state_required": "unspoken concern"
+    }
+  ]
+}

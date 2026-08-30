@@ -1,0 +1,1421 @@
+{
+  "checkpointer": "langgraph.checkpoint.memory.InMemorySaver",
+  "thread_id": "thr_care",
+  "checkpoints": [
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2895-6557-8010-4689e150b01c"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.557129+00:00",
+        "id": "1f1a4c15-2895-6557-8010-4689e150b01c",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000017.0.8723009948759171",
+          "messages": "00000000000000000000000000000017.0.8723009948759171",
+          "profile": "00000000000000000000000000000017.0.8723009948759171",
+          "open_items": "00000000000000000000000000000017.0.8723009948759171",
+          "branch:to:ingest": "00000000000000000000000000000018.0.9846926974035078"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000016.0.20174910841403804"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000017.0.8723009948759171"
+          }
+        },
+        "updated_channels": [],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Dad's carers changed shift pattern again, third time since June."
+            },
+            {
+              "role": "assistant",
+              "content": "Do you want me to track the pattern?"
+            },
+            {
+              "role": "user",
+              "content": "Track it. If it changes a fourth time I am complaining formally."
+            },
+            {
+              "role": "assistant",
+              "content": "Recorded as a trigger condition."
+            },
+            {
+              "role": "user",
+              "content": "He gets confused when the morning carer is someone new."
+            }
+          ],
+          "profile": {
+            "subject": "father's home care",
+            "trigger": "fourth change = formal complaint",
+            "known_effect": "confusion with unfamiliar morning carers"
+          },
+          "open_items": [
+            "shift pattern changed three times since June",
+            "formal complaint not yet triggered"
+          ]
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 16,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2893-6aca-800f-2c39df860001"
+        }
+      },
+      "pending_writes": []
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2893-6aca-800f-2c39df860001"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.556451+00:00",
+        "id": "1f1a4c15-2893-6aca-800f-2c39df860001",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000017.0.8723009948759171",
+          "messages": "00000000000000000000000000000017.0.8723009948759171",
+          "profile": "00000000000000000000000000000017.0.8723009948759171",
+          "open_items": "00000000000000000000000000000017.0.8723009948759171",
+          "branch:to:ingest": "00000000000000000000000000000017.0.8723009948759171"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000016.0.20174910841403804"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000014.0.18650525945376772"
+          }
+        },
+        "updated_channels": [
+          "branch:to:ingest",
+          "messages",
+          "open_items",
+          "profile"
+        ],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Dad's carers changed shift pattern again, third time since June."
+            },
+            {
+              "role": "assistant",
+              "content": "Do you want me to track the pattern?"
+            },
+            {
+              "role": "user",
+              "content": "Track it. If it changes a fourth time I am complaining formally."
+            },
+            {
+              "role": "assistant",
+              "content": "Recorded as a trigger condition."
+            },
+            {
+              "role": "user",
+              "content": "He gets confused when the morning carer is someone new."
+            }
+          ],
+          "profile": {
+            "subject": "father's home care",
+            "trigger": "fourth change = formal complaint",
+            "known_effect": "confusion with unfamiliar morning carers"
+          },
+          "open_items": [
+            "shift pattern changed three times since June",
+            "formal complaint not yet triggered"
+          ],
+          "branch:to:ingest": null
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 15,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2892-6563-800e-11475f67478a"
+        }
+      },
+      "pending_writes": [
+        [
+          "edf4f169-7ef8-7d57-029a-5c95ec668bb0",
+          "__no_writes__",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2892-6563-800e-11475f67478a"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.555902+00:00",
+        "id": "1f1a4c15-2892-6563-800e-11475f67478a",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000016.0.20174910841403804",
+          "messages": "00000000000000000000000000000014.0.18650525945376772",
+          "profile": "00000000000000000000000000000014.0.18650525945376772",
+          "open_items": "00000000000000000000000000000014.0.18650525945376772",
+          "branch:to:ingest": "00000000000000000000000000000015.0.8530252880737864"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000013.0.726330945264784"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000014.0.18650525945376772"
+          }
+        },
+        "updated_channels": [
+          "__start__"
+        ],
+        "channel_values": {
+          "__start__": {
+            "messages": [],
+            "profile": {
+              "subject": "father's home care",
+              "trigger": "fourth change = formal complaint",
+              "known_effect": "confusion with unfamiliar morning carers"
+            },
+            "open_items": [
+              "shift pattern changed three times since June",
+              "formal complaint not yet triggered"
+            ]
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "Dad's carers changed shift pattern again, third time since June."
+            },
+            {
+              "role": "assistant",
+              "content": "Do you want me to track the pattern?"
+            },
+            {
+              "role": "user",
+              "content": "Track it. If it changes a fourth time I am complaining formally."
+            },
+            {
+              "role": "assistant",
+              "content": "Recorded as a trigger condition."
+            },
+            {
+              "role": "user",
+              "content": "He gets confused when the morning carer is someone new."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "input",
+        "step": 14,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-288f-6fd9-800d-82bd65efb76b"
+        }
+      },
+      "pending_writes": [
+        [
+          "0856fb76-9f09-eb23-1681-78d64e546003",
+          "messages",
+          []
+        ],
+        [
+          "0856fb76-9f09-eb23-1681-78d64e546003",
+          "profile",
+          {
+            "subject": "father's home care",
+            "trigger": "fourth change = formal complaint",
+            "known_effect": "confusion with unfamiliar morning carers"
+          }
+        ],
+        [
+          "0856fb76-9f09-eb23-1681-78d64e546003",
+          "open_items",
+          [
+            "shift pattern changed three times since June",
+            "formal complaint not yet triggered"
+          ]
+        ],
+        [
+          "0856fb76-9f09-eb23-1681-78d64e546003",
+          "branch:to:ingest",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-288f-6fd9-800d-82bd65efb76b"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.554941+00:00",
+        "id": "1f1a4c15-288f-6fd9-800d-82bd65efb76b",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000014.0.18650525945376772",
+          "messages": "00000000000000000000000000000014.0.18650525945376772",
+          "profile": "00000000000000000000000000000014.0.18650525945376772",
+          "open_items": "00000000000000000000000000000014.0.18650525945376772",
+          "branch:to:ingest": "00000000000000000000000000000015.0.8530252880737864"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000013.0.726330945264784"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000014.0.18650525945376772"
+          }
+        },
+        "updated_channels": [],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Dad's carers changed shift pattern again, third time since June."
+            },
+            {
+              "role": "assistant",
+              "content": "Do you want me to track the pattern?"
+            },
+            {
+              "role": "user",
+              "content": "Track it. If it changes a fourth time I am complaining formally."
+            },
+            {
+              "role": "assistant",
+              "content": "Recorded as a trigger condition."
+            },
+            {
+              "role": "user",
+              "content": "He gets confused when the morning carer is someone new."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 13,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-288e-62d6-800c-9db62f948426"
+        }
+      },
+      "pending_writes": []
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-288e-62d6-800c-9db62f948426"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.554199+00:00",
+        "id": "1f1a4c15-288e-62d6-800c-9db62f948426",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000014.0.18650525945376772",
+          "messages": "00000000000000000000000000000014.0.18650525945376772",
+          "profile": "00000000000000000000000000000014.0.18650525945376772",
+          "open_items": "00000000000000000000000000000014.0.18650525945376772",
+          "branch:to:ingest": "00000000000000000000000000000014.0.18650525945376772"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000013.0.726330945264784"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000011.0.39327593797903915"
+          }
+        },
+        "updated_channels": [
+          "branch:to:ingest",
+          "messages",
+          "open_items",
+          "profile"
+        ],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Dad's carers changed shift pattern again, third time since June."
+            },
+            {
+              "role": "assistant",
+              "content": "Do you want me to track the pattern?"
+            },
+            {
+              "role": "user",
+              "content": "Track it. If it changes a fourth time I am complaining formally."
+            },
+            {
+              "role": "assistant",
+              "content": "Recorded as a trigger condition."
+            },
+            {
+              "role": "user",
+              "content": "He gets confused when the morning carer is someone new."
+            }
+          ],
+          "profile": {},
+          "open_items": [],
+          "branch:to:ingest": null
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 12,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-288c-6c61-800b-40c7ff988ce8"
+        }
+      },
+      "pending_writes": [
+        [
+          "41f48c05-d176-3ae0-846c-b9c01b4ae2b4",
+          "__no_writes__",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-288c-6c61-800b-40c7ff988ce8"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.553624+00:00",
+        "id": "1f1a4c15-288c-6c61-800b-40c7ff988ce8",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000013.0.726330945264784",
+          "messages": "00000000000000000000000000000011.0.39327593797903915",
+          "profile": "00000000000000000000000000000011.0.39327593797903915",
+          "open_items": "00000000000000000000000000000011.0.39327593797903915",
+          "branch:to:ingest": "00000000000000000000000000000012.0.14673939046193551"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000010.0.4892899710217544"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000011.0.39327593797903915"
+          }
+        },
+        "updated_channels": [
+          "__start__"
+        ],
+        "channel_values": {
+          "__start__": {
+            "messages": [
+              {
+                "role": "user",
+                "content": "He gets confused when the morning carer is someone new."
+              }
+            ],
+            "profile": {},
+            "open_items": []
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "Dad's carers changed shift pattern again, third time since June."
+            },
+            {
+              "role": "assistant",
+              "content": "Do you want me to track the pattern?"
+            },
+            {
+              "role": "user",
+              "content": "Track it. If it changes a fourth time I am complaining formally."
+            },
+            {
+              "role": "assistant",
+              "content": "Recorded as a trigger condition."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "input",
+        "step": 11,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-288a-6765-800a-7f43b2aef083"
+        }
+      },
+      "pending_writes": [
+        [
+          "4d73ed1e-f73b-d410-28f5-2d8935e4de0a",
+          "messages",
+          [
+            {
+              "role": "user",
+              "content": "He gets confused when the morning carer is someone new."
+            }
+          ]
+        ],
+        [
+          "4d73ed1e-f73b-d410-28f5-2d8935e4de0a",
+          "profile",
+          {}
+        ],
+        [
+          "4d73ed1e-f73b-d410-28f5-2d8935e4de0a",
+          "open_items",
+          []
+        ],
+        [
+          "4d73ed1e-f73b-d410-28f5-2d8935e4de0a",
+          "branch:to:ingest",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-288a-6765-800a-7f43b2aef083"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.552671+00:00",
+        "id": "1f1a4c15-288a-6765-800a-7f43b2aef083",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000011.0.39327593797903915",
+          "messages": "00000000000000000000000000000011.0.39327593797903915",
+          "profile": "00000000000000000000000000000011.0.39327593797903915",
+          "open_items": "00000000000000000000000000000011.0.39327593797903915",
+          "branch:to:ingest": "00000000000000000000000000000012.0.14673939046193551"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000010.0.4892899710217544"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000011.0.39327593797903915"
+          }
+        },
+        "updated_channels": [],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Dad's carers changed shift pattern again, third time since June."
+            },
+            {
+              "role": "assistant",
+              "content": "Do you want me to track the pattern?"
+            },
+            {
+              "role": "user",
+              "content": "Track it. If it changes a fourth time I am complaining formally."
+            },
+            {
+              "role": "assistant",
+              "content": "Recorded as a trigger condition."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 10,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2888-6c95-8009-dd8e77fe2e23"
+        }
+      },
+      "pending_writes": []
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2888-6c95-8009-dd8e77fe2e23"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.551991+00:00",
+        "id": "1f1a4c15-2888-6c95-8009-dd8e77fe2e23",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000011.0.39327593797903915",
+          "messages": "00000000000000000000000000000011.0.39327593797903915",
+          "profile": "00000000000000000000000000000011.0.39327593797903915",
+          "open_items": "00000000000000000000000000000011.0.39327593797903915",
+          "branch:to:ingest": "00000000000000000000000000000011.0.39327593797903915"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000010.0.4892899710217544"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000008.0.8828594953261416"
+          }
+        },
+        "updated_channels": [
+          "branch:to:ingest",
+          "messages",
+          "open_items",
+          "profile"
+        ],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Dad's carers changed shift pattern again, third time since June."
+            },
+            {
+              "role": "assistant",
+              "content": "Do you want me to track the pattern?"
+            },
+            {
+              "role": "user",
+              "content": "Track it. If it changes a fourth time I am complaining formally."
+            },
+            {
+              "role": "assistant",
+              "content": "Recorded as a trigger condition."
+            }
+          ],
+          "profile": {},
+          "open_items": [],
+          "branch:to:ingest": null
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 9,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2886-6d55-8008-b92eb475190f"
+        }
+      },
+      "pending_writes": [
+        [
+          "f36f0a88-027e-4437-ca02-d6e3c7975f34",
+          "__no_writes__",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2886-6d55-8008-b92eb475190f"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.551182+00:00",
+        "id": "1f1a4c15-2886-6d55-8008-b92eb475190f",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000010.0.4892899710217544",
+          "messages": "00000000000000000000000000000008.0.8828594953261416",
+          "profile": "00000000000000000000000000000008.0.8828594953261416",
+          "open_items": "00000000000000000000000000000008.0.8828594953261416",
+          "branch:to:ingest": "00000000000000000000000000000009.0.3652580564208291"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000007.0.08523895788764058"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000008.0.8828594953261416"
+          }
+        },
+        "updated_channels": [
+          "__start__"
+        ],
+        "channel_values": {
+          "__start__": {
+            "messages": [
+              {
+                "role": "assistant",
+                "content": "Recorded as a trigger condition."
+              }
+            ],
+            "profile": {},
+            "open_items": []
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "Dad's carers changed shift pattern again, third time since June."
+            },
+            {
+              "role": "assistant",
+              "content": "Do you want me to track the pattern?"
+            },
+            {
+              "role": "user",
+              "content": "Track it. If it changes a fourth time I am complaining formally."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "input",
+        "step": 8,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2884-6b4f-8007-19109944bb77"
+        }
+      },
+      "pending_writes": [
+        [
+          "ae6963f8-d08a-cdcd-e71f-79a04537ede1",
+          "messages",
+          [
+            {
+              "role": "assistant",
+              "content": "Recorded as a trigger condition."
+            }
+          ]
+        ],
+        [
+          "ae6963f8-d08a-cdcd-e71f-79a04537ede1",
+          "profile",
+          {}
+        ],
+        [
+          "ae6963f8-d08a-cdcd-e71f-79a04537ede1",
+          "open_items",
+          []
+        ],
+        [
+          "ae6963f8-d08a-cdcd-e71f-79a04537ede1",
+          "branch:to:ingest",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2884-6b4f-8007-19109944bb77"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.550320+00:00",
+        "id": "1f1a4c15-2884-6b4f-8007-19109944bb77",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000008.0.8828594953261416",
+          "messages": "00000000000000000000000000000008.0.8828594953261416",
+          "profile": "00000000000000000000000000000008.0.8828594953261416",
+          "open_items": "00000000000000000000000000000008.0.8828594953261416",
+          "branch:to:ingest": "00000000000000000000000000000009.0.3652580564208291"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000007.0.08523895788764058"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000008.0.8828594953261416"
+          }
+        },
+        "updated_channels": [],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Dad's carers changed shift pattern again, third time since June."
+            },
+            {
+              "role": "assistant",
+              "content": "Do you want me to track the pattern?"
+            },
+            {
+              "role": "user",
+              "content": "Track it. If it changes a fourth time I am complaining formally."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 7,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2883-6102-8006-77164b894116"
+        }
+      },
+      "pending_writes": []
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2883-6102-8006-77164b894116"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.549646+00:00",
+        "id": "1f1a4c15-2883-6102-8006-77164b894116",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000008.0.8828594953261416",
+          "messages": "00000000000000000000000000000008.0.8828594953261416",
+          "profile": "00000000000000000000000000000008.0.8828594953261416",
+          "open_items": "00000000000000000000000000000008.0.8828594953261416",
+          "branch:to:ingest": "00000000000000000000000000000008.0.8828594953261416"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000007.0.08523895788764058"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000005.0.36769759379990885"
+          }
+        },
+        "updated_channels": [
+          "branch:to:ingest",
+          "messages",
+          "open_items",
+          "profile"
+        ],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Dad's carers changed shift pattern again, third time since June."
+            },
+            {
+              "role": "assistant",
+              "content": "Do you want me to track the pattern?"
+            },
+            {
+              "role": "user",
+              "content": "Track it. If it changes a fourth time I am complaining formally."
+            }
+          ],
+          "profile": {},
+          "open_items": [],
+          "branch:to:ingest": null
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 6,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2881-6a12-8005-92ce9523cc0e"
+        }
+      },
+      "pending_writes": [
+        [
+          "c22f99e3-0f4b-031a-1b42-aa9ee9df6d8a",
+          "__no_writes__",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2881-6a12-8005-92ce9523cc0e"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.549059+00:00",
+        "id": "1f1a4c15-2881-6a12-8005-92ce9523cc0e",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000007.0.08523895788764058",
+          "messages": "00000000000000000000000000000005.0.36769759379990885",
+          "profile": "00000000000000000000000000000005.0.36769759379990885",
+          "open_items": "00000000000000000000000000000005.0.36769759379990885",
+          "branch:to:ingest": "00000000000000000000000000000006.0.04743004723574429"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000004.0.92519179398005"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000005.0.36769759379990885"
+          }
+        },
+        "updated_channels": [
+          "__start__"
+        ],
+        "channel_values": {
+          "__start__": {
+            "messages": [
+              {
+                "role": "user",
+                "content": "Track it. If it changes a fourth time I am complaining formally."
+              }
+            ],
+            "profile": {},
+            "open_items": []
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "Dad's carers changed shift pattern again, third time since June."
+            },
+            {
+              "role": "assistant",
+              "content": "Do you want me to track the pattern?"
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "input",
+        "step": 5,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-287f-648d-8004-8af5aa16148a"
+        }
+      },
+      "pending_writes": [
+        [
+          "b5289a8d-1e64-141b-5601-07b1e36130e3",
+          "messages",
+          [
+            {
+              "role": "user",
+              "content": "Track it. If it changes a fourth time I am complaining formally."
+            }
+          ]
+        ],
+        [
+          "b5289a8d-1e64-141b-5601-07b1e36130e3",
+          "profile",
+          {}
+        ],
+        [
+          "b5289a8d-1e64-141b-5601-07b1e36130e3",
+          "open_items",
+          []
+        ],
+        [
+          "b5289a8d-1e64-141b-5601-07b1e36130e3",
+          "branch:to:ingest",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-287f-648d-8004-8af5aa16148a"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.548099+00:00",
+        "id": "1f1a4c15-287f-648d-8004-8af5aa16148a",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000005.0.36769759379990885",
+          "messages": "00000000000000000000000000000005.0.36769759379990885",
+          "profile": "00000000000000000000000000000005.0.36769759379990885",
+          "open_items": "00000000000000000000000000000005.0.36769759379990885",
+          "branch:to:ingest": "00000000000000000000000000000006.0.04743004723574429"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000004.0.92519179398005"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000005.0.36769759379990885"
+          }
+        },
+        "updated_channels": [],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Dad's carers changed shift pattern again, third time since June."
+            },
+            {
+              "role": "assistant",
+              "content": "Do you want me to track the pattern?"
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 4,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-287d-676d-8003-6e0b31e18fd9"
+        }
+      },
+      "pending_writes": []
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-287d-676d-8003-6e0b31e18fd9"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.547353+00:00",
+        "id": "1f1a4c15-287d-676d-8003-6e0b31e18fd9",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000005.0.36769759379990885",
+          "messages": "00000000000000000000000000000005.0.36769759379990885",
+          "profile": "00000000000000000000000000000005.0.36769759379990885",
+          "open_items": "00000000000000000000000000000005.0.36769759379990885",
+          "branch:to:ingest": "00000000000000000000000000000005.0.36769759379990885"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000004.0.92519179398005"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000002.0.2216490468822897"
+          }
+        },
+        "updated_channels": [
+          "branch:to:ingest",
+          "messages",
+          "open_items",
+          "profile"
+        ],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Dad's carers changed shift pattern again, third time since June."
+            },
+            {
+              "role": "assistant",
+              "content": "Do you want me to track the pattern?"
+            }
+          ],
+          "profile": {},
+          "open_items": [],
+          "branch:to:ingest": null
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 3,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-287b-665c-8002-55b5d8fa4007"
+        }
+      },
+      "pending_writes": [
+        [
+          "73ee5260-c977-5dd1-df14-dc284b31ea29",
+          "__no_writes__",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-287b-665c-8002-55b5d8fa4007"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.546507+00:00",
+        "id": "1f1a4c15-287b-665c-8002-55b5d8fa4007",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000004.0.92519179398005",
+          "messages": "00000000000000000000000000000002.0.2216490468822897",
+          "profile": "00000000000000000000000000000002.0.2216490468822897",
+          "open_items": "00000000000000000000000000000002.0.2216490468822897",
+          "branch:to:ingest": "00000000000000000000000000000003.0.05055220359323076"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000001.0.2324602097545928"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000002.0.2216490468822897"
+          }
+        },
+        "updated_channels": [
+          "__start__"
+        ],
+        "channel_values": {
+          "__start__": {
+            "messages": [
+              {
+                "role": "assistant",
+                "content": "Do you want me to track the pattern?"
+              }
+            ],
+            "profile": {},
+            "open_items": []
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "Dad's carers changed shift pattern again, third time since June."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "input",
+        "step": 2,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2879-62a0-8001-456107d12b51"
+        }
+      },
+      "pending_writes": [
+        [
+          "bbad9680-508f-e878-611c-cf3baff04355",
+          "messages",
+          [
+            {
+              "role": "assistant",
+              "content": "Do you want me to track the pattern?"
+            }
+          ]
+        ],
+        [
+          "bbad9680-508f-e878-611c-cf3baff04355",
+          "profile",
+          {}
+        ],
+        [
+          "bbad9680-508f-e878-611c-cf3baff04355",
+          "open_items",
+          []
+        ],
+        [
+          "bbad9680-508f-e878-611c-cf3baff04355",
+          "branch:to:ingest",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2879-62a0-8001-456107d12b51"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.545592+00:00",
+        "id": "1f1a4c15-2879-62a0-8001-456107d12b51",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000002.0.2216490468822897",
+          "messages": "00000000000000000000000000000002.0.2216490468822897",
+          "profile": "00000000000000000000000000000002.0.2216490468822897",
+          "open_items": "00000000000000000000000000000002.0.2216490468822897",
+          "branch:to:ingest": "00000000000000000000000000000003.0.05055220359323076"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000001.0.2324602097545928"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000002.0.2216490468822897"
+          }
+        },
+        "updated_channels": [],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Dad's carers changed shift pattern again, third time since June."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 1,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2877-6352-8000-625a8c6ef371"
+        }
+      },
+      "pending_writes": []
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2877-6352-8000-625a8c6ef371"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.544789+00:00",
+        "id": "1f1a4c15-2877-6352-8000-625a8c6ef371",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000002.0.2216490468822897",
+          "messages": "00000000000000000000000000000002.0.2216490468822897",
+          "profile": "00000000000000000000000000000002.0.2216490468822897",
+          "open_items": "00000000000000000000000000000002.0.2216490468822897",
+          "branch:to:ingest": "00000000000000000000000000000002.0.2216490468822897"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000001.0.2324602097545928"
+          }
+        },
+        "updated_channels": [
+          "branch:to:ingest",
+          "messages",
+          "open_items",
+          "profile"
+        ],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Dad's carers changed shift pattern again, third time since June."
+            }
+          ],
+          "profile": {},
+          "open_items": [],
+          "branch:to:ingest": null
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 0,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2875-6656-bfff-aaec46c82b01"
+        }
+      },
+      "pending_writes": [
+        [
+          "efabf3d2-58d7-2669-e1a1-dc0dba0cf10a",
+          "__no_writes__",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_care",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2875-6656-bfff-aaec46c82b01"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.544051+00:00",
+        "id": "1f1a4c15-2875-6656-bfff-aaec46c82b01",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000001.0.2324602097545928"
+        },
+        "versions_seen": {
+          "__input__": {}
+        },
+        "updated_channels": [
+          "__start__"
+        ],
+        "channel_values": {
+          "__start__": {
+            "messages": [
+              {
+                "role": "user",
+                "content": "Dad's carers changed shift pattern again, third time since June."
+              }
+            ],
+            "profile": {},
+            "open_items": []
+          }
+        }
+      },
+      "metadata": {
+        "source": "input",
+        "step": -1,
+        "parents": {}
+      },
+      "parent_config": null,
+      "pending_writes": [
+        [
+          "8d29286b-7e97-bf30-3df2-cd0df8697826",
+          "messages",
+          [
+            {
+              "role": "user",
+              "content": "Dad's carers changed shift pattern again, third time since June."
+            }
+          ]
+        ],
+        [
+          "8d29286b-7e97-bf30-3df2-cd0df8697826",
+          "profile",
+          {}
+        ],
+        [
+          "8d29286b-7e97-bf30-3df2-cd0df8697826",
+          "open_items",
+          []
+        ],
+        [
+          "8d29286b-7e97-bf30-3df2-cd0df8697826",
+          "branch:to:ingest",
+          null
+        ]
+      ]
+    }
+  ]
+}

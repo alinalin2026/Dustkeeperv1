@@ -1,0 +1,222 @@
+{
+  "index": "mem_v3",
+  "count": 24,
+  "records": [
+    {
+      "id": "c27a1fa6ec21faac15f57ffb997e8e49",
+      "namespace": "ns_0",
+      "vector_ref": "emb://shard-7/388cf04d10185e5e",
+      "dim": 1536,
+      "norm": 0.980925,
+      "created_at": "2025-11-03T10:12:00+00:00",
+      "ttl": null
+    },
+    {
+      "id": "459774b1fda1c4565b3be81a771022bf",
+      "namespace": "ns_2",
+      "vector_ref": "emb://shard-4/7f94c5293ee91a90",
+      "dim": 1536,
+      "norm": 0.95905,
+      "created_at": "2025-11-03T10:24:00+00:00",
+      "ttl": null
+    },
+    {
+      "id": "657eb5230d9b79185147c80898e8b6e6",
+      "namespace": "ns_2",
+      "vector_ref": "emb://shard-5/d7aa85f23a8dbb04",
+      "dim": 1536,
+      "norm": 0.971159,
+      "created_at": "2025-11-03T10:43:00+00:00",
+      "ttl": null
+    },
+    {
+      "id": "5c4d6a3b21e6a6fa8f84776e7b8bbbee",
+      "namespace": "ns_1",
+      "vector_ref": "emb://shard-2/9f5d6b6b1d255df3",
+      "dim": 1536,
+      "norm": 0.949873,
+      "created_at": "2025-11-03T10:47:00+00:00",
+      "ttl": 2592000
+    },
+    {
+      "id": "8eaf1ce1d36dfbc2cdea80481a6383e5",
+      "namespace": "ns_1",
+      "vector_ref": "emb://shard-2/feee9b8fd04f880d",
+      "dim": 1536,
+      "norm": 0.958241,
+      "created_at": "2025-11-03T10:44:00+00:00",
+      "ttl": null
+    },
+    {
+      "id": "9d5ca04493c7057a42fb8906d1953998",
+      "namespace": "ns_0",
+      "vector_ref": "emb://shard-2/e6c0c9fea6d9ecbd",
+      "dim": 1536,
+      "norm": 0.984418,
+      "created_at": "2025-11-03T10:49:00+00:00",
+      "ttl": 2592000
+    },
+    {
+      "id": "9ec35c25ed83e502e2399386b4a8bd43",
+      "namespace": "ns_1",
+      "vector_ref": "emb://shard-6/d25a15118bda6e43",
+      "dim": 1536,
+      "norm": 0.987531,
+      "created_at": "2025-11-03T11:46:00+00:00",
+      "ttl": 2592000
+    },
+    {
+      "id": "ad8775f7a7f813334a22e6454869d201",
+      "namespace": "ns_1",
+      "vector_ref": "emb://shard-2/3593a1535075ff21",
+      "dim": 1536,
+      "norm": 0.947797,
+      "created_at": "2025-11-03T12:00:00+00:00",
+      "ttl": null
+    },
+    {
+      "id": "dd7e132bd32ddaf291794f8fb1ed10f4",
+      "namespace": "ns_1",
+      "vector_ref": "emb://shard-4/18fe0fdd62bc54d1",
+      "dim": 1536,
+      "norm": 0.974545,
+      "created_at": "2025-11-03T11:36:00+00:00",
+      "ttl": null
+    },
+    {
+      "id": "64836fb5b1abb0dfb11f8b3b05855201",
+      "namespace": "ns_0",
+      "vector_ref": "emb://shard-3/e35a553d276bbe25",
+      "dim": 1536,
+      "norm": 0.991577,
+      "created_at": "2025-11-03T11:56:00+00:00",
+      "ttl": 2592000
+    },
+    {
+      "id": "a347895d15216cbada59c5f33b4ac9bb",
+      "namespace": "ns_0",
+      "vector_ref": "emb://shard-0/38e2010929e19749",
+      "dim": 1536,
+      "norm": 0.984926,
+      "created_at": "2025-11-03T12:56:00+00:00",
+      "ttl": null
+    },
+    {
+      "id": "42f111f796457e263a63af3ad7d3e3df",
+      "namespace": "ns_0",
+      "vector_ref": "emb://shard-4/5dcd2f0f19bfc987",
+      "dim": 1536,
+      "norm": 0.962575,
+      "created_at": "2025-11-03T12:26:00+00:00",
+      "ttl": 2592000
+    },
+    {
+      "id": "8a3ccf3dfa34fa54e3d15c0397f17a5c",
+      "namespace": "ns_2",
+      "vector_ref": "emb://shard-3/010bf0cde4733bdc",
+      "dim": 1536,
+      "norm": 0.954681,
+      "created_at": "2025-11-03T12:56:00+00:00",
+      "ttl": null
+    },
+    {
+      "id": "4744fac4429b33745eef3ebbbf0b458b",
+      "namespace": "ns_2",
+      "vector_ref": "emb://shard-4/25c710779a8b0138",
+      "dim": 1536,
+      "norm": 0.940602,
+      "created_at": "2025-11-03T13:04:00+00:00",
+      "ttl": null
+    },
+    {
+      "id": "a7d4751983c53aa65c126cb2c42fe4b1",
+      "namespace": "ns_2",
+      "vector_ref": "emb://shard-6/6e7ae0674fa3a888",
+      "dim": 1536,
+      "norm": 0.944832,
+      "created_at": "2025-11-03T13:13:00+00:00",
+      "ttl": 2592000
+    },
+    {
+      "id": "27befe57302f21c68ff3561bb2a71996",
+      "namespace": "ns_2",
+      "vector_ref": "emb://shard-2/c45de160b7e1c0d8",
+      "dim": 1536,
+      "norm": 0.949274,
+      "created_at": "2025-11-03T13:31:00+00:00",
+      "ttl": 2592000
+    },
+    {
+      "id": "17538fd0f3c572917ef86e3c114cfb93",
+      "namespace": "ns_0",
+      "vector_ref": "emb://shard-1/b93d49c323eba386",
+      "dim": 1536,
+      "norm": 0.988364,
+      "created_at": "2025-11-03T14:42:00+00:00",
+      "ttl": 2592000
+    },
+    {
+      "id": "0db079f2f5eaab23e80178eb1dc4d7d1",
+      "namespace": "ns_0",
+      "vector_ref": "emb://shard-6/48941bda9edf5495",
+      "dim": 1536,
+      "norm": 0.991422,
+      "created_at": "2025-11-03T14:35:00+00:00",
+      "ttl": null
+    },
+    {
+      "id": "6e83e6959cc180d4dfa59b445566180e",
+      "namespace": "ns_1",
+      "vector_ref": "emb://shard-4/cad1f213080d3904",
+      "dim": 1536,
+      "norm": 0.990886,
+      "created_at": "2025-11-03T14:20:00+00:00",
+      "ttl": 2592000
+    },
+    {
+      "id": "8c4e231d3099931b9a5b13eba2c5c1ba",
+      "namespace": "ns_2",
+      "vector_ref": "emb://shard-6/f27fac21c7e94768",
+      "dim": 1536,
+      "norm": 0.975797,
+      "created_at": "2025-11-03T15:09:00+00:00",
+      "ttl": 2592000
+    },
+    {
+      "id": "1e6f0c73c47799a9b09bc541ea431dfc",
+      "namespace": "ns_1",
+      "vector_ref": "emb://shard-4/3edc32441f781907",
+      "dim": 1536,
+      "norm": 0.95791,
+      "created_at": "2025-11-03T15:15:00+00:00",
+      "ttl": 2592000
+    },
+    {
+      "id": "77879e9a962d604d7fdde822257c2e86",
+      "namespace": "ns_0",
+      "vector_ref": "emb://shard-5/309be0b944d322ee",
+      "dim": 1536,
+      "norm": 0.943636,
+      "created_at": "2025-11-03T15:23:00+00:00",
+      "ttl": 2592000
+    },
+    {
+      "id": "6be4dd437036bcb5679c24699bdfb862",
+      "namespace": "ns_1",
+      "vector_ref": "emb://shard-3/f74022ad0bf239f1",
+      "dim": 1536,
+      "norm": 0.951761,
+      "created_at": "2025-11-03T16:16:00+00:00",
+      "ttl": 2592000
+    },
+    {
+      "id": "6900c85e166b2761890d81c0826b46ed",
+      "namespace": "ns_0",
+      "vector_ref": "emb://shard-5/a7dc03d86cbd83f8",
+      "dim": 1536,
+      "norm": 0.992558,
+      "created_at": "2025-11-03T15:51:00+00:00",
+      "ttl": 2592000
+    }
+  ]
+}

@@ -1,0 +1,1701 @@
+{
+  "checkpointer": "langgraph.checkpoint.memory.InMemorySaver",
+  "thread_id": "thr_relocation",
+  "checkpoints": [
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2868-6023-8013-62a246d0fe47"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.538560+00:00",
+        "id": "1f1a4c15-2868-6023-8013-62a246d0fe47",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000020.0.053854620481625926",
+          "messages": "00000000000000000000000000000020.0.053854620481625926",
+          "profile": "00000000000000000000000000000020.0.053854620481625926",
+          "open_items": "00000000000000000000000000000020.0.053854620481625926",
+          "branch:to:ingest": "00000000000000000000000000000021.0.6789704713746388"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000019.0.6263969402571711"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000020.0.053854620481625926"
+          }
+        },
+        "updated_channels": [],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "We are moving the workshop out of Unit 6 by the end of the quarter."
+            },
+            {
+              "role": "assistant",
+              "content": "Is a destination chosen?"
+            },
+            {
+              "role": "user",
+              "content": "Two candidates. Unit 12 is cheaper, the Bridge Road site has three phase."
+            },
+            {
+              "role": "assistant",
+              "content": "Three phase matters for the lathe, correct?"
+            },
+            {
+              "role": "user",
+              "content": "Yes. Without it we lose the lathe entirely."
+            },
+            {
+              "role": "assistant",
+              "content": "Then the decision hinges on the lathe."
+            }
+          ],
+          "profile": {
+            "current_site": "Unit 6",
+            "constraint": "three phase power for the lathe",
+            "deadline": "end of quarter"
+          },
+          "open_items": [
+            "site not chosen between Unit 12 and Bridge Road",
+            "lathe viability unresolved"
+          ]
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 19,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2865-6b21-8012-de3e7209e028"
+        }
+      },
+      "pending_writes": []
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2865-6b21-8012-de3e7209e028"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.537612+00:00",
+        "id": "1f1a4c15-2865-6b21-8012-de3e7209e028",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000020.0.053854620481625926",
+          "messages": "00000000000000000000000000000020.0.053854620481625926",
+          "profile": "00000000000000000000000000000020.0.053854620481625926",
+          "open_items": "00000000000000000000000000000020.0.053854620481625926",
+          "branch:to:ingest": "00000000000000000000000000000020.0.053854620481625926"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000019.0.6263969402571711"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000017.0.4894514874260798"
+          }
+        },
+        "updated_channels": [
+          "branch:to:ingest",
+          "messages",
+          "open_items",
+          "profile"
+        ],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "We are moving the workshop out of Unit 6 by the end of the quarter."
+            },
+            {
+              "role": "assistant",
+              "content": "Is a destination chosen?"
+            },
+            {
+              "role": "user",
+              "content": "Two candidates. Unit 12 is cheaper, the Bridge Road site has three phase."
+            },
+            {
+              "role": "assistant",
+              "content": "Three phase matters for the lathe, correct?"
+            },
+            {
+              "role": "user",
+              "content": "Yes. Without it we lose the lathe entirely."
+            },
+            {
+              "role": "assistant",
+              "content": "Then the decision hinges on the lathe."
+            }
+          ],
+          "profile": {
+            "current_site": "Unit 6",
+            "constraint": "three phase power for the lathe",
+            "deadline": "end of quarter"
+          },
+          "open_items": [
+            "site not chosen between Unit 12 and Bridge Road",
+            "lathe viability unresolved"
+          ],
+          "branch:to:ingest": null
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 18,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2863-69e7-8011-5aa96649bb8b"
+        }
+      },
+      "pending_writes": [
+        [
+          "09315a31-1b27-d36c-07b9-f818325285ab",
+          "__no_writes__",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2863-69e7-8011-5aa96649bb8b"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.536766+00:00",
+        "id": "1f1a4c15-2863-69e7-8011-5aa96649bb8b",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000019.0.6263969402571711",
+          "messages": "00000000000000000000000000000017.0.4894514874260798",
+          "profile": "00000000000000000000000000000017.0.4894514874260798",
+          "open_items": "00000000000000000000000000000017.0.4894514874260798",
+          "branch:to:ingest": "00000000000000000000000000000018.0.959685516106498"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000016.0.10494395472268236"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000017.0.4894514874260798"
+          }
+        },
+        "updated_channels": [
+          "__start__"
+        ],
+        "channel_values": {
+          "__start__": {
+            "messages": [],
+            "profile": {
+              "current_site": "Unit 6",
+              "constraint": "three phase power for the lathe",
+              "deadline": "end of quarter"
+            },
+            "open_items": [
+              "site not chosen between Unit 12 and Bridge Road",
+              "lathe viability unresolved"
+            ]
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "We are moving the workshop out of Unit 6 by the end of the quarter."
+            },
+            {
+              "role": "assistant",
+              "content": "Is a destination chosen?"
+            },
+            {
+              "role": "user",
+              "content": "Two candidates. Unit 12 is cheaper, the Bridge Road site has three phase."
+            },
+            {
+              "role": "assistant",
+              "content": "Three phase matters for the lathe, correct?"
+            },
+            {
+              "role": "user",
+              "content": "Yes. Without it we lose the lathe entirely."
+            },
+            {
+              "role": "assistant",
+              "content": "Then the decision hinges on the lathe."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "input",
+        "step": 17,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2861-641c-8010-9420c9b0fc6b"
+        }
+      },
+      "pending_writes": [
+        [
+          "06c35f5a-29f8-863f-02b7-6e979b73f8cd",
+          "messages",
+          []
+        ],
+        [
+          "06c35f5a-29f8-863f-02b7-6e979b73f8cd",
+          "profile",
+          {
+            "current_site": "Unit 6",
+            "constraint": "three phase power for the lathe",
+            "deadline": "end of quarter"
+          }
+        ],
+        [
+          "06c35f5a-29f8-863f-02b7-6e979b73f8cd",
+          "open_items",
+          [
+            "site not chosen between Unit 12 and Bridge Road",
+            "lathe viability unresolved"
+          ]
+        ],
+        [
+          "06c35f5a-29f8-863f-02b7-6e979b73f8cd",
+          "branch:to:ingest",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2861-641c-8010-9420c9b0fc6b"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.535799+00:00",
+        "id": "1f1a4c15-2861-641c-8010-9420c9b0fc6b",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000017.0.4894514874260798",
+          "messages": "00000000000000000000000000000017.0.4894514874260798",
+          "profile": "00000000000000000000000000000017.0.4894514874260798",
+          "open_items": "00000000000000000000000000000017.0.4894514874260798",
+          "branch:to:ingest": "00000000000000000000000000000018.0.959685516106498"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000016.0.10494395472268236"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000017.0.4894514874260798"
+          }
+        },
+        "updated_channels": [],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "We are moving the workshop out of Unit 6 by the end of the quarter."
+            },
+            {
+              "role": "assistant",
+              "content": "Is a destination chosen?"
+            },
+            {
+              "role": "user",
+              "content": "Two candidates. Unit 12 is cheaper, the Bridge Road site has three phase."
+            },
+            {
+              "role": "assistant",
+              "content": "Three phase matters for the lathe, correct?"
+            },
+            {
+              "role": "user",
+              "content": "Yes. Without it we lose the lathe entirely."
+            },
+            {
+              "role": "assistant",
+              "content": "Then the decision hinges on the lathe."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 16,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-285f-6424-800f-9b114d4749da"
+        }
+      },
+      "pending_writes": []
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-285f-6424-800f-9b114d4749da"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.534981+00:00",
+        "id": "1f1a4c15-285f-6424-800f-9b114d4749da",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000017.0.4894514874260798",
+          "messages": "00000000000000000000000000000017.0.4894514874260798",
+          "profile": "00000000000000000000000000000017.0.4894514874260798",
+          "open_items": "00000000000000000000000000000017.0.4894514874260798",
+          "branch:to:ingest": "00000000000000000000000000000017.0.4894514874260798"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000016.0.10494395472268236"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000014.0.07310345428574994"
+          }
+        },
+        "updated_channels": [
+          "branch:to:ingest",
+          "messages",
+          "open_items",
+          "profile"
+        ],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "We are moving the workshop out of Unit 6 by the end of the quarter."
+            },
+            {
+              "role": "assistant",
+              "content": "Is a destination chosen?"
+            },
+            {
+              "role": "user",
+              "content": "Two candidates. Unit 12 is cheaper, the Bridge Road site has three phase."
+            },
+            {
+              "role": "assistant",
+              "content": "Three phase matters for the lathe, correct?"
+            },
+            {
+              "role": "user",
+              "content": "Yes. Without it we lose the lathe entirely."
+            },
+            {
+              "role": "assistant",
+              "content": "Then the decision hinges on the lathe."
+            }
+          ],
+          "profile": {},
+          "open_items": [],
+          "branch:to:ingest": null
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 15,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-285d-6987-800e-714ccb0513b3"
+        }
+      },
+      "pending_writes": [
+        [
+          "cff196e4-fd1c-3a9d-773f-8f7382df0608",
+          "__no_writes__",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-285d-6987-800e-714ccb0513b3"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.534299+00:00",
+        "id": "1f1a4c15-285d-6987-800e-714ccb0513b3",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000016.0.10494395472268236",
+          "messages": "00000000000000000000000000000014.0.07310345428574994",
+          "profile": "00000000000000000000000000000014.0.07310345428574994",
+          "open_items": "00000000000000000000000000000014.0.07310345428574994",
+          "branch:to:ingest": "00000000000000000000000000000015.0.0030855665739849547"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000013.0.5524433547297775"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000014.0.07310345428574994"
+          }
+        },
+        "updated_channels": [
+          "__start__"
+        ],
+        "channel_values": {
+          "__start__": {
+            "messages": [
+              {
+                "role": "assistant",
+                "content": "Then the decision hinges on the lathe."
+              }
+            ],
+            "profile": {},
+            "open_items": []
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "We are moving the workshop out of Unit 6 by the end of the quarter."
+            },
+            {
+              "role": "assistant",
+              "content": "Is a destination chosen?"
+            },
+            {
+              "role": "user",
+              "content": "Two candidates. Unit 12 is cheaper, the Bridge Road site has three phase."
+            },
+            {
+              "role": "assistant",
+              "content": "Three phase matters for the lathe, correct?"
+            },
+            {
+              "role": "user",
+              "content": "Yes. Without it we lose the lathe entirely."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "input",
+        "step": 14,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-285a-6d32-800d-b267f637fd8d"
+        }
+      },
+      "pending_writes": [
+        [
+          "598da542-193a-4dc0-3bda-3382a13fd9b7",
+          "messages",
+          [
+            {
+              "role": "assistant",
+              "content": "Then the decision hinges on the lathe."
+            }
+          ]
+        ],
+        [
+          "598da542-193a-4dc0-3bda-3382a13fd9b7",
+          "profile",
+          {}
+        ],
+        [
+          "598da542-193a-4dc0-3bda-3382a13fd9b7",
+          "open_items",
+          []
+        ],
+        [
+          "598da542-193a-4dc0-3bda-3382a13fd9b7",
+          "branch:to:ingest",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-285a-6d32-800d-b267f637fd8d"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.533165+00:00",
+        "id": "1f1a4c15-285a-6d32-800d-b267f637fd8d",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000014.0.07310345428574994",
+          "messages": "00000000000000000000000000000014.0.07310345428574994",
+          "profile": "00000000000000000000000000000014.0.07310345428574994",
+          "open_items": "00000000000000000000000000000014.0.07310345428574994",
+          "branch:to:ingest": "00000000000000000000000000000015.0.0030855665739849547"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000013.0.5524433547297775"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000014.0.07310345428574994"
+          }
+        },
+        "updated_channels": [],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "We are moving the workshop out of Unit 6 by the end of the quarter."
+            },
+            {
+              "role": "assistant",
+              "content": "Is a destination chosen?"
+            },
+            {
+              "role": "user",
+              "content": "Two candidates. Unit 12 is cheaper, the Bridge Road site has three phase."
+            },
+            {
+              "role": "assistant",
+              "content": "Three phase matters for the lathe, correct?"
+            },
+            {
+              "role": "user",
+              "content": "Yes. Without it we lose the lathe entirely."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 13,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2858-6fb8-800c-d42ff6de48f0"
+        }
+      },
+      "pending_writes": []
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2858-6fb8-800c-d42ff6de48f0"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.532411+00:00",
+        "id": "1f1a4c15-2858-6fb8-800c-d42ff6de48f0",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000014.0.07310345428574994",
+          "messages": "00000000000000000000000000000014.0.07310345428574994",
+          "profile": "00000000000000000000000000000014.0.07310345428574994",
+          "open_items": "00000000000000000000000000000014.0.07310345428574994",
+          "branch:to:ingest": "00000000000000000000000000000014.0.07310345428574994"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000013.0.5524433547297775"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000011.0.9835688173917487"
+          }
+        },
+        "updated_channels": [
+          "branch:to:ingest",
+          "messages",
+          "open_items",
+          "profile"
+        ],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "We are moving the workshop out of Unit 6 by the end of the quarter."
+            },
+            {
+              "role": "assistant",
+              "content": "Is a destination chosen?"
+            },
+            {
+              "role": "user",
+              "content": "Two candidates. Unit 12 is cheaper, the Bridge Road site has three phase."
+            },
+            {
+              "role": "assistant",
+              "content": "Three phase matters for the lathe, correct?"
+            },
+            {
+              "role": "user",
+              "content": "Yes. Without it we lose the lathe entirely."
+            }
+          ],
+          "profile": {},
+          "open_items": [],
+          "branch:to:ingest": null
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 12,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2857-6924-800b-e9df84dd0977"
+        }
+      },
+      "pending_writes": [
+        [
+          "7f655a2a-4c04-9f9e-c300-93084ef4b32d",
+          "__no_writes__",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2857-6924-800b-e9df84dd0977"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.531832+00:00",
+        "id": "1f1a4c15-2857-6924-800b-e9df84dd0977",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000013.0.5524433547297775",
+          "messages": "00000000000000000000000000000011.0.9835688173917487",
+          "profile": "00000000000000000000000000000011.0.9835688173917487",
+          "open_items": "00000000000000000000000000000011.0.9835688173917487",
+          "branch:to:ingest": "00000000000000000000000000000012.0.5766109328914186"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000010.0.6973204869784602"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000011.0.9835688173917487"
+          }
+        },
+        "updated_channels": [
+          "__start__"
+        ],
+        "channel_values": {
+          "__start__": {
+            "messages": [
+              {
+                "role": "user",
+                "content": "Yes. Without it we lose the lathe entirely."
+              }
+            ],
+            "profile": {},
+            "open_items": []
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "We are moving the workshop out of Unit 6 by the end of the quarter."
+            },
+            {
+              "role": "assistant",
+              "content": "Is a destination chosen?"
+            },
+            {
+              "role": "user",
+              "content": "Two candidates. Unit 12 is cheaper, the Bridge Road site has three phase."
+            },
+            {
+              "role": "assistant",
+              "content": "Three phase matters for the lathe, correct?"
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "input",
+        "step": 11,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2855-63fd-800a-b5d28ebaad3b"
+        }
+      },
+      "pending_writes": [
+        [
+          "11b65512-827f-9d55-8e39-5871e5819264",
+          "messages",
+          [
+            {
+              "role": "user",
+              "content": "Yes. Without it we lose the lathe entirely."
+            }
+          ]
+        ],
+        [
+          "11b65512-827f-9d55-8e39-5871e5819264",
+          "profile",
+          {}
+        ],
+        [
+          "11b65512-827f-9d55-8e39-5871e5819264",
+          "open_items",
+          []
+        ],
+        [
+          "11b65512-827f-9d55-8e39-5871e5819264",
+          "branch:to:ingest",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2855-63fd-800a-b5d28ebaad3b"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.530881+00:00",
+        "id": "1f1a4c15-2855-63fd-800a-b5d28ebaad3b",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000011.0.9835688173917487",
+          "messages": "00000000000000000000000000000011.0.9835688173917487",
+          "profile": "00000000000000000000000000000011.0.9835688173917487",
+          "open_items": "00000000000000000000000000000011.0.9835688173917487",
+          "branch:to:ingest": "00000000000000000000000000000012.0.5766109328914186"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000010.0.6973204869784602"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000011.0.9835688173917487"
+          }
+        },
+        "updated_channels": [],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "We are moving the workshop out of Unit 6 by the end of the quarter."
+            },
+            {
+              "role": "assistant",
+              "content": "Is a destination chosen?"
+            },
+            {
+              "role": "user",
+              "content": "Two candidates. Unit 12 is cheaper, the Bridge Road site has three phase."
+            },
+            {
+              "role": "assistant",
+              "content": "Three phase matters for the lathe, correct?"
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 10,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2853-689d-8009-4acb820fef94"
+        }
+      },
+      "pending_writes": []
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2853-689d-8009-4acb820fef94"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.530181+00:00",
+        "id": "1f1a4c15-2853-689d-8009-4acb820fef94",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000011.0.9835688173917487",
+          "messages": "00000000000000000000000000000011.0.9835688173917487",
+          "profile": "00000000000000000000000000000011.0.9835688173917487",
+          "open_items": "00000000000000000000000000000011.0.9835688173917487",
+          "branch:to:ingest": "00000000000000000000000000000011.0.9835688173917487"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000010.0.6973204869784602"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000008.0.36321707436972783"
+          }
+        },
+        "updated_channels": [
+          "branch:to:ingest",
+          "messages",
+          "open_items",
+          "profile"
+        ],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "We are moving the workshop out of Unit 6 by the end of the quarter."
+            },
+            {
+              "role": "assistant",
+              "content": "Is a destination chosen?"
+            },
+            {
+              "role": "user",
+              "content": "Two candidates. Unit 12 is cheaper, the Bridge Road site has three phase."
+            },
+            {
+              "role": "assistant",
+              "content": "Three phase matters for the lathe, correct?"
+            }
+          ],
+          "profile": {},
+          "open_items": [],
+          "branch:to:ingest": null
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 9,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2851-6f25-8008-91d7e89975e2"
+        }
+      },
+      "pending_writes": [
+        [
+          "1d3bf298-35bd-6fa8-5f65-f1861ad68ee2",
+          "__no_writes__",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2851-6f25-8008-91d7e89975e2"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.529529+00:00",
+        "id": "1f1a4c15-2851-6f25-8008-91d7e89975e2",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000010.0.6973204869784602",
+          "messages": "00000000000000000000000000000008.0.36321707436972783",
+          "profile": "00000000000000000000000000000008.0.36321707436972783",
+          "open_items": "00000000000000000000000000000008.0.36321707436972783",
+          "branch:to:ingest": "00000000000000000000000000000009.0.4266262820321487"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000007.0.5677080329425075"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000008.0.36321707436972783"
+          }
+        },
+        "updated_channels": [
+          "__start__"
+        ],
+        "channel_values": {
+          "__start__": {
+            "messages": [
+              {
+                "role": "assistant",
+                "content": "Three phase matters for the lathe, correct?"
+              }
+            ],
+            "profile": {},
+            "open_items": []
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "We are moving the workshop out of Unit 6 by the end of the quarter."
+            },
+            {
+              "role": "assistant",
+              "content": "Is a destination chosen?"
+            },
+            {
+              "role": "user",
+              "content": "Two candidates. Unit 12 is cheaper, the Bridge Road site has three phase."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "input",
+        "step": 8,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-284f-6e05-8007-93f472266da3"
+        }
+      },
+      "pending_writes": [
+        [
+          "7fae81e6-73ab-0b32-29e2-2308383177b5",
+          "messages",
+          [
+            {
+              "role": "assistant",
+              "content": "Three phase matters for the lathe, correct?"
+            }
+          ]
+        ],
+        [
+          "7fae81e6-73ab-0b32-29e2-2308383177b5",
+          "profile",
+          {}
+        ],
+        [
+          "7fae81e6-73ab-0b32-29e2-2308383177b5",
+          "open_items",
+          []
+        ],
+        [
+          "7fae81e6-73ab-0b32-29e2-2308383177b5",
+          "branch:to:ingest",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-284f-6e05-8007-93f472266da3"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.528681+00:00",
+        "id": "1f1a4c15-284f-6e05-8007-93f472266da3",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000008.0.36321707436972783",
+          "messages": "00000000000000000000000000000008.0.36321707436972783",
+          "profile": "00000000000000000000000000000008.0.36321707436972783",
+          "open_items": "00000000000000000000000000000008.0.36321707436972783",
+          "branch:to:ingest": "00000000000000000000000000000009.0.4266262820321487"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000007.0.5677080329425075"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000008.0.36321707436972783"
+          }
+        },
+        "updated_channels": [],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "We are moving the workshop out of Unit 6 by the end of the quarter."
+            },
+            {
+              "role": "assistant",
+              "content": "Is a destination chosen?"
+            },
+            {
+              "role": "user",
+              "content": "Two candidates. Unit 12 is cheaper, the Bridge Road site has three phase."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 7,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-284e-653a-8006-e2ff1ba2d632"
+        }
+      },
+      "pending_writes": []
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-284e-653a-8006-e2ff1ba2d632"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.528047+00:00",
+        "id": "1f1a4c15-284e-653a-8006-e2ff1ba2d632",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000008.0.36321707436972783",
+          "messages": "00000000000000000000000000000008.0.36321707436972783",
+          "profile": "00000000000000000000000000000008.0.36321707436972783",
+          "open_items": "00000000000000000000000000000008.0.36321707436972783",
+          "branch:to:ingest": "00000000000000000000000000000008.0.36321707436972783"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000007.0.5677080329425075"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000005.0.16349442193574693"
+          }
+        },
+        "updated_channels": [
+          "branch:to:ingest",
+          "messages",
+          "open_items",
+          "profile"
+        ],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "We are moving the workshop out of Unit 6 by the end of the quarter."
+            },
+            {
+              "role": "assistant",
+              "content": "Is a destination chosen?"
+            },
+            {
+              "role": "user",
+              "content": "Two candidates. Unit 12 is cheaper, the Bridge Road site has three phase."
+            }
+          ],
+          "profile": {},
+          "open_items": [],
+          "branch:to:ingest": null
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 6,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-284c-6cff-8005-253873d2a408"
+        }
+      },
+      "pending_writes": [
+        [
+          "e4fff6aa-b186-5d47-ebc0-0b25e52aa209",
+          "__no_writes__",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-284c-6cff-8005-253873d2a408"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.527426+00:00",
+        "id": "1f1a4c15-284c-6cff-8005-253873d2a408",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000007.0.5677080329425075",
+          "messages": "00000000000000000000000000000005.0.16349442193574693",
+          "profile": "00000000000000000000000000000005.0.16349442193574693",
+          "open_items": "00000000000000000000000000000005.0.16349442193574693",
+          "branch:to:ingest": "00000000000000000000000000000006.0.5500521799283052"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000004.0.7713166095579718"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000005.0.16349442193574693"
+          }
+        },
+        "updated_channels": [
+          "__start__"
+        ],
+        "channel_values": {
+          "__start__": {
+            "messages": [
+              {
+                "role": "user",
+                "content": "Two candidates. Unit 12 is cheaper, the Bridge Road site has three phase."
+              }
+            ],
+            "profile": {},
+            "open_items": []
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "We are moving the workshop out of Unit 6 by the end of the quarter."
+            },
+            {
+              "role": "assistant",
+              "content": "Is a destination chosen?"
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "input",
+        "step": 5,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-284a-68b0-8004-3c77c84d97f3"
+        }
+      },
+      "pending_writes": [
+        [
+          "1feceb80-2e49-227e-74bc-af96d9adf8b7",
+          "messages",
+          [
+            {
+              "role": "user",
+              "content": "Two candidates. Unit 12 is cheaper, the Bridge Road site has three phase."
+            }
+          ]
+        ],
+        [
+          "1feceb80-2e49-227e-74bc-af96d9adf8b7",
+          "profile",
+          {}
+        ],
+        [
+          "1feceb80-2e49-227e-74bc-af96d9adf8b7",
+          "open_items",
+          []
+        ],
+        [
+          "1feceb80-2e49-227e-74bc-af96d9adf8b7",
+          "branch:to:ingest",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-284a-68b0-8004-3c77c84d97f3"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.526496+00:00",
+        "id": "1f1a4c15-284a-68b0-8004-3c77c84d97f3",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000005.0.16349442193574693",
+          "messages": "00000000000000000000000000000005.0.16349442193574693",
+          "profile": "00000000000000000000000000000005.0.16349442193574693",
+          "open_items": "00000000000000000000000000000005.0.16349442193574693",
+          "branch:to:ingest": "00000000000000000000000000000006.0.5500521799283052"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000004.0.7713166095579718"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000005.0.16349442193574693"
+          }
+        },
+        "updated_channels": [],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "We are moving the workshop out of Unit 6 by the end of the quarter."
+            },
+            {
+              "role": "assistant",
+              "content": "Is a destination chosen?"
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 4,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2848-6d24-8003-61c97c2ffd4c"
+        }
+      },
+      "pending_writes": []
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2848-6d24-8003-61c97c2ffd4c"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.525791+00:00",
+        "id": "1f1a4c15-2848-6d24-8003-61c97c2ffd4c",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000005.0.16349442193574693",
+          "messages": "00000000000000000000000000000005.0.16349442193574693",
+          "profile": "00000000000000000000000000000005.0.16349442193574693",
+          "open_items": "00000000000000000000000000000005.0.16349442193574693",
+          "branch:to:ingest": "00000000000000000000000000000005.0.16349442193574693"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000004.0.7713166095579718"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000002.0.9276662552771349"
+          }
+        },
+        "updated_channels": [
+          "branch:to:ingest",
+          "messages",
+          "open_items",
+          "profile"
+        ],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "We are moving the workshop out of Unit 6 by the end of the quarter."
+            },
+            {
+              "role": "assistant",
+              "content": "Is a destination chosen?"
+            }
+          ],
+          "profile": {},
+          "open_items": [],
+          "branch:to:ingest": null
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 3,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2847-6049-8002-7b0d46363f2a"
+        }
+      },
+      "pending_writes": [
+        [
+          "d4b0aa19-031d-9709-6f0a-fd3e6cd9c983",
+          "__no_writes__",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2847-6049-8002-7b0d46363f2a"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.525052+00:00",
+        "id": "1f1a4c15-2847-6049-8002-7b0d46363f2a",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000004.0.7713166095579718",
+          "messages": "00000000000000000000000000000002.0.9276662552771349",
+          "profile": "00000000000000000000000000000002.0.9276662552771349",
+          "open_items": "00000000000000000000000000000002.0.9276662552771349",
+          "branch:to:ingest": "00000000000000000000000000000003.0.5526100702231064"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000001.0.5988233794844059"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000002.0.9276662552771349"
+          }
+        },
+        "updated_channels": [
+          "__start__"
+        ],
+        "channel_values": {
+          "__start__": {
+            "messages": [
+              {
+                "role": "assistant",
+                "content": "Is a destination chosen?"
+              }
+            ],
+            "profile": {},
+            "open_items": []
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "We are moving the workshop out of Unit 6 by the end of the quarter."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "input",
+        "step": 2,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2844-6b16-8001-b25ee7a1827f"
+        }
+      },
+      "pending_writes": [
+        [
+          "024f03a7-acf8-88a4-539a-75987d742272",
+          "messages",
+          [
+            {
+              "role": "assistant",
+              "content": "Is a destination chosen?"
+            }
+          ]
+        ],
+        [
+          "024f03a7-acf8-88a4-539a-75987d742272",
+          "profile",
+          {}
+        ],
+        [
+          "024f03a7-acf8-88a4-539a-75987d742272",
+          "open_items",
+          []
+        ],
+        [
+          "024f03a7-acf8-88a4-539a-75987d742272",
+          "branch:to:ingest",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2844-6b16-8001-b25ee7a1827f"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.524100+00:00",
+        "id": "1f1a4c15-2844-6b16-8001-b25ee7a1827f",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000002.0.9276662552771349",
+          "messages": "00000000000000000000000000000002.0.9276662552771349",
+          "profile": "00000000000000000000000000000002.0.9276662552771349",
+          "open_items": "00000000000000000000000000000002.0.9276662552771349",
+          "branch:to:ingest": "00000000000000000000000000000003.0.5526100702231064"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000001.0.5988233794844059"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000002.0.9276662552771349"
+          }
+        },
+        "updated_channels": [],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "We are moving the workshop out of Unit 6 by the end of the quarter."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 1,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2842-6f86-8000-8d622bdf996f"
+        }
+      },
+      "pending_writes": []
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2842-6f86-8000-8d622bdf996f"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.523395+00:00",
+        "id": "1f1a4c15-2842-6f86-8000-8d622bdf996f",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000002.0.9276662552771349",
+          "messages": "00000000000000000000000000000002.0.9276662552771349",
+          "profile": "00000000000000000000000000000002.0.9276662552771349",
+          "open_items": "00000000000000000000000000000002.0.9276662552771349",
+          "branch:to:ingest": "00000000000000000000000000000002.0.9276662552771349"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000001.0.5988233794844059"
+          }
+        },
+        "updated_channels": [
+          "branch:to:ingest",
+          "messages",
+          "open_items",
+          "profile"
+        ],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "We are moving the workshop out of Unit 6 by the end of the quarter."
+            }
+          ],
+          "profile": {},
+          "open_items": [],
+          "branch:to:ingest": null
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 0,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2841-66d0-bfff-cea23f53ac6c"
+        }
+      },
+      "pending_writes": [
+        [
+          "8e9c8fb0-6555-7c18-700d-19a3194a468c",
+          "__no_writes__",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_relocation",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2841-66d0-bfff-cea23f53ac6c"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.522763+00:00",
+        "id": "1f1a4c15-2841-66d0-bfff-cea23f53ac6c",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000001.0.5988233794844059"
+        },
+        "versions_seen": {
+          "__input__": {}
+        },
+        "updated_channels": [
+          "__start__"
+        ],
+        "channel_values": {
+          "__start__": {
+            "messages": [
+              {
+                "role": "user",
+                "content": "We are moving the workshop out of Unit 6 by the end of the quarter."
+              }
+            ],
+            "profile": {},
+            "open_items": []
+          }
+        }
+      },
+      "metadata": {
+        "source": "input",
+        "step": -1,
+        "parents": {}
+      },
+      "parent_config": null,
+      "pending_writes": [
+        [
+          "93cfcec5-12aa-a338-85f8-4b4e238d5910",
+          "messages",
+          [
+            {
+              "role": "user",
+              "content": "We are moving the workshop out of Unit 6 by the end of the quarter."
+            }
+          ]
+        ],
+        [
+          "93cfcec5-12aa-a338-85f8-4b4e238d5910",
+          "profile",
+          {}
+        ],
+        [
+          "93cfcec5-12aa-a338-85f8-4b4e238d5910",
+          "open_items",
+          []
+        ],
+        [
+          "93cfcec5-12aa-a338-85f8-4b4e238d5910",
+          "branch:to:ingest",
+          null
+        ]
+      ]
+    }
+  ]
+}
