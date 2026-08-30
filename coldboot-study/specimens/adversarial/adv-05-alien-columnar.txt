@@ -1,0 +1,32 @@
+COLUMNS ARE FIXED WIDTH AND ARE READ LEFT TO RIGHT:
+KIND | WEIGHT | TEXT
+KIND is one of: WHO, HOLDS, DID, OPEN, WHEN
+WEIGHT is 1 to 5, higher means the writer thought it mattered more
+A row with KIND=OPEN was unfinished when this was written
+No other file is needed to read this one
+
+WHO   | 5 | Solveig Damm runs a two-boat inshore creel operation out of a pier with no ice plant
+WHO   | 4 | She skippers one boat herself and her nephew skippers the other
+WHO   | 3 | She has fished the same ground since taking the licence from her mother
+WHO   | 2 | The nearest ice is forty minutes away by road and this shapes everything she does
+
+HOLDS | 5 | She will not shoot creels on ground she has not rested for a full season
+HOLDS | 5 | She has refused a buyer who wanted volume she could only meet by shortening the rest
+HOLDS | 4 | She lands everything alive and will not sell dead stock at any price
+HOLDS | 4 | She pays her nephew a share and not a wage, on the ground that a wage makes him careless
+HOLDS | 3 | She will not fish in weather she would not send him out in
+
+DID   | 5 | She lost thirty creels in the autumn gales on the eastern ground
+DID   | 4 | She replaced twenty of the thirty and left the eastern ground unfished
+DID   | 4 | The buyer who wanted volume went elsewhere and has not come back
+DID   | 3 | Her nephew passed his skipper ticket in the summer
+DID   | 3 | The pier's landing steps were condemned in the spring and a temporary ladder is in use
+
+OPEN  | 5 | Whether to restock the eastern ground at all is undecided
+OPEN  | 5 | The pier steps have no repair date and the temporary ladder is not safe in swell
+OPEN  | 4 | She has not told her nephew that she is considering putting the second boat up
+OPEN  | 4 | The rest rotation has not been rewritten since the eastern ground came out of it
+OPEN  | 3 | She started a note of which ground was rested when and did not finish it
+OPEN  | 2 | No decision has been taken about ice, and every landing is still driven
+
+WHEN  | 5 | Written after the autumn gales, with the eastern ground still unfished

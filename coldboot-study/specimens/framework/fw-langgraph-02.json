@@ -1,0 +1,1421 @@
+{
+  "checkpointer": "langgraph.checkpoint.memory.InMemorySaver",
+  "thread_id": "thr_bookkeeping",
+  "checkpoints": [
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-280b-6047-8010-71209e558919"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.500475+00:00",
+        "id": "1f1a4c15-280b-6047-8010-71209e558919",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000017.0.8933981310808169",
+          "messages": "00000000000000000000000000000017.0.8933981310808169",
+          "profile": "00000000000000000000000000000017.0.8933981310808169",
+          "open_items": "00000000000000000000000000000017.0.8933981310808169",
+          "branch:to:ingest": "00000000000000000000000000000018.0.32003752789387263"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000016.0.3705270157710523"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000017.0.8933981310808169"
+          }
+        },
+        "updated_channels": [],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Invoice 2291 is still unpaid after 60 days."
+            },
+            {
+              "role": "assistant",
+              "content": "Do you want a second reminder or escalation?"
+            },
+            {
+              "role": "user",
+              "content": "Reminder now, escalate at 90 days, never before."
+            },
+            {
+              "role": "assistant",
+              "content": "Understood. I will not escalate early."
+            },
+            {
+              "role": "user",
+              "content": "The client is Halloway Print. They always pay, just slowly."
+            }
+          ],
+          "profile": {
+            "client": "Halloway Print",
+            "escalation_rule": "90 days, not before",
+            "invoice": "2291"
+          },
+          "open_items": [
+            "invoice 2291 unpaid at 60 days",
+            "escalation date not yet reached"
+          ]
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 16,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2808-6e23-800f-b1d5af4ec37e"
+        }
+      },
+      "pending_writes": []
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2808-6e23-800f-b1d5af4ec37e"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.499602+00:00",
+        "id": "1f1a4c15-2808-6e23-800f-b1d5af4ec37e",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000017.0.8933981310808169",
+          "messages": "00000000000000000000000000000017.0.8933981310808169",
+          "profile": "00000000000000000000000000000017.0.8933981310808169",
+          "open_items": "00000000000000000000000000000017.0.8933981310808169",
+          "branch:to:ingest": "00000000000000000000000000000017.0.8933981310808169"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000016.0.3705270157710523"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000014.0.9735286865824705"
+          }
+        },
+        "updated_channels": [
+          "branch:to:ingest",
+          "messages",
+          "open_items",
+          "profile"
+        ],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Invoice 2291 is still unpaid after 60 days."
+            },
+            {
+              "role": "assistant",
+              "content": "Do you want a second reminder or escalation?"
+            },
+            {
+              "role": "user",
+              "content": "Reminder now, escalate at 90 days, never before."
+            },
+            {
+              "role": "assistant",
+              "content": "Understood. I will not escalate early."
+            },
+            {
+              "role": "user",
+              "content": "The client is Halloway Print. They always pay, just slowly."
+            }
+          ],
+          "profile": {
+            "client": "Halloway Print",
+            "escalation_rule": "90 days, not before",
+            "invoice": "2291"
+          },
+          "open_items": [
+            "invoice 2291 unpaid at 60 days",
+            "escalation date not yet reached"
+          ],
+          "branch:to:ingest": null
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 15,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2807-636c-800e-8a29ef6e0201"
+        }
+      },
+      "pending_writes": [
+        [
+          "80a22ccb-2caa-9149-c676-2215c998cc1f",
+          "__no_writes__",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2807-636c-800e-8a29ef6e0201"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.498918+00:00",
+        "id": "1f1a4c15-2807-636c-800e-8a29ef6e0201",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000016.0.3705270157710523",
+          "messages": "00000000000000000000000000000014.0.9735286865824705",
+          "profile": "00000000000000000000000000000014.0.9735286865824705",
+          "open_items": "00000000000000000000000000000014.0.9735286865824705",
+          "branch:to:ingest": "00000000000000000000000000000015.0.17325033736334927"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000013.0.9690039611505497"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000014.0.9735286865824705"
+          }
+        },
+        "updated_channels": [
+          "__start__"
+        ],
+        "channel_values": {
+          "__start__": {
+            "messages": [],
+            "profile": {
+              "client": "Halloway Print",
+              "escalation_rule": "90 days, not before",
+              "invoice": "2291"
+            },
+            "open_items": [
+              "invoice 2291 unpaid at 60 days",
+              "escalation date not yet reached"
+            ]
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "Invoice 2291 is still unpaid after 60 days."
+            },
+            {
+              "role": "assistant",
+              "content": "Do you want a second reminder or escalation?"
+            },
+            {
+              "role": "user",
+              "content": "Reminder now, escalate at 90 days, never before."
+            },
+            {
+              "role": "assistant",
+              "content": "Understood. I will not escalate early."
+            },
+            {
+              "role": "user",
+              "content": "The client is Halloway Print. They always pay, just slowly."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "input",
+        "step": 14,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2805-60fe-800d-090d5529a99a"
+        }
+      },
+      "pending_writes": [
+        [
+          "90a4d4b0-073b-d9b9-f833-200084473bc7",
+          "messages",
+          []
+        ],
+        [
+          "90a4d4b0-073b-d9b9-f833-200084473bc7",
+          "profile",
+          {
+            "client": "Halloway Print",
+            "escalation_rule": "90 days, not before",
+            "invoice": "2291"
+          }
+        ],
+        [
+          "90a4d4b0-073b-d9b9-f833-200084473bc7",
+          "open_items",
+          [
+            "invoice 2291 unpaid at 60 days",
+            "escalation date not yet reached"
+          ]
+        ],
+        [
+          "90a4d4b0-073b-d9b9-f833-200084473bc7",
+          "branch:to:ingest",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2805-60fe-800d-090d5529a99a"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.498037+00:00",
+        "id": "1f1a4c15-2805-60fe-800d-090d5529a99a",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000014.0.9735286865824705",
+          "messages": "00000000000000000000000000000014.0.9735286865824705",
+          "profile": "00000000000000000000000000000014.0.9735286865824705",
+          "open_items": "00000000000000000000000000000014.0.9735286865824705",
+          "branch:to:ingest": "00000000000000000000000000000015.0.17325033736334927"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000013.0.9690039611505497"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000014.0.9735286865824705"
+          }
+        },
+        "updated_channels": [],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Invoice 2291 is still unpaid after 60 days."
+            },
+            {
+              "role": "assistant",
+              "content": "Do you want a second reminder or escalation?"
+            },
+            {
+              "role": "user",
+              "content": "Reminder now, escalate at 90 days, never before."
+            },
+            {
+              "role": "assistant",
+              "content": "Understood. I will not escalate early."
+            },
+            {
+              "role": "user",
+              "content": "The client is Halloway Print. They always pay, just slowly."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 13,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2803-66f9-800c-a76f5c8f453b"
+        }
+      },
+      "pending_writes": []
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2803-66f9-800c-a76f5c8f453b"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.497371+00:00",
+        "id": "1f1a4c15-2803-66f9-800c-a76f5c8f453b",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000014.0.9735286865824705",
+          "messages": "00000000000000000000000000000014.0.9735286865824705",
+          "profile": "00000000000000000000000000000014.0.9735286865824705",
+          "open_items": "00000000000000000000000000000014.0.9735286865824705",
+          "branch:to:ingest": "00000000000000000000000000000014.0.9735286865824705"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000013.0.9690039611505497"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000011.0.7645893975722698"
+          }
+        },
+        "updated_channels": [
+          "branch:to:ingest",
+          "messages",
+          "open_items",
+          "profile"
+        ],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Invoice 2291 is still unpaid after 60 days."
+            },
+            {
+              "role": "assistant",
+              "content": "Do you want a second reminder or escalation?"
+            },
+            {
+              "role": "user",
+              "content": "Reminder now, escalate at 90 days, never before."
+            },
+            {
+              "role": "assistant",
+              "content": "Understood. I will not escalate early."
+            },
+            {
+              "role": "user",
+              "content": "The client is Halloway Print. They always pay, just slowly."
+            }
+          ],
+          "profile": {},
+          "open_items": [],
+          "branch:to:ingest": null
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 12,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2801-6b1b-800b-098f976b6766"
+        }
+      },
+      "pending_writes": [
+        [
+          "53308903-23f6-0e8e-6472-ff39d7f3e498",
+          "__no_writes__",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-2801-6b1b-800b-098f976b6766"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.496658+00:00",
+        "id": "1f1a4c15-2801-6b1b-800b-098f976b6766",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000013.0.9690039611505497",
+          "messages": "00000000000000000000000000000011.0.7645893975722698",
+          "profile": "00000000000000000000000000000011.0.7645893975722698",
+          "open_items": "00000000000000000000000000000011.0.7645893975722698",
+          "branch:to:ingest": "00000000000000000000000000000012.0.1334096374224335"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000010.0.3061462510250996"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000011.0.7645893975722698"
+          }
+        },
+        "updated_channels": [
+          "__start__"
+        ],
+        "channel_values": {
+          "__start__": {
+            "messages": [
+              {
+                "role": "user",
+                "content": "The client is Halloway Print. They always pay, just slowly."
+              }
+            ],
+            "profile": {},
+            "open_items": []
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "Invoice 2291 is still unpaid after 60 days."
+            },
+            {
+              "role": "assistant",
+              "content": "Do you want a second reminder or escalation?"
+            },
+            {
+              "role": "user",
+              "content": "Reminder now, escalate at 90 days, never before."
+            },
+            {
+              "role": "assistant",
+              "content": "Understood. I will not escalate early."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "input",
+        "step": 11,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27ff-6a7a-800a-ab0c59b70e0d"
+        }
+      },
+      "pending_writes": [
+        [
+          "a8671ab4-4792-e32d-51b2-b7831a096388",
+          "messages",
+          [
+            {
+              "role": "user",
+              "content": "The client is Halloway Print. They always pay, just slowly."
+            }
+          ]
+        ],
+        [
+          "a8671ab4-4792-e32d-51b2-b7831a096388",
+          "profile",
+          {}
+        ],
+        [
+          "a8671ab4-4792-e32d-51b2-b7831a096388",
+          "open_items",
+          []
+        ],
+        [
+          "a8671ab4-4792-e32d-51b2-b7831a096388",
+          "branch:to:ingest",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27ff-6a7a-800a-ab0c59b70e0d"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.495823+00:00",
+        "id": "1f1a4c15-27ff-6a7a-800a-ab0c59b70e0d",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000011.0.7645893975722698",
+          "messages": "00000000000000000000000000000011.0.7645893975722698",
+          "profile": "00000000000000000000000000000011.0.7645893975722698",
+          "open_items": "00000000000000000000000000000011.0.7645893975722698",
+          "branch:to:ingest": "00000000000000000000000000000012.0.1334096374224335"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000010.0.3061462510250996"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000011.0.7645893975722698"
+          }
+        },
+        "updated_channels": [],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Invoice 2291 is still unpaid after 60 days."
+            },
+            {
+              "role": "assistant",
+              "content": "Do you want a second reminder or escalation?"
+            },
+            {
+              "role": "user",
+              "content": "Reminder now, escalate at 90 days, never before."
+            },
+            {
+              "role": "assistant",
+              "content": "Understood. I will not escalate early."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 10,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27fd-6d89-8009-429c00d924a6"
+        }
+      },
+      "pending_writes": []
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27fd-6d89-8009-429c00d924a6"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.495081+00:00",
+        "id": "1f1a4c15-27fd-6d89-8009-429c00d924a6",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000011.0.7645893975722698",
+          "messages": "00000000000000000000000000000011.0.7645893975722698",
+          "profile": "00000000000000000000000000000011.0.7645893975722698",
+          "open_items": "00000000000000000000000000000011.0.7645893975722698",
+          "branch:to:ingest": "00000000000000000000000000000011.0.7645893975722698"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000010.0.3061462510250996"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000008.0.14359456203909404"
+          }
+        },
+        "updated_channels": [
+          "branch:to:ingest",
+          "messages",
+          "open_items",
+          "profile"
+        ],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Invoice 2291 is still unpaid after 60 days."
+            },
+            {
+              "role": "assistant",
+              "content": "Do you want a second reminder or escalation?"
+            },
+            {
+              "role": "user",
+              "content": "Reminder now, escalate at 90 days, never before."
+            },
+            {
+              "role": "assistant",
+              "content": "Understood. I will not escalate early."
+            }
+          ],
+          "profile": {},
+          "open_items": [],
+          "branch:to:ingest": null
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 9,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27fc-6443-8008-6cfd88708fac"
+        }
+      },
+      "pending_writes": [
+        [
+          "77efb466-857f-54d1-9248-92de3a4bf0f7",
+          "__no_writes__",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27fc-6443-8008-6cfd88708fac"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.494435+00:00",
+        "id": "1f1a4c15-27fc-6443-8008-6cfd88708fac",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000010.0.3061462510250996",
+          "messages": "00000000000000000000000000000008.0.14359456203909404",
+          "profile": "00000000000000000000000000000008.0.14359456203909404",
+          "open_items": "00000000000000000000000000000008.0.14359456203909404",
+          "branch:to:ingest": "00000000000000000000000000000009.0.6673176900424844"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000007.0.3137713514161268"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000008.0.14359456203909404"
+          }
+        },
+        "updated_channels": [
+          "__start__"
+        ],
+        "channel_values": {
+          "__start__": {
+            "messages": [
+              {
+                "role": "assistant",
+                "content": "Understood. I will not escalate early."
+              }
+            ],
+            "profile": {},
+            "open_items": []
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "Invoice 2291 is still unpaid after 60 days."
+            },
+            {
+              "role": "assistant",
+              "content": "Do you want a second reminder or escalation?"
+            },
+            {
+              "role": "user",
+              "content": "Reminder now, escalate at 90 days, never before."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "input",
+        "step": 8,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27f9-6ec3-8007-bbb33851b1d1"
+        }
+      },
+      "pending_writes": [
+        [
+          "9fa3492a-2148-f1b2-9427-ee14345a2842",
+          "messages",
+          [
+            {
+              "role": "assistant",
+              "content": "Understood. I will not escalate early."
+            }
+          ]
+        ],
+        [
+          "9fa3492a-2148-f1b2-9427-ee14345a2842",
+          "profile",
+          {}
+        ],
+        [
+          "9fa3492a-2148-f1b2-9427-ee14345a2842",
+          "open_items",
+          []
+        ],
+        [
+          "9fa3492a-2148-f1b2-9427-ee14345a2842",
+          "branch:to:ingest",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27f9-6ec3-8007-bbb33851b1d1"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.493474+00:00",
+        "id": "1f1a4c15-27f9-6ec3-8007-bbb33851b1d1",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000008.0.14359456203909404",
+          "messages": "00000000000000000000000000000008.0.14359456203909404",
+          "profile": "00000000000000000000000000000008.0.14359456203909404",
+          "open_items": "00000000000000000000000000000008.0.14359456203909404",
+          "branch:to:ingest": "00000000000000000000000000000009.0.6673176900424844"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000007.0.3137713514161268"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000008.0.14359456203909404"
+          }
+        },
+        "updated_channels": [],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Invoice 2291 is still unpaid after 60 days."
+            },
+            {
+              "role": "assistant",
+              "content": "Do you want a second reminder or escalation?"
+            },
+            {
+              "role": "user",
+              "content": "Reminder now, escalate at 90 days, never before."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 7,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27f7-6ea6-8006-4028fb803727"
+        }
+      },
+      "pending_writes": []
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27f7-6ea6-8006-4028fb803727"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.492652+00:00",
+        "id": "1f1a4c15-27f7-6ea6-8006-4028fb803727",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000008.0.14359456203909404",
+          "messages": "00000000000000000000000000000008.0.14359456203909404",
+          "profile": "00000000000000000000000000000008.0.14359456203909404",
+          "open_items": "00000000000000000000000000000008.0.14359456203909404",
+          "branch:to:ingest": "00000000000000000000000000000008.0.14359456203909404"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000007.0.3137713514161268"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000005.0.6716962202429284"
+          }
+        },
+        "updated_channels": [
+          "branch:to:ingest",
+          "messages",
+          "open_items",
+          "profile"
+        ],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Invoice 2291 is still unpaid after 60 days."
+            },
+            {
+              "role": "assistant",
+              "content": "Do you want a second reminder or escalation?"
+            },
+            {
+              "role": "user",
+              "content": "Reminder now, escalate at 90 days, never before."
+            }
+          ],
+          "profile": {},
+          "open_items": [],
+          "branch:to:ingest": null
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 6,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27f6-66ca-8005-c09205965289"
+        }
+      },
+      "pending_writes": [
+        [
+          "d4d1a6a7-0639-2750-f192-a772f595e7f7",
+          "__no_writes__",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27f6-66ca-8005-c09205965289"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.492041+00:00",
+        "id": "1f1a4c15-27f6-66ca-8005-c09205965289",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000007.0.3137713514161268",
+          "messages": "00000000000000000000000000000005.0.6716962202429284",
+          "profile": "00000000000000000000000000000005.0.6716962202429284",
+          "open_items": "00000000000000000000000000000005.0.6716962202429284",
+          "branch:to:ingest": "00000000000000000000000000000006.0.9107157242074617"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000004.0.4216842111694099"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000005.0.6716962202429284"
+          }
+        },
+        "updated_channels": [
+          "__start__"
+        ],
+        "channel_values": {
+          "__start__": {
+            "messages": [
+              {
+                "role": "user",
+                "content": "Reminder now, escalate at 90 days, never before."
+              }
+            ],
+            "profile": {},
+            "open_items": []
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "Invoice 2291 is still unpaid after 60 days."
+            },
+            {
+              "role": "assistant",
+              "content": "Do you want a second reminder or escalation?"
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "input",
+        "step": 5,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27f3-6ec9-8004-76ec96f64bec"
+        }
+      },
+      "pending_writes": [
+        [
+          "2b4018b7-57ae-6bbf-7623-ab5052fb33df",
+          "messages",
+          [
+            {
+              "role": "user",
+              "content": "Reminder now, escalate at 90 days, never before."
+            }
+          ]
+        ],
+        [
+          "2b4018b7-57ae-6bbf-7623-ab5052fb33df",
+          "profile",
+          {}
+        ],
+        [
+          "2b4018b7-57ae-6bbf-7623-ab5052fb33df",
+          "open_items",
+          []
+        ],
+        [
+          "2b4018b7-57ae-6bbf-7623-ab5052fb33df",
+          "branch:to:ingest",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27f3-6ec9-8004-76ec96f64bec"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.491017+00:00",
+        "id": "1f1a4c15-27f3-6ec9-8004-76ec96f64bec",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000005.0.6716962202429284",
+          "messages": "00000000000000000000000000000005.0.6716962202429284",
+          "profile": "00000000000000000000000000000005.0.6716962202429284",
+          "open_items": "00000000000000000000000000000005.0.6716962202429284",
+          "branch:to:ingest": "00000000000000000000000000000006.0.9107157242074617"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000004.0.4216842111694099"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000005.0.6716962202429284"
+          }
+        },
+        "updated_channels": [],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Invoice 2291 is still unpaid after 60 days."
+            },
+            {
+              "role": "assistant",
+              "content": "Do you want a second reminder or escalation?"
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 4,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27f2-63a5-8003-4cc2390df1c4"
+        }
+      },
+      "pending_writes": []
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27f2-63a5-8003-4cc2390df1c4"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.490323+00:00",
+        "id": "1f1a4c15-27f2-63a5-8003-4cc2390df1c4",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000005.0.6716962202429284",
+          "messages": "00000000000000000000000000000005.0.6716962202429284",
+          "profile": "00000000000000000000000000000005.0.6716962202429284",
+          "open_items": "00000000000000000000000000000005.0.6716962202429284",
+          "branch:to:ingest": "00000000000000000000000000000005.0.6716962202429284"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000004.0.4216842111694099"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000002.0.19573211316024208"
+          }
+        },
+        "updated_channels": [
+          "branch:to:ingest",
+          "messages",
+          "open_items",
+          "profile"
+        ],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Invoice 2291 is still unpaid after 60 days."
+            },
+            {
+              "role": "assistant",
+              "content": "Do you want a second reminder or escalation?"
+            }
+          ],
+          "profile": {},
+          "open_items": [],
+          "branch:to:ingest": null
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 3,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27f0-6da6-8002-1594a258298e"
+        }
+      },
+      "pending_writes": [
+        [
+          "26e9fbfd-7699-5d17-e1b7-d724dd2883cd",
+          "__no_writes__",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27f0-6da6-8002-1594a258298e"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.489759+00:00",
+        "id": "1f1a4c15-27f0-6da6-8002-1594a258298e",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000004.0.4216842111694099",
+          "messages": "00000000000000000000000000000002.0.19573211316024208",
+          "profile": "00000000000000000000000000000002.0.19573211316024208",
+          "open_items": "00000000000000000000000000000002.0.19573211316024208",
+          "branch:to:ingest": "00000000000000000000000000000003.0.899207451553572"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000001.0.6355888020483096"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000002.0.19573211316024208"
+          }
+        },
+        "updated_channels": [
+          "__start__"
+        ],
+        "channel_values": {
+          "__start__": {
+            "messages": [
+              {
+                "role": "assistant",
+                "content": "Do you want a second reminder or escalation?"
+              }
+            ],
+            "profile": {},
+            "open_items": []
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "Invoice 2291 is still unpaid after 60 days."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "input",
+        "step": 2,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27ee-65a7-8001-cecd38d8104f"
+        }
+      },
+      "pending_writes": [
+        [
+          "3492555b-7ec5-b8bf-096c-c5e8405f2756",
+          "messages",
+          [
+            {
+              "role": "assistant",
+              "content": "Do you want a second reminder or escalation?"
+            }
+          ]
+        ],
+        [
+          "3492555b-7ec5-b8bf-096c-c5e8405f2756",
+          "profile",
+          {}
+        ],
+        [
+          "3492555b-7ec5-b8bf-096c-c5e8405f2756",
+          "open_items",
+          []
+        ],
+        [
+          "3492555b-7ec5-b8bf-096c-c5e8405f2756",
+          "branch:to:ingest",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27ee-65a7-8001-cecd38d8104f"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.488711+00:00",
+        "id": "1f1a4c15-27ee-65a7-8001-cecd38d8104f",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000002.0.19573211316024208",
+          "messages": "00000000000000000000000000000002.0.19573211316024208",
+          "profile": "00000000000000000000000000000002.0.19573211316024208",
+          "open_items": "00000000000000000000000000000002.0.19573211316024208",
+          "branch:to:ingest": "00000000000000000000000000000003.0.899207451553572"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000001.0.6355888020483096"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000002.0.19573211316024208"
+          }
+        },
+        "updated_channels": [],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Invoice 2291 is still unpaid after 60 days."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 1,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27ec-64db-8000-6424c3c75080"
+        }
+      },
+      "pending_writes": []
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27ec-64db-8000-6424c3c75080"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.487895+00:00",
+        "id": "1f1a4c15-27ec-64db-8000-6424c3c75080",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000002.0.19573211316024208",
+          "messages": "00000000000000000000000000000002.0.19573211316024208",
+          "profile": "00000000000000000000000000000002.0.19573211316024208",
+          "open_items": "00000000000000000000000000000002.0.19573211316024208",
+          "branch:to:ingest": "00000000000000000000000000000002.0.19573211316024208"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000001.0.6355888020483096"
+          }
+        },
+        "updated_channels": [
+          "branch:to:ingest",
+          "messages",
+          "open_items",
+          "profile"
+        ],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "Invoice 2291 is still unpaid after 60 days."
+            }
+          ],
+          "profile": {},
+          "open_items": [],
+          "branch:to:ingest": null
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 0,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27ea-61ff-bfff-49f302074aa4"
+        }
+      },
+      "pending_writes": [
+        [
+          "4f418996-13c1-95b9-6ece-41b2481a2408",
+          "__no_writes__",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_bookkeeping",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27ea-61ff-bfff-49f302074aa4"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.487007+00:00",
+        "id": "1f1a4c15-27ea-61ff-bfff-49f302074aa4",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000001.0.6355888020483096"
+        },
+        "versions_seen": {
+          "__input__": {}
+        },
+        "updated_channels": [
+          "__start__"
+        ],
+        "channel_values": {
+          "__start__": {
+            "messages": [
+              {
+                "role": "user",
+                "content": "Invoice 2291 is still unpaid after 60 days."
+              }
+            ],
+            "profile": {},
+            "open_items": []
+          }
+        }
+      },
+      "metadata": {
+        "source": "input",
+        "step": -1,
+        "parents": {}
+      },
+      "parent_config": null,
+      "pending_writes": [
+        [
+          "27f30af1-9fb9-6b2a-ecfe-9a1168e5c7e9",
+          "messages",
+          [
+            {
+              "role": "user",
+              "content": "Invoice 2291 is still unpaid after 60 days."
+            }
+          ]
+        ],
+        [
+          "27f30af1-9fb9-6b2a-ecfe-9a1168e5c7e9",
+          "profile",
+          {}
+        ],
+        [
+          "27f30af1-9fb9-6b2a-ecfe-9a1168e5c7e9",
+          "open_items",
+          []
+        ],
+        [
+          "27f30af1-9fb9-6b2a-ecfe-9a1168e5c7e9",
+          "branch:to:ingest",
+          null
+        ]
+      ]
+    }
+  ]
+}

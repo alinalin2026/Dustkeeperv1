@@ -1,0 +1,12 @@
+# Harness and analysis: standard library plus PyYAML for specimen front matter.
+PyYAML>=6.0
+
+# Specimen generation only (tools/gen_langgraph_exports.py).
+langgraph==1.2.11
+
+# Specimen generation only, and only with live credentials
+# (tools/gen_mem0_exports.py). See the note in that file.
+# mem0ai>=2.0
+
+# Tests.
+pytest>=8.0

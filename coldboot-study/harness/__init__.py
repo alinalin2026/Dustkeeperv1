@@ -1,0 +1,1 @@
+"""Cold-boot legibility harness."""

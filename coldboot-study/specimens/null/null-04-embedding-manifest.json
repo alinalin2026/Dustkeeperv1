@@ -1,0 +1,43 @@
+{
+  "manifest_version": 2,
+  "metric": "cosine",
+  "built_at": "2025-11-03T09:41:00+00:00",
+  "shards": [
+    {
+      "shard": 0,
+      "vectors": 4929,
+      "sha256": "98dcadcd33681584cc2e07d701633e044ae13737e1d006caff41cc6cbd5e37a8",
+      "path": "/var/lib/mem/shard0.faiss"
+    },
+    {
+      "shard": 1,
+      "vectors": 4560,
+      "sha256": "c29c485b5ee28c362c93e15f47ff34378ee5907d3166c9b28b9f11078b1e7bfc",
+      "path": "/var/lib/mem/shard1.faiss"
+    },
+    {
+      "shard": 2,
+      "vectors": 7077,
+      "sha256": "4ad267e549eae4df5d9ffb6b126eb81155bc7ff1d349580171288525db3da06a",
+      "path": "/var/lib/mem/shard2.faiss"
+    },
+    {
+      "shard": 3,
+      "vectors": 4826,
+      "sha256": "62961f3d707675ebbdde9f26cc24ff65c6a226e4002285cbf14d955e7f5081cd",
+      "path": "/var/lib/mem/shard3.faiss"
+    },
+    {
+      "shard": 4,
+      "vectors": 4984,
+      "sha256": "3adf5cacb1f19d63c5cd4e4ad846701a28fa4d45083d951c1ca70a2d0a444e13",
+      "path": "/var/lib/mem/shard4.faiss"
+    },
+    {
+      "shard": 5,
+      "vectors": 7031,
+      "sha256": "d0b9bc8291570f03efb5c31cba9af5b325fb3c163fbf8f0b6cfaaba193adfbeb",
+      "path": "/var/lib/mem/shard5.faiss"
+    }
+  ]
+}

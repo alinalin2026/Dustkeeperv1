@@ -1,0 +1,6 @@
+# Mock-client plumbing output. Reproduce with:
+#   python -m harness.runner --dry-run
+# It is not data and is not kept in the repository.
+results/dryrun/
+__pycache__/
+*.pyc

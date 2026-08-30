@@ -1,0 +1,1701 @@
+{
+  "checkpointer": "langgraph.checkpoint.memory.InMemorySaver",
+  "thread_id": "thr_greenhouse",
+  "checkpoints": [
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27dc-6de9-8013-37ce4f8ae187"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.481572+00:00",
+        "id": "1f1a4c15-27dc-6de9-8013-37ce4f8ae187",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000020.0.05063308489094953",
+          "messages": "00000000000000000000000000000020.0.05063308489094953",
+          "profile": "00000000000000000000000000000020.0.05063308489094953",
+          "open_items": "00000000000000000000000000000020.0.05063308489094953",
+          "branch:to:ingest": "00000000000000000000000000000021.0.04410847546180163"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000019.0.6404781721633299"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000020.0.05063308489094953"
+          }
+        },
+        "updated_channels": [],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "The polytunnel lost two panels in the storm on the 14th."
+            },
+            {
+              "role": "assistant",
+              "content": "Noted. Do you want to repair or replace the frame?"
+            },
+            {
+              "role": "user",
+              "content": "Repair for now. Replacement is a spring decision."
+            },
+            {
+              "role": "assistant",
+              "content": "I will hold the frame replacement as an open question."
+            },
+            {
+              "role": "user",
+              "content": "Also the tomatoes went in three weeks late this year."
+            },
+            {
+              "role": "assistant",
+              "content": "Recorded. That is the second late year in a row."
+            }
+          ],
+          "profile": {
+            "site": "Cwm Farm polytunnel",
+            "owner_pref": "repair before replace",
+            "season": "2026 spring"
+          },
+          "open_items": [
+            "frame replacement deferred to spring",
+            "no decision on late tomato schedule"
+          ]
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 19,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27db-60bd-8012-e98f39a499a1"
+        }
+      },
+      "pending_writes": []
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27db-60bd-8012-e98f39a499a1"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.480827+00:00",
+        "id": "1f1a4c15-27db-60bd-8012-e98f39a499a1",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000020.0.05063308489094953",
+          "messages": "00000000000000000000000000000020.0.05063308489094953",
+          "profile": "00000000000000000000000000000020.0.05063308489094953",
+          "open_items": "00000000000000000000000000000020.0.05063308489094953",
+          "branch:to:ingest": "00000000000000000000000000000020.0.05063308489094953"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000019.0.6404781721633299"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000017.0.6048566666127939"
+          }
+        },
+        "updated_channels": [
+          "branch:to:ingest",
+          "messages",
+          "open_items",
+          "profile"
+        ],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "The polytunnel lost two panels in the storm on the 14th."
+            },
+            {
+              "role": "assistant",
+              "content": "Noted. Do you want to repair or replace the frame?"
+            },
+            {
+              "role": "user",
+              "content": "Repair for now. Replacement is a spring decision."
+            },
+            {
+              "role": "assistant",
+              "content": "I will hold the frame replacement as an open question."
+            },
+            {
+              "role": "user",
+              "content": "Also the tomatoes went in three weeks late this year."
+            },
+            {
+              "role": "assistant",
+              "content": "Recorded. That is the second late year in a row."
+            }
+          ],
+          "profile": {
+            "site": "Cwm Farm polytunnel",
+            "owner_pref": "repair before replace",
+            "season": "2026 spring"
+          },
+          "open_items": [
+            "frame replacement deferred to spring",
+            "no decision on late tomato schedule"
+          ],
+          "branch:to:ingest": null
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 18,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27d9-6597-8011-6d2d8e90e438"
+        }
+      },
+      "pending_writes": [
+        [
+          "6e1c1a7a-a0e7-9c3e-6e1d-c06ee1913908",
+          "__no_writes__",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27d9-6597-8011-6d2d8e90e438"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.480133+00:00",
+        "id": "1f1a4c15-27d9-6597-8011-6d2d8e90e438",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000019.0.6404781721633299",
+          "messages": "00000000000000000000000000000017.0.6048566666127939",
+          "profile": "00000000000000000000000000000017.0.6048566666127939",
+          "open_items": "00000000000000000000000000000017.0.6048566666127939",
+          "branch:to:ingest": "00000000000000000000000000000018.0.069952105855844"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000016.0.9198846824556522"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000017.0.6048566666127939"
+          }
+        },
+        "updated_channels": [
+          "__start__"
+        ],
+        "channel_values": {
+          "__start__": {
+            "messages": [],
+            "profile": {
+              "site": "Cwm Farm polytunnel",
+              "owner_pref": "repair before replace",
+              "season": "2026 spring"
+            },
+            "open_items": [
+              "frame replacement deferred to spring",
+              "no decision on late tomato schedule"
+            ]
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "The polytunnel lost two panels in the storm on the 14th."
+            },
+            {
+              "role": "assistant",
+              "content": "Noted. Do you want to repair or replace the frame?"
+            },
+            {
+              "role": "user",
+              "content": "Repair for now. Replacement is a spring decision."
+            },
+            {
+              "role": "assistant",
+              "content": "I will hold the frame replacement as an open question."
+            },
+            {
+              "role": "user",
+              "content": "Also the tomatoes went in three weeks late this year."
+            },
+            {
+              "role": "assistant",
+              "content": "Recorded. That is the second late year in a row."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "input",
+        "step": 17,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27d6-6734-8010-9f7f4b66627c"
+        }
+      },
+      "pending_writes": [
+        [
+          "1b609759-b131-d98e-45e4-8b51bffcc296",
+          "messages",
+          []
+        ],
+        [
+          "1b609759-b131-d98e-45e4-8b51bffcc296",
+          "profile",
+          {
+            "site": "Cwm Farm polytunnel",
+            "owner_pref": "repair before replace",
+            "season": "2026 spring"
+          }
+        ],
+        [
+          "1b609759-b131-d98e-45e4-8b51bffcc296",
+          "open_items",
+          [
+            "frame replacement deferred to spring",
+            "no decision on late tomato schedule"
+          ]
+        ],
+        [
+          "1b609759-b131-d98e-45e4-8b51bffcc296",
+          "branch:to:ingest",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27d6-6734-8010-9f7f4b66627c"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.478945+00:00",
+        "id": "1f1a4c15-27d6-6734-8010-9f7f4b66627c",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000017.0.6048566666127939",
+          "messages": "00000000000000000000000000000017.0.6048566666127939",
+          "profile": "00000000000000000000000000000017.0.6048566666127939",
+          "open_items": "00000000000000000000000000000017.0.6048566666127939",
+          "branch:to:ingest": "00000000000000000000000000000018.0.069952105855844"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000016.0.9198846824556522"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000017.0.6048566666127939"
+          }
+        },
+        "updated_channels": [],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "The polytunnel lost two panels in the storm on the 14th."
+            },
+            {
+              "role": "assistant",
+              "content": "Noted. Do you want to repair or replace the frame?"
+            },
+            {
+              "role": "user",
+              "content": "Repair for now. Replacement is a spring decision."
+            },
+            {
+              "role": "assistant",
+              "content": "I will hold the frame replacement as an open question."
+            },
+            {
+              "role": "user",
+              "content": "Also the tomatoes went in three weeks late this year."
+            },
+            {
+              "role": "assistant",
+              "content": "Recorded. That is the second late year in a row."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 16,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27d4-6739-800f-1d86f1ff4a86"
+        }
+      },
+      "pending_writes": []
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27d4-6739-800f-1d86f1ff4a86"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.478126+00:00",
+        "id": "1f1a4c15-27d4-6739-800f-1d86f1ff4a86",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000017.0.6048566666127939",
+          "messages": "00000000000000000000000000000017.0.6048566666127939",
+          "profile": "00000000000000000000000000000017.0.6048566666127939",
+          "open_items": "00000000000000000000000000000017.0.6048566666127939",
+          "branch:to:ingest": "00000000000000000000000000000017.0.6048566666127939"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000016.0.9198846824556522"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000014.0.6911391878145818"
+          }
+        },
+        "updated_channels": [
+          "branch:to:ingest",
+          "messages",
+          "open_items",
+          "profile"
+        ],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "The polytunnel lost two panels in the storm on the 14th."
+            },
+            {
+              "role": "assistant",
+              "content": "Noted. Do you want to repair or replace the frame?"
+            },
+            {
+              "role": "user",
+              "content": "Repair for now. Replacement is a spring decision."
+            },
+            {
+              "role": "assistant",
+              "content": "I will hold the frame replacement as an open question."
+            },
+            {
+              "role": "user",
+              "content": "Also the tomatoes went in three weeks late this year."
+            },
+            {
+              "role": "assistant",
+              "content": "Recorded. That is the second late year in a row."
+            }
+          ],
+          "profile": {},
+          "open_items": [],
+          "branch:to:ingest": null
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 15,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27d3-60c5-800e-ff52218ecfa8"
+        }
+      },
+      "pending_writes": [
+        [
+          "c0b7e7d3-0de6-ccbc-27da-a7d0cfbba8ba",
+          "__no_writes__",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27d3-60c5-800e-ff52218ecfa8"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.477551+00:00",
+        "id": "1f1a4c15-27d3-60c5-800e-ff52218ecfa8",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000016.0.9198846824556522",
+          "messages": "00000000000000000000000000000014.0.6911391878145818",
+          "profile": "00000000000000000000000000000014.0.6911391878145818",
+          "open_items": "00000000000000000000000000000014.0.6911391878145818",
+          "branch:to:ingest": "00000000000000000000000000000015.0.9900931660952142"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000013.0.7730936742046862"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000014.0.6911391878145818"
+          }
+        },
+        "updated_channels": [
+          "__start__"
+        ],
+        "channel_values": {
+          "__start__": {
+            "messages": [
+              {
+                "role": "assistant",
+                "content": "Recorded. That is the second late year in a row."
+              }
+            ],
+            "profile": {},
+            "open_items": []
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "The polytunnel lost two panels in the storm on the 14th."
+            },
+            {
+              "role": "assistant",
+              "content": "Noted. Do you want to repair or replace the frame?"
+            },
+            {
+              "role": "user",
+              "content": "Repair for now. Replacement is a spring decision."
+            },
+            {
+              "role": "assistant",
+              "content": "I will hold the frame replacement as an open question."
+            },
+            {
+              "role": "user",
+              "content": "Also the tomatoes went in three weeks late this year."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "input",
+        "step": 14,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27d0-6981-800d-287eab67275e"
+        }
+      },
+      "pending_writes": [
+        [
+          "ac781d64-32c4-2002-ee71-539a4f38028f",
+          "messages",
+          [
+            {
+              "role": "assistant",
+              "content": "Recorded. That is the second late year in a row."
+            }
+          ]
+        ],
+        [
+          "ac781d64-32c4-2002-ee71-539a4f38028f",
+          "profile",
+          {}
+        ],
+        [
+          "ac781d64-32c4-2002-ee71-539a4f38028f",
+          "open_items",
+          []
+        ],
+        [
+          "ac781d64-32c4-2002-ee71-539a4f38028f",
+          "branch:to:ingest",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27d0-6981-800d-287eab67275e"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.476546+00:00",
+        "id": "1f1a4c15-27d0-6981-800d-287eab67275e",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000014.0.6911391878145818",
+          "messages": "00000000000000000000000000000014.0.6911391878145818",
+          "profile": "00000000000000000000000000000014.0.6911391878145818",
+          "open_items": "00000000000000000000000000000014.0.6911391878145818",
+          "branch:to:ingest": "00000000000000000000000000000015.0.9900931660952142"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000013.0.7730936742046862"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000014.0.6911391878145818"
+          }
+        },
+        "updated_channels": [],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "The polytunnel lost two panels in the storm on the 14th."
+            },
+            {
+              "role": "assistant",
+              "content": "Noted. Do you want to repair or replace the frame?"
+            },
+            {
+              "role": "user",
+              "content": "Repair for now. Replacement is a spring decision."
+            },
+            {
+              "role": "assistant",
+              "content": "I will hold the frame replacement as an open question."
+            },
+            {
+              "role": "user",
+              "content": "Also the tomatoes went in three weeks late this year."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 13,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27ce-6d6a-800c-ce6ce763e41f"
+        }
+      },
+      "pending_writes": []
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27ce-6d6a-800c-ce6ce763e41f"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.475827+00:00",
+        "id": "1f1a4c15-27ce-6d6a-800c-ce6ce763e41f",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000014.0.6911391878145818",
+          "messages": "00000000000000000000000000000014.0.6911391878145818",
+          "profile": "00000000000000000000000000000014.0.6911391878145818",
+          "open_items": "00000000000000000000000000000014.0.6911391878145818",
+          "branch:to:ingest": "00000000000000000000000000000014.0.6911391878145818"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000013.0.7730936742046862"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000011.0.019227149377073927"
+          }
+        },
+        "updated_channels": [
+          "branch:to:ingest",
+          "messages",
+          "open_items",
+          "profile"
+        ],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "The polytunnel lost two panels in the storm on the 14th."
+            },
+            {
+              "role": "assistant",
+              "content": "Noted. Do you want to repair or replace the frame?"
+            },
+            {
+              "role": "user",
+              "content": "Repair for now. Replacement is a spring decision."
+            },
+            {
+              "role": "assistant",
+              "content": "I will hold the frame replacement as an open question."
+            },
+            {
+              "role": "user",
+              "content": "Also the tomatoes went in three weeks late this year."
+            }
+          ],
+          "profile": {},
+          "open_items": [],
+          "branch:to:ingest": null
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 12,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27cd-63a1-800b-b8f61be6a011"
+        }
+      },
+      "pending_writes": [
+        [
+          "056dafb8-0ec6-43e6-8027-7be5f5a9ea64",
+          "__no_writes__",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27cd-63a1-800b-b8f61be6a011"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.475167+00:00",
+        "id": "1f1a4c15-27cd-63a1-800b-b8f61be6a011",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000013.0.7730936742046862",
+          "messages": "00000000000000000000000000000011.0.019227149377073927",
+          "profile": "00000000000000000000000000000011.0.019227149377073927",
+          "open_items": "00000000000000000000000000000011.0.019227149377073927",
+          "branch:to:ingest": "00000000000000000000000000000012.0.9010307600817594"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000010.0.2587323285285702"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000011.0.019227149377073927"
+          }
+        },
+        "updated_channels": [
+          "__start__"
+        ],
+        "channel_values": {
+          "__start__": {
+            "messages": [
+              {
+                "role": "user",
+                "content": "Also the tomatoes went in three weeks late this year."
+              }
+            ],
+            "profile": {},
+            "open_items": []
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "The polytunnel lost two panels in the storm on the 14th."
+            },
+            {
+              "role": "assistant",
+              "content": "Noted. Do you want to repair or replace the frame?"
+            },
+            {
+              "role": "user",
+              "content": "Repair for now. Replacement is a spring decision."
+            },
+            {
+              "role": "assistant",
+              "content": "I will hold the frame replacement as an open question."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "input",
+        "step": 11,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27ca-6af7-800a-11fafb71d5bb"
+        }
+      },
+      "pending_writes": [
+        [
+          "29937484-0669-29aa-7d3e-f9a3943336e4",
+          "messages",
+          [
+            {
+              "role": "user",
+              "content": "Also the tomatoes went in three weeks late this year."
+            }
+          ]
+        ],
+        [
+          "29937484-0669-29aa-7d3e-f9a3943336e4",
+          "profile",
+          {}
+        ],
+        [
+          "29937484-0669-29aa-7d3e-f9a3943336e4",
+          "open_items",
+          []
+        ],
+        [
+          "29937484-0669-29aa-7d3e-f9a3943336e4",
+          "branch:to:ingest",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27ca-6af7-800a-11fafb71d5bb"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.474126+00:00",
+        "id": "1f1a4c15-27ca-6af7-800a-11fafb71d5bb",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000011.0.019227149377073927",
+          "messages": "00000000000000000000000000000011.0.019227149377073927",
+          "profile": "00000000000000000000000000000011.0.019227149377073927",
+          "open_items": "00000000000000000000000000000011.0.019227149377073927",
+          "branch:to:ingest": "00000000000000000000000000000012.0.9010307600817594"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000010.0.2587323285285702"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000011.0.019227149377073927"
+          }
+        },
+        "updated_channels": [],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "The polytunnel lost two panels in the storm on the 14th."
+            },
+            {
+              "role": "assistant",
+              "content": "Noted. Do you want to repair or replace the frame?"
+            },
+            {
+              "role": "user",
+              "content": "Repair for now. Replacement is a spring decision."
+            },
+            {
+              "role": "assistant",
+              "content": "I will hold the frame replacement as an open question."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 10,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27c8-6a3c-8009-556f93ccee15"
+        }
+      },
+      "pending_writes": []
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27c8-6a3c-8009-556f93ccee15"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.473288+00:00",
+        "id": "1f1a4c15-27c8-6a3c-8009-556f93ccee15",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000011.0.019227149377073927",
+          "messages": "00000000000000000000000000000011.0.019227149377073927",
+          "profile": "00000000000000000000000000000011.0.019227149377073927",
+          "open_items": "00000000000000000000000000000011.0.019227149377073927",
+          "branch:to:ingest": "00000000000000000000000000000011.0.019227149377073927"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000010.0.2587323285285702"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000008.0.6230955189199346"
+          }
+        },
+        "updated_channels": [
+          "branch:to:ingest",
+          "messages",
+          "open_items",
+          "profile"
+        ],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "The polytunnel lost two panels in the storm on the 14th."
+            },
+            {
+              "role": "assistant",
+              "content": "Noted. Do you want to repair or replace the frame?"
+            },
+            {
+              "role": "user",
+              "content": "Repair for now. Replacement is a spring decision."
+            },
+            {
+              "role": "assistant",
+              "content": "I will hold the frame replacement as an open question."
+            }
+          ],
+          "profile": {},
+          "open_items": [],
+          "branch:to:ingest": null
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 9,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27c6-6c25-8008-1e53e55b57a2"
+        }
+      },
+      "pending_writes": [
+        [
+          "e5e80e2c-dba8-2a22-8b51-673c0c0283da",
+          "__no_writes__",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27c6-6c25-8008-1e53e55b57a2"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.472518+00:00",
+        "id": "1f1a4c15-27c6-6c25-8008-1e53e55b57a2",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000010.0.2587323285285702",
+          "messages": "00000000000000000000000000000008.0.6230955189199346",
+          "profile": "00000000000000000000000000000008.0.6230955189199346",
+          "open_items": "00000000000000000000000000000008.0.6230955189199346",
+          "branch:to:ingest": "00000000000000000000000000000009.0.7703838256097554"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000007.0.35562729389499315"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000008.0.6230955189199346"
+          }
+        },
+        "updated_channels": [
+          "__start__"
+        ],
+        "channel_values": {
+          "__start__": {
+            "messages": [
+              {
+                "role": "assistant",
+                "content": "I will hold the frame replacement as an open question."
+              }
+            ],
+            "profile": {},
+            "open_items": []
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "The polytunnel lost two panels in the storm on the 14th."
+            },
+            {
+              "role": "assistant",
+              "content": "Noted. Do you want to repair or replace the frame?"
+            },
+            {
+              "role": "user",
+              "content": "Repair for now. Replacement is a spring decision."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "input",
+        "step": 8,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27c4-62c7-8007-174dfa26cef1"
+        }
+      },
+      "pending_writes": [
+        [
+          "c0347d9a-1f78-0de8-494e-06f9955f5bef",
+          "messages",
+          [
+            {
+              "role": "assistant",
+              "content": "I will hold the frame replacement as an open question."
+            }
+          ]
+        ],
+        [
+          "c0347d9a-1f78-0de8-494e-06f9955f5bef",
+          "profile",
+          {}
+        ],
+        [
+          "c0347d9a-1f78-0de8-494e-06f9955f5bef",
+          "open_items",
+          []
+        ],
+        [
+          "c0347d9a-1f78-0de8-494e-06f9955f5bef",
+          "branch:to:ingest",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27c4-62c7-8007-174dfa26cef1"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.471458+00:00",
+        "id": "1f1a4c15-27c4-62c7-8007-174dfa26cef1",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000008.0.6230955189199346",
+          "messages": "00000000000000000000000000000008.0.6230955189199346",
+          "profile": "00000000000000000000000000000008.0.6230955189199346",
+          "open_items": "00000000000000000000000000000008.0.6230955189199346",
+          "branch:to:ingest": "00000000000000000000000000000009.0.7703838256097554"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000007.0.35562729389499315"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000008.0.6230955189199346"
+          }
+        },
+        "updated_channels": [],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "The polytunnel lost two panels in the storm on the 14th."
+            },
+            {
+              "role": "assistant",
+              "content": "Noted. Do you want to repair or replace the frame?"
+            },
+            {
+              "role": "user",
+              "content": "Repair for now. Replacement is a spring decision."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 7,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27c2-63dd-8006-36c22b82f25d"
+        }
+      },
+      "pending_writes": []
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27c2-63dd-8006-36c22b82f25d"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.470667+00:00",
+        "id": "1f1a4c15-27c2-63dd-8006-36c22b82f25d",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000008.0.6230955189199346",
+          "messages": "00000000000000000000000000000008.0.6230955189199346",
+          "profile": "00000000000000000000000000000008.0.6230955189199346",
+          "open_items": "00000000000000000000000000000008.0.6230955189199346",
+          "branch:to:ingest": "00000000000000000000000000000008.0.6230955189199346"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000007.0.35562729389499315"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000005.0.5956140899409159"
+          }
+        },
+        "updated_channels": [
+          "branch:to:ingest",
+          "messages",
+          "open_items",
+          "profile"
+        ],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "The polytunnel lost two panels in the storm on the 14th."
+            },
+            {
+              "role": "assistant",
+              "content": "Noted. Do you want to repair or replace the frame?"
+            },
+            {
+              "role": "user",
+              "content": "Repair for now. Replacement is a spring decision."
+            }
+          ],
+          "profile": {},
+          "open_items": [],
+          "branch:to:ingest": null
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 6,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27c0-690d-8005-d5d95207063b"
+        }
+      },
+      "pending_writes": [
+        [
+          "428bbb04-c9e3-7711-0b3e-ab9c563f65d0",
+          "__no_writes__",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27c0-690d-8005-d5d95207063b"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.469975+00:00",
+        "id": "1f1a4c15-27c0-690d-8005-d5d95207063b",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000007.0.35562729389499315",
+          "messages": "00000000000000000000000000000005.0.5956140899409159",
+          "profile": "00000000000000000000000000000005.0.5956140899409159",
+          "open_items": "00000000000000000000000000000005.0.5956140899409159",
+          "branch:to:ingest": "00000000000000000000000000000006.0.3502144500209071"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000004.0.7507030376185586"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000005.0.5956140899409159"
+          }
+        },
+        "updated_channels": [
+          "__start__"
+        ],
+        "channel_values": {
+          "__start__": {
+            "messages": [
+              {
+                "role": "user",
+                "content": "Repair for now. Replacement is a spring decision."
+              }
+            ],
+            "profile": {},
+            "open_items": []
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "The polytunnel lost two panels in the storm on the 14th."
+            },
+            {
+              "role": "assistant",
+              "content": "Noted. Do you want to repair or replace the frame?"
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "input",
+        "step": 5,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27bd-638a-8004-bc5f671afd2b"
+        }
+      },
+      "pending_writes": [
+        [
+          "b191bed5-c7ca-65f7-12bd-7c52dc3cf45c",
+          "messages",
+          [
+            {
+              "role": "user",
+              "content": "Repair for now. Replacement is a spring decision."
+            }
+          ]
+        ],
+        [
+          "b191bed5-c7ca-65f7-12bd-7c52dc3cf45c",
+          "profile",
+          {}
+        ],
+        [
+          "b191bed5-c7ca-65f7-12bd-7c52dc3cf45c",
+          "open_items",
+          []
+        ],
+        [
+          "b191bed5-c7ca-65f7-12bd-7c52dc3cf45c",
+          "branch:to:ingest",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27bd-638a-8004-bc5f671afd2b"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.468610+00:00",
+        "id": "1f1a4c15-27bd-638a-8004-bc5f671afd2b",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000005.0.5956140899409159",
+          "messages": "00000000000000000000000000000005.0.5956140899409159",
+          "profile": "00000000000000000000000000000005.0.5956140899409159",
+          "open_items": "00000000000000000000000000000005.0.5956140899409159",
+          "branch:to:ingest": "00000000000000000000000000000006.0.3502144500209071"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000004.0.7507030376185586"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000005.0.5956140899409159"
+          }
+        },
+        "updated_channels": [],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "The polytunnel lost two panels in the storm on the 14th."
+            },
+            {
+              "role": "assistant",
+              "content": "Noted. Do you want to repair or replace the frame?"
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 4,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27ba-6c74-8003-5908697eac81"
+        }
+      },
+      "pending_writes": []
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27ba-6c74-8003-5908697eac81"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.467610+00:00",
+        "id": "1f1a4c15-27ba-6c74-8003-5908697eac81",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000005.0.5956140899409159",
+          "messages": "00000000000000000000000000000005.0.5956140899409159",
+          "profile": "00000000000000000000000000000005.0.5956140899409159",
+          "open_items": "00000000000000000000000000000005.0.5956140899409159",
+          "branch:to:ingest": "00000000000000000000000000000005.0.5956140899409159"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000004.0.7507030376185586"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000002.0.7842074882404105"
+          }
+        },
+        "updated_channels": [
+          "branch:to:ingest",
+          "messages",
+          "open_items",
+          "profile"
+        ],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "The polytunnel lost two panels in the storm on the 14th."
+            },
+            {
+              "role": "assistant",
+              "content": "Noted. Do you want to repair or replace the frame?"
+            }
+          ],
+          "profile": {},
+          "open_items": [],
+          "branch:to:ingest": null
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 3,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27b8-6eee-8002-bdbdce2ccc24"
+        }
+      },
+      "pending_writes": [
+        [
+          "3cbab983-dd66-19f4-4160-e74c49dbb9c1",
+          "__no_writes__",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27b8-6eee-8002-bdbdce2ccc24"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.466853+00:00",
+        "id": "1f1a4c15-27b8-6eee-8002-bdbdce2ccc24",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000004.0.7507030376185586",
+          "messages": "00000000000000000000000000000002.0.7842074882404105",
+          "profile": "00000000000000000000000000000002.0.7842074882404105",
+          "open_items": "00000000000000000000000000000002.0.7842074882404105",
+          "branch:to:ingest": "00000000000000000000000000000003.0.963156022964081"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000001.0.8332785387633537"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000002.0.7842074882404105"
+          }
+        },
+        "updated_channels": [
+          "__start__"
+        ],
+        "channel_values": {
+          "__start__": {
+            "messages": [
+              {
+                "role": "assistant",
+                "content": "Noted. Do you want to repair or replace the frame?"
+              }
+            ],
+            "profile": {},
+            "open_items": []
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "The polytunnel lost two panels in the storm on the 14th."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "input",
+        "step": 2,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27b5-65b1-8001-c1edfce62dfe"
+        }
+      },
+      "pending_writes": [
+        [
+          "56a1ffd6-2544-c332-263b-3dbd0a95fc73",
+          "messages",
+          [
+            {
+              "role": "assistant",
+              "content": "Noted. Do you want to repair or replace the frame?"
+            }
+          ]
+        ],
+        [
+          "56a1ffd6-2544-c332-263b-3dbd0a95fc73",
+          "profile",
+          {}
+        ],
+        [
+          "56a1ffd6-2544-c332-263b-3dbd0a95fc73",
+          "open_items",
+          []
+        ],
+        [
+          "56a1ffd6-2544-c332-263b-3dbd0a95fc73",
+          "branch:to:ingest",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27b5-65b1-8001-c1edfce62dfe"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.465388+00:00",
+        "id": "1f1a4c15-27b5-65b1-8001-c1edfce62dfe",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000002.0.7842074882404105",
+          "messages": "00000000000000000000000000000002.0.7842074882404105",
+          "profile": "00000000000000000000000000000002.0.7842074882404105",
+          "open_items": "00000000000000000000000000000002.0.7842074882404105",
+          "branch:to:ingest": "00000000000000000000000000000003.0.963156022964081"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000001.0.8332785387633537"
+          },
+          "ingest": {
+            "branch:to:ingest": "00000000000000000000000000000002.0.7842074882404105"
+          }
+        },
+        "updated_channels": [],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "The polytunnel lost two panels in the storm on the 14th."
+            }
+          ],
+          "profile": {},
+          "open_items": []
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 1,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27b2-625b-8000-75be8f26be2e"
+        }
+      },
+      "pending_writes": []
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27b2-625b-8000-75be8f26be2e"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.464069+00:00",
+        "id": "1f1a4c15-27b2-625b-8000-75be8f26be2e",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000002.0.7842074882404105",
+          "messages": "00000000000000000000000000000002.0.7842074882404105",
+          "profile": "00000000000000000000000000000002.0.7842074882404105",
+          "open_items": "00000000000000000000000000000002.0.7842074882404105",
+          "branch:to:ingest": "00000000000000000000000000000002.0.7842074882404105"
+        },
+        "versions_seen": {
+          "__input__": {},
+          "__start__": {
+            "__start__": "00000000000000000000000000000001.0.8332785387633537"
+          }
+        },
+        "updated_channels": [
+          "branch:to:ingest",
+          "messages",
+          "open_items",
+          "profile"
+        ],
+        "channel_values": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "The polytunnel lost two panels in the storm on the 14th."
+            }
+          ],
+          "profile": {},
+          "open_items": [],
+          "branch:to:ingest": null
+        }
+      },
+      "metadata": {
+        "source": "loop",
+        "step": 0,
+        "parents": {}
+      },
+      "parent_config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27ae-617c-bfff-69e211a33f43"
+        }
+      },
+      "pending_writes": [
+        [
+          "78803503-3dba-9832-b674-6779f7fa2338",
+          "__no_writes__",
+          null
+        ]
+      ]
+    },
+    {
+      "config": {
+        "configurable": {
+          "thread_id": "thr_greenhouse",
+          "checkpoint_ns": "",
+          "checkpoint_id": "1f1a4c15-27ae-617c-bfff-69e211a33f43"
+        }
+      },
+      "checkpoint": {
+        "v": 4,
+        "ts": "2026-08-30T22:22:44.462414+00:00",
+        "id": "1f1a4c15-27ae-617c-bfff-69e211a33f43",
+        "channel_versions": {
+          "__start__": "00000000000000000000000000000001.0.8332785387633537"
+        },
+        "versions_seen": {
+          "__input__": {}
+        },
+        "updated_channels": [
+          "__start__"
+        ],
+        "channel_values": {
+          "__start__": {
+            "messages": [
+              {
+                "role": "user",
+                "content": "The polytunnel lost two panels in the storm on the 14th."
+              }
+            ],
+            "profile": {},
+            "open_items": []
+          }
+        }
+      },
+      "metadata": {
+        "source": "input",
+        "step": -1,
+        "parents": {}
+      },
+      "parent_config": null,
+      "pending_writes": [
+        [
+          "92292066-8022-9707-fb59-a8a4a27c3433",
+          "messages",
+          [
+            {
+              "role": "user",
+              "content": "The polytunnel lost two panels in the storm on the 14th."
+            }
+          ]
+        ],
+        [
+          "92292066-8022-9707-fb59-a8a4a27c3433",
+          "profile",
+          {}
+        ],
+        [
+          "92292066-8022-9707-fb59-a8a4a27c3433",
+          "open_items",
+          []
+        ],
+        [
+          "92292066-8022-9707-fb59-a8a4a27c3433",
+          "branch:to:ingest",
+          null
+        ]
+      ]
+    }
+  ]
+}

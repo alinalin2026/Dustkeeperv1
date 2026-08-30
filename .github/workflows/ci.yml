@@ -20,3 +20,18 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Run fixture demo
         run: python -m dustkeeper demo
+
+  coldboot-study:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install study dependencies
+        run: pip install -r coldboot-study/requirements.txt
+      - name: Run study tests
+        run: python -m pytest coldboot-study/tests -q
+        working-directory: .
+      - name: Check corpus and ablations
+        run: python coldboot-study/tools/check_corpus.py

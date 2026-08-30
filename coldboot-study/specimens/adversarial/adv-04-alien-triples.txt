@@ -1,0 +1,44 @@
+§ LEGEND
+  Lines are triples separated by the character ·
+  Position 1 = about-what, position 2 = relation, position 3 = value
+  A leading + marks a thing held to be true always
+  A leading ! marks a thing not finished
+  A leading ~ marks a thing believed but not confirmed
+  Indented lines beginning > qualify the line above them
+
+§ BODY
+Ivo Terzić · is · a lock-keeper on the middle reach of a canal
+Ivo Terzić · has done this for · nineteen years
+Ivo Terzić · lives at · the lock cottage, which is tied to the job
+the middle reach · has · eleven locks
+the middle reach · is staffed by · Ivo Terzić alone since the second post was cut
+
++Ivo Terzić · will not · leave a boat waiting in a lock chamber to take a meal break
+  > he has said the chamber is the one place a person cannot walk away from
++Ivo Terzić · refuses to · operate a lock he has not personally checked that morning
+  > this adds an hour to the start of his day and he does not shorten it
++Ivo Terzić · gives priority to · working boats over hire boats when both are waiting
++Ivo Terzić · will not · report a hire boat for a first offence
+  > he reports the second
+
+Ivo Terzić · repaired · the number four upper gate seal himself in the spring
+  > the repair was outside his authority and he did not record it
+the number seven lock · has · a cill that is scouring
+~the scour at number seven · is caused by · the new weir upstream
+  > he has no measurement to support this
+the second post · was cut in · the winter
+  > the workload was not reduced with it
+
+!the number seven cill · has · no engineering inspection booked
+  > he has asked twice and had no answer
+!Ivo Terzić · has not decided · whether to record the number four repair retrospectively
+  > recording it admits he did it, not recording it leaves the gate undocumented
+!Ivo Terzić · has not told · anyone that he is doing eleven locks alone at both ends of the day
+!the lock cottage tenancy · is · unreviewed since the post was cut
+  > he does not know whether the cottage follows the post or the person
+!Ivo Terzić · began · a written record of the scour measurements and stopped
+  > he stopped because he had nothing to measure with
+
+§ CURRENCY
+This file was written in the season after the second post was cut, with the
+number seven cill still uninspected.
